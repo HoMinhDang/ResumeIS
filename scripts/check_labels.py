@@ -41,12 +41,7 @@ def main():
         entries = json.loads(labels.read_text(encoding="utf-8"))
     except json.JSONDecodeError as e:
         sys.exit(f"{labels}: JSON hỏng ở dòng {e.lineno}, cột {e.colno}: {e.msg}")
-    schema = json.loads((ROOT / "resume.schema.json").read_text(encoding="utf-8"))
-    for section in ("experience", "projects"):  # descriptions are extracted but not labelled
-        item = schema["properties"][section]["items"]
-        item["required"].remove("description")
-        del item["properties"]["description"]
-    validator = Draft202012Validator(schema)
+    validator = Draft202012Validator(json.loads((ROOT / "resume.schema.json").read_text(encoding="utf-8")))
     errors = done = 0
     for e in entries:
         rid = e["resume_id"]

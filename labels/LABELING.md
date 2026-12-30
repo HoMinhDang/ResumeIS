@@ -29,9 +29,9 @@ Report phải ghi rõ: nhãn do AI (Claude) soạn nháp từ nội dung từng 
 | – `degree`, `field` | Tách bằng cấp và ngành | `Bachelor of Science in Computer Science` → `Bachelor of Science` + `Computer Science` |
 | `experience` | Mỗi vị trí một mục. **Không** gồm Community/Volunteer | |
 | – `company`, `title` | Bỏ địa điểm của công ty | `Northstar Health` |
-| – `description` | **Không có trong file nhãn**: `extract` vẫn xuất ra, nhưng không gán và không chấm | |
+| – `description` | Chép nội dung mô tả; mỗi gạch đầu dòng một dòng. **Chỉ để tham khảo: không chấm, không bắt buộc duyệt** | |
 | `skills` | Từng kỹ năng riêng. Bỏ tên nhóm và mức độ. Không tách dấu phẩy **trong ngoặc**. Chỉ lấy từ phần kỹ năng | Nhóm "Tools: Figma, FigJam" → `Figma`, `FigJam`; `CI/CD (Gitlab, Jenkins)` là một kỹ năng |
-| `projects` | Mọi mục trong phần dự án; không gán `description` | |
+| `projects` | Mọi mục trong phần dự án; `description` như trên | |
 | – `technologies` | Chỉ khi CV có dòng liệt kê riêng, không nhặt từ câu mô tả | `Tech: Html, Drupal` → `["Html", "Drupal"]` |
 | `certifications` | Mọi mục trong phần chứng chỉ | |
 | – `issuer` | Chỉ khi là **tổ chức** cấp. Dòng mô tả như "Distributed Systems Track" thì `null` | `Google` |

@@ -111,7 +111,7 @@ ResumeIS/
 
 - **D31.** Trường đơn (name, email, phone): so khớp chính xác sau chuẩn hoá. Đúng = TP; sai giá trị = 1 FP + 1 FN; thiếu = FN; thừa = FP.
 - **D32.** Skills: so theo tập, chuẩn hoá chữ, khớp khi độ giống ≥ 0,9.
-- **D33.** Education, experience, projects, certifications: ghép cặp mục dự đoán với mục nhãn (Hungarian theo trường chính), rồi tính TP/FP/FN cho từng trường con. `description` không gán nhãn và không chấm, report nói rõ.
+- **D33.** Education, experience, projects, certifications: ghép cặp mục dự đoán với mục nhãn (Hungarian theo trường chính), rồi tính TP/FP/FN cho từng trường con. `description` có trong nhãn để tham khảo nhưng không chấm, report nói rõ.
 - **D34.** Báo cáo P/R/F1 theo từng trường, micro, macro; chia theo loại file và layout; luôn kèm số mẫu.
 - **D35.** Với 12 CV scan/JPG mà PDF gốc có lớp text, so text OCR với bản gốc trong `data/reference/` để tách lỗi OCR và lỗi LLM. 15 CV còn lại gốc là ảnh nên không đo được.
 

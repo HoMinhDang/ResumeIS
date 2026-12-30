@@ -73,7 +73,7 @@ All LLM calls use an OpenAI-compatible API configured in `.env`, so the same cod
 - *Name, email, phone:* exact match. A wrong value counts as one false positive and one false negative.
 - *Skills:* compared as a set, with a small tolerance for spelling.
 - *Education, experience, projects, certifications:* predicted entries are first paired with labelled entries, then each sub-field is scored.
-- *Descriptions* are neither labelled nor scored.
+- *Descriptions* are included in the labels for reference but are not scored, because long free text has no clear right or wrong.
 
 Precision, recall and F1 are reported per field, and by input type and layout.
 
