@@ -51,7 +51,9 @@ The unanswerable questions cover missing information, people who are not in the 
 
 An AI assistant (Claude) drafted the questions. For multi-candidate questions, it searched all 50 resumes for the relevant term so that no candidate was missed.
 
-`TODO` Human review: 0 of 30 done.
+A second model (Claude Haiku) then answered every question from the resumes on its own and compared the result with the draft. This led us to reword one ambiguous question. It is an automated cross-check, not a human review.
+
+`TODO` Human review: 0 of 30 done. The "two most relevant candidates" question (q020) is a judgement call that the author must settle.
 
 `job_description.md` describes one target role, Cloud Infrastructure Engineer. No resume mentions OpenStack, Ceph, Podman, libvirt or Terraform, so no candidate meets every requirement. A good answer to "who fits best?" must therefore compare partial matches and state what is missing.
 

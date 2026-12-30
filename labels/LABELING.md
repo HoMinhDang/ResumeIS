@@ -92,7 +92,7 @@ Lưu ý khi viết report: các PDF text đã được dùng để chọn cách 
 `labels/qa_gold.jsonl` có 30 câu, mỗi dòng một câu. Cách ghi đáp án (`type`, `answer`, `alias`) theo kiểu bộ dữ liệu của Zalo AI Challenge để chấm được bằng code; câu hỏi là câu mới viết cho bộ CV này. Thêm `resume_ids` và `evidence` vì đề yêu cầu nguồn CV/trang.
 
 ```json
-{"id": "q004", "split": "dev", "category": "single", "question": "By what percentage did Marcus Evans reduce stockouts at Horizon Goods?", "answerable": true, "type": "percent", "answer": 29, "alias": [], "resume_ids": ["resume_041"], "evidence": [{"resume_id": "resume_041", "page": 1, "quote": "Reduced stockouts by 29% through improved demand reviews"}], "done": false}
+{"id": "q004", "split": "dev", "category": "single", "question": "By what percentage did Marcus Evans reduce stockouts at Horizon Goods?", "answerable": true, "type": "percent", "answer": 29, "alias": [], "resume_ids": ["resume_041"], "evidence": [{"resume_id": "resume_041", "page": 1, "quote": "Reduced stockouts by 29% through improved demand reviews"}], "checked_by": "ai_cross_check", "done": true}
 ```
 
 **Mỗi `type` có một format duy nhất:**
@@ -112,4 +112,4 @@ Lưu ý khi viết report: các PDF text đã được dùng để chọn cách 
 - `reason` của câu không trả lời được: `not_in_resume` (CV không ghi), `person_not_in_corpus` (không có người này), `similar_name` (tên gần giống người có thật), `false_premise` (câu hỏi giả định sai), `no_candidate` (không CV nào nhắc tới).
 - "X có biết Java không?" mà CV không nhắc tới Java là **không trả lời được**: CV không ghi không có nghĩa là không biết.
 
-**Duyệt:** mở CV ở đúng trang, so `answer` và `quote`, xong đổi `done` thành `true`. Câu hỏi nhiều người thì tìm từ khoá trên mọi CV để chắc là không sót ai. Chạy `python scripts/check_qa.py` để bắt lỗi format.
+**Duyệt:** mở CV ở đúng trang, so `answer` và `quote`, xong đổi `checked_by` thành `"human"` và `done` thành `true`. `"ai_cross_check"` nghĩa là mới có một model khác (Claude Haiku) tự trả lời lại và so, **chưa có người duyệt**. Câu hỏi nhiều người thì tìm từ khoá trên mọi CV để chắc là không sót ai. Chạy `python scripts/check_qa.py` để bắt lỗi format.
