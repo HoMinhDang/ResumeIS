@@ -21,7 +21,7 @@ FORMAT = {
     "list": lambda v: isinstance(v, list) and v and len(set(map(str, v))) == len(v),
     "unanswerable": lambda v: v is None,
 }
-CATEGORIES = {"single", "multi", "comparison", "jd", "unanswerable"}
+CATEGORIES = {"single", "multi", "comparison", "aggregation", "calculation", "multi_hop", "negation", "jd", "unanswerable"}
 
 
 def norm(s):

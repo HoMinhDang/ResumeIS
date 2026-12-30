@@ -39,11 +39,13 @@ Both sources ship their own ground truth. We did not copy it. We used it only as
 
 ### 1.3 Question answering labels
 
-`labels/qa_gold.jsonl` has 30 questions, split evenly into dev and test.
+`labels/qa_gold.jsonl` has 50 questions, split evenly into dev and test.
 
-| | Single candidate | Multiple candidates | Comparison | Job description | Unanswerable |
-|---|---|---|---|---|---|
-| Questions | 10 | 6 | 3 | 3 | 8 |
+| | Single | Multiple | Comparison | Counting | Calculation | Multi-hop | Negation | Job description | Unanswerable |
+|---|---|---|---|---|---|---|---|---|---|
+| Questions | 10 | 6 | 4 | 4 | 4 | 4 | 2 | 6 | 10 |
+
+The first 30 questions follow the categories in the assignment. We then compared them with the question types of [CRAG](https://arxiv.org/abs/2406.04744), [JobResQA](https://arxiv.org/abs/2601.23183) and [ResumeSearch](https://hakari-bench-leaderboard.hf.space/docs/benchmark-tasks/NanoSSRB/ResumeSearch), and added 20 questions, mainly for the types we lacked: counting, calculation, multi-hop and negation. Only the types were borrowed; no question was copied.
 
 Every answer has a fixed type (string, number, percent, date, list or unanswerable) and one allowed format, so code can grade it the same way each time. This answer format follows a Zalo AI Challenge dataset; the questions are new. Each answerable question also stores the resumes, pages and exact quotes that support the answer.
 
@@ -51,9 +53,9 @@ The unanswerable questions cover missing information, people who are not in the 
 
 An AI assistant (Claude) drafted the questions. For multi-candidate questions, it searched all 50 resumes for the relevant term so that no candidate was missed.
 
-A second model (Claude Haiku) then answered every question from the resumes on its own and compared the result with the draft. This led us to reword one ambiguous question. It is an automated cross-check, not a human review.
+A second model (Claude Haiku) then answered each of the first 30 questions from the resumes on its own and compared the result with the draft. This led us to reword one ambiguous question. It is an automated cross-check, not a human review.
 
-`TODO` Human review: 0 of 30 done.
+`TODO` Cross-check of the 20 added questions. Human review: 0 of 50 done.
 
 `data/job_description.md` describes one target role, Junior Cloud Infrastructure Engineer. The level is defined by years of experience, not by age. The author chose the expected answer to "Which two candidates are the most relevant?" (q020): Devin Castellanos and Greta Vollmar have junior-level experience in cloud or DevOps roles and list both Linux and Ansible. No resume mentions OpenStack, Ceph, Podman or libvirt, so a good answer also states what is missing.
 
