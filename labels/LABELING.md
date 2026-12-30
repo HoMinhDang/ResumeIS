@@ -122,10 +122,10 @@ Lưu ý khi viết report: các PDF text đã được dùng để chọn cách 
   - Bốn loại `aggregation`, `calculation`, `multi_hop`, `negation` thêm sau (trong q031–q050) khi đối chiếu với CRAG, JobResQA và ResumeSearch. Chỉ lấy loại câu hỏi, không chép câu nào.
 - Khoảng thời gian = mốc kết thúc trừ mốc bắt đầu (2013-06 đến 2017-06 là 4 năm; tháng 2 đến tháng 4 là 2 tháng).
 - Câu phủ định luôn hỏi "do not list", không hỏi "không biết", vì CV không ghi không có nghĩa là không biết.
-- "List as a skill" chỉ tính mục kỹ năng, không tính công nghệ ghi trong dự án. "Hiện tại" là việc còn ghi `Present`.
+- "List as a skill" chỉ tính mục kỹ năng (kể cả khi CV đặt tên mục là "Tools & Technologies" hay "Toolbox"), không tính công nghệ ghi trong dự án. "Hiện tại" là việc còn ghi `Present`.
 - `resume_ids`: những người **thuộc đáp án**, phải đủ và không thừa. Câu so sánh và câu phủ định thì `evidence` có cả người không được chọn. Câu đếm thì ghi đủ mọi người được đếm.
 - `quote`: chép nguyên văn một đoạn ngắn đủ chứng minh; `page` đếm từ 1; ảnh luôn là trang 1.
 - `reason` của câu không trả lời được: `not_in_resume` (CV không ghi), `person_not_in_corpus` (không có người này), `similar_name` (tên gần giống người có thật), `false_premise` (câu hỏi giả định sai), `no_candidate` (không CV nào nhắc tới).
 - "X có biết Java không?" mà CV không nhắc tới Java là **không trả lời được**: CV không ghi không có nghĩa là không biết.
 
-**Duyệt:** mở CV ở đúng trang, so `answer` và `quote`, xong đổi `checked_by` thành `"human"` và `done` thành `true`. `"ai_cross_check"` nghĩa là mới có một model khác (Claude Haiku) tự trả lời lại và so, **chưa có người duyệt**. `null` nghĩa là chưa ai kiểm (câu mới soạn, `done: false`). Câu hỏi nhiều người thì tìm từ khoá trên mọi CV để chắc là không sót ai. Chạy `python scripts/check_qa.py` để bắt lỗi format.
+**Duyệt:** mở CV ở đúng trang, so `answer` và `quote`, xong đổi `checked_by` thành `"human"` và `done` thành `true`. `"ai_cross_check"` nghĩa là mới có model khác (Claude Haiku) tự trả lời lại và so, **chưa có người duyệt**: q001–q030 một agent, q031–q050 hai agent độc lập, không thấy đáp án nháp. `null` nghĩa là chưa ai kiểm (câu mới soạn, `done: false`). Câu hỏi nhiều người thì tìm từ khoá trên mọi CV để chắc là không sót ai. Chạy `python scripts/check_qa.py` để bắt lỗi format.

@@ -53,9 +53,9 @@ The unanswerable questions cover missing information, people who are not in the 
 
 An AI assistant (Claude) drafted the questions. For multi-candidate questions, it searched all 50 resumes for the relevant term so that no candidate was missed.
 
-A second model (Claude Haiku) then answered each of the first 30 questions from the resumes on its own and compared the result with the draft. This led us to reword one ambiguous question. It is an automated cross-check, not a human review.
+A second model (Claude Haiku) then answered each of the first 30 questions from the resumes on its own and compared the result with the draft. This led us to reword one ambiguous question. For the 20 added questions, two separate Claude Haiku agents answered from the resumes without seeing the draft answers. Both agreed with the draft on 19 of 20. On the other one (q039) they named the university instead of the subject, because the question was unclear. We reworded it and six other questions that could be read in more than one way; no expected answer changed. These are automated cross-checks, not a human review, and the reworded questions were not run again.
 
-`TODO` Cross-check of the 20 added questions. Human review: 0 of 50 done.
+`TODO` Human review: 0 of 50 done.
 
 `data/job_description.md` describes one target role, Junior Cloud Infrastructure Engineer. The level is defined by years of experience, not by age. The author chose the expected answer to "Which two candidates are the most relevant?" (q020): Devin Castellanos and Greta Vollmar have junior-level experience in cloud or DevOps roles and list both Linux and Ansible. No resume mentions OpenStack, Ceph, Podman or libvirt, so a good answer also states what is missing.
 
