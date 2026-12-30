@@ -44,7 +44,7 @@ Nhận xét:
 - [ ] Chỉnh thẳng ảnh trước RapidOCR có giảm lỗi ngày tháng không.
 - [ ] Đo lại với 17 bản scan thật. 16 ảnh đều là bản xuất nên chưa thử được trên ảnh chụp thật; nếu có, chụp vài CV để thử riêng.
 - [x] PDF có text: `pdftotext` sai thứ tự ở `resume_013`; dùng `pypdfium2` và giữ thứ tự lưu trong PDF (xem D6 trong `THIET_KE.md`).
-- [ ] Bước layout đẩy ngày tháng căn phải ra xa mục của nó, cả ở CV một cột (bảng trên chỉ đo CV nhiều cột/thiết kế).
+- [x] Bước layout đẩy ngày tháng căn phải ra xa mục của nó, cả ở CV một cột (bảng trên chỉ đo CV nhiều cột/thiết kế). Đã sửa phần lớn, xem mục 6.
 - [ ] Người chấm không truy cập được Qwen trên máy mình: cần cách chạy thay thế (model nhỏ trong Docker hoặc API miễn phí).
 - [ ] Task 2: so với vision LLM (PaddleOCR-VL, MinerU2.5-Pro, GLM-OCR). Chưa rõ PaddleOCR-VL có vừa GPU 4 GB không.
 
@@ -64,3 +64,36 @@ Nhận xét:
 4. `index` + `ask`, rồi eval phần tìm kiếm và QA
 5. Docker, `.env.example`, README, REPORT
 6. Task 2 nếu còn thời gian
+
+## 6. Lỗi thứ tự đọc ở trang scan/ảnh (30/12/2026)
+
+**Vấn đề.** Model layout bỏ sót nhiều dòng (311 dòng ở 26 CV scan/ảnh nhóm dev), nhất là ngày và bằng cấp căn lề phải. `order_lines` cũ gắn dòng bị sót vào dòng thẳng cột phía trên, không có thì đưa lên đầu trang. Ví dụ: "MA" của `resume_048` lên đầu trang; ba khoảng ngày học của `resume_042` nằm trước tiêu đề EDUCATION nên hai trường bị tráo ngày.
+
+**Đã sửa** (`ris/read.py`, `VERSION = 2`):
+
+1. Dòng ở mép trái một cột chữ được xếp trước, theo dòng phía trên như cũ.
+2. Dòng còn lại (ngày, bằng cấp) ghép vào mục bên trái có khoảng hở nhỏ nhất, lệch tối đa 1,2 chiều cao dòng.
+
+Test dùng tọa độ mô phỏng theo trang thật: `tests/test_read.py`.
+
+**Trước/sau trên 40 CV dev**, cùng model và prompt, không tính `description`:
+
+| | Trước | Sau |
+|---|---|---|
+| Số chỗ sai | 47 | 42 (sửa được 11, mới hỏng 6) |
+| F1 micro | 0,982 | 0,985 |
+| F1 ảnh (13 CV) | 0,966 | 0,980 |
+| F1 scan (13 CV) | 0,977 | 0,975 |
+| F1 PDF text (14 CV) | 1,000 | 1,000 |
+| F1 ngày chứng chỉ | 0,868 | 1,000 |
+
+Số này từ script chấm tạm, quy tắc được chỉnh trên chính 40 CV này, và 30 CV trong đó chỉ có nhãn được AI kiểm chéo. **Không đưa vào REPORT.md** cho đến khi `run.py eval` tính ra.
+
+**Để xử lý sau** (42 chỗ còn sai):
+
+- [ ] **Kỹ năng trộn cột hoặc mất ranh giới**, 23 chỗ (`019`, `033`, `035`, `040`, `049`, `050`): một vùng layout chứa nhiều cột, `_rows` nối ngang thành một dòng. Hướng thử: tách theo khoảng trắng dọc trong vùng, hoặc giữ dấu ngăn giữa các ô cùng hàng. Ứng viên cho Task 2.
+- [ ] **OCR sai hoặc sót chữ**, 12 chỗ (`023`, `025`, `037`, `044`): "Ieva" thành "leva", "2006-09" thành "206 -09", mất "C#" và "Sql".
+- [ ] **Dòng phụ dưới chứng chỉ**, 6 chỗ (`020`, `025`, `026`, `027`, `042`, `044`): LLM coi "Agile Delivery Programme" là nơi cấp hoặc chứng chỉ riêng. `LABELING.md` đã có quy tắc, prompt thì chưa.
+- [ ] **Tên dài hai dòng bị ngày chen giữa**, 1 chỗ (`024`), do quy tắc mới gây ra: "Brightwater Ledger Mar 2024 - / Systems Present".
+
+Xem từng lỗi: `python scripts/view_extract.py`, rồi mở `.store/view.html`.
