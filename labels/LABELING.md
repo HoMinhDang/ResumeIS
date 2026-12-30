@@ -29,9 +29,9 @@ Report phải ghi rõ: nhãn do AI (Claude) soạn nháp từ nội dung từng 
 | – `degree`, `field` | Tách bằng cấp và ngành | `Bachelor of Science in Computer Science` → `Bachelor of Science` + `Computer Science` |
 | `experience` | Mỗi vị trí một mục. **Không** gồm Community/Volunteer | |
 | – `company`, `title` | Bỏ địa điểm của công ty | `Northstar Health` |
-| – `description` | **Để `null`, không cần gán** (không chấm trường này) | |
+| – `description` | **Không có trong file nhãn**: `extract` vẫn xuất ra, nhưng không gán và không chấm | |
 | `skills` | Từng kỹ năng riêng. Bỏ tên nhóm và mức độ. Không tách dấu phẩy **trong ngoặc**. Chỉ lấy từ phần kỹ năng | Nhóm "Tools: Figma, FigJam" → `Figma`, `FigJam`; `CI/CD (Gitlab, Jenkins)` là một kỹ năng |
-| `projects` | Mọi mục trong phần dự án; `description` để `null` | |
+| `projects` | Mọi mục trong phần dự án; không gán `description` | |
 | – `technologies` | Chỉ khi CV có dòng liệt kê riêng, không nhặt từ câu mô tả | `Tech: Html, Drupal` → `["Html", "Drupal"]` |
 | `certifications` | Mọi mục trong phần chứng chỉ | |
 | – `issuer` | Chỉ khi là **tổ chức** cấp. Dòng mô tả như "Distributed Systems Track" thì `null` | `Google` |
@@ -52,14 +52,14 @@ Report phải ghi rõ: nhãn do AI (Claude) soạn nháp từ nội dung từng 
     {"school": "University of Brighton", "degree": "BA", "field": "Communication Design", "start_date": "2013", "end_date": "2017"}
   ],
   "experience": [
-    {"company": "Northstar Health", "title": "Senior Product Designer", "start_date": "2022", "end_date": "Present", "description": null},
-    {"company": "Studio Assembly", "title": "Product Designer", "start_date": "2019", "end_date": "2022", "description": null},
-    {"company": "Westbridge Partners", "title": "Associate, Digital product design", "start_date": "2017", "end_date": "2019", "description": null}
+    {"company": "Northstar Health", "title": "Senior Product Designer", "start_date": "2022", "end_date": "Present"},
+    {"company": "Studio Assembly", "title": "Product Designer", "start_date": "2019", "end_date": "2022"},
+    {"company": "Westbridge Partners", "title": "Associate, Digital product design", "start_date": "2017", "end_date": "2019"}
   ],
   "skills": ["Interaction design", "Design systems", "Prototyping", "Usability testing", "Interviewing", "Journey mapping", "Figma", "FigJam", "Adobe Creative Cloud"],
   "projects": [
-    {"name": "CareConnect Design System", "description": null, "technologies": []},
-    {"name": "Team Knowledge & Practice Library", "description": null, "technologies": []}
+    {"name": "CareConnect Design System", "technologies": []},
+    {"name": "Team Knowledge & Practice Library", "technologies": []}
   ],
   "certifications": [
     {"name": "UX Design Professional Certificate", "issuer": "Google", "date": "2024"}
