@@ -53,9 +53,9 @@ An AI assistant (Claude) drafted the questions. For multi-candidate questions, i
 
 A second model (Claude Haiku) then answered every question from the resumes on its own and compared the result with the draft. This led us to reword one ambiguous question. It is an automated cross-check, not a human review.
 
-`TODO` Human review: 0 of 30 done. The "two most relevant candidates" question (q020) is a judgement call that the author must settle.
+`TODO` Human review: 0 of 30 done.
 
-`job_description.md` describes one target role, Cloud Infrastructure Engineer. No resume mentions OpenStack, Ceph, Podman, libvirt or Terraform, so no candidate meets every requirement. A good answer to "who fits best?" must therefore compare partial matches and state what is missing.
+`job_description.md` describes one target role, Junior Cloud Infrastructure Engineer. The level is defined by years of experience, not by age. The author chose the expected answer to "Which two candidates are the most relevant?" (q020): Devin Castellanos and Greta Vollmar have junior-level experience in cloud or DevOps roles and list both Linux and Ansible. No resume mentions OpenStack, Ceph, Podman or libvirt, so a good answer also states what is missing.
 
 ## 2. Architecture and choices
 

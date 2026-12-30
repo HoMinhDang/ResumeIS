@@ -1,32 +1,32 @@
-# Cloud Infrastructure Engineer
+# Junior Cloud Infrastructure Engineer
 
 **Company:** Lumivale Bioinformatics (fictional)
+**Level:** Junior, up to about three years of professional experience
 
 ## About the role
 
-Lumivale Bioinformatics runs a data-intensive bioinformatics platform. You will build and maintain the systems and infrastructure that keep it running.
+Lumivale Bioinformatics runs a data-intensive bioinformatics platform. You will join the infrastructure team and, with guidance from senior engineers, help build and maintain the systems that keep it running.
 
 ## Responsibilities
 
-- Write tools and scripts that automate operations, infrastructure tasks and client deployments, following an Infrastructure as Code approach.
-- Monitor and troubleshoot Linux hosts, virtual machines and containers, and improve their reliability.
-- Manage and support a private cloud based on OpenStack.
-- Operate external storage (NAS/SAN) and high-performance networked systems such as Ceph.
-- Secure and harden system services following security best practices.
-- Design network topology, redundancy and high availability for production systems.
-- Provision hardware and infrastructure as the company grows.
-- Diagnose and support bare-metal servers and networking issues.
+- Write scripts and Infrastructure as Code modules that automate operations and deployments.
+- Monitor and troubleshoot Linux hosts, virtual machines and containers.
+- Support deployment pipelines and routine releases.
+- Help operate the private cloud (OpenStack) and external storage (NAS/SAN, Ceph).
+- Apply security best practices when configuring system services.
+- Document procedures and take part in incident response.
 
 ## Requirements
 
-- Advanced Linux administration, libvirt virtualisation and container runtimes such as Podman.
-- Strong Ansible or Terraform skills for automating Linux and cloud systems.
-- Hands-on experience running containers and virtual machines in production.
-- Ability to debug complex issues across multiple layers.
-- Solid understanding of networking and storage: OVN / Open vSwitch, overlay networks, NAT, ZFS and RAID.
-- Solid understanding of hardware standards such as PCI, SATA and SAS.
+- Up to about three years of experience in a cloud, DevOps or infrastructure role.
+- Good working knowledge of Linux.
+- Practical experience with Ansible or Terraform.
+- Experience with containers or automated deployment pipelines.
+- Basic understanding of networking and storage.
+- Willingness to learn and to debug problems across multiple layers.
 
 ## Nice to have
 
-- CompTIA Linux+ or LPIC certification.
+- Exposure to OpenStack, Ceph, Podman or libvirt.
 - Bash scripting and familiarity with Python.
+- CompTIA Linux+ or LPIC certification.
