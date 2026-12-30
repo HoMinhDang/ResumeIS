@@ -154,11 +154,14 @@ class PageText:
         return [self.lines[n][1] for n in lines if unused[n] >= least]
 
     def quotes(self, lines):
-        """[{page, quote}], one for each page."""
+        """[{page, quote, lines}], one for each page. `lines` tells which lines of the quote are neighbours."""
         pages = {}
         for n in sorted(lines):
-            pages.setdefault(self.lines[n][0], []).append(self.lines[n][1])
-        return [{"page": page, "quote": "\n".join(texts)} for page, texts in pages.items()]
+            pages.setdefault(self.lines[n][0], []).append(n)
+        return [
+            {"page": page, "quote": "\n".join(self.lines[n][1] for n in numbers), "lines": numbers}
+            for page, numbers in pages.items()
+        ]
 
     def leftovers(self):
         """Lists of line numbers that no chunk owns, in chunks of a useful size."""
@@ -226,7 +229,7 @@ def index_resume(resume_id, resume, pages):
 
     def add_item(field, value, places, **more):
         lines = set().union(*(source.lines_at(p) for p in places))
-        first = source.quotes(lines)[0] if lines else {"page": None, "quote": None}
+        first = source.quotes(lines)[0] if lines else {"page": None, "quote": None, "lines": []}
         items.append({"field": field, "value": value, **first, **more})
 
     # the entries come first, so that contact details and skills do not claim their lines
@@ -361,6 +364,8 @@ def load(index_dir=INDEX):
         raise ValueError(f"There is no complete index in {index_dir}. Run index first.") from None
     if data["model"] != MODEL or len(vectors.dense) != len(data["chunks"]):
         raise ValueError(f"The index in {index_dir} is incomplete or from another model. Run index again.")
+    if any("lines" not in source for chunk in data["chunks"] for source in chunk["sources"]):
+        raise ValueError(f"The index in {index_dir} is from an older version. Run index again.")
     return data["chunks"], vectors, data["candidates"]
 
 

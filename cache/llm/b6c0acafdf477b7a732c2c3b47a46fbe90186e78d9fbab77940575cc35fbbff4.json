@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "The exact word search found nothing. Let me try a semantic search to find any mentions of OpenStack or related private cloud experience.", "action": {"tool": "search", "query": "OpenStack private cloud platform experience", "people": null}}}

@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "I need to find candidates with hands-on experience with OpenStack. Let me search for this.", "action": {"tool": "find_candidates", "conditions": [{"field": "text", "values": ["OpenStack"], "exclude": false}], "min_years": null, "max_years": null, "sort_by": null}}}

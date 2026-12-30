@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "I need to find Adrian Cole's expected salary from his resume.", "action": {"tool": "get_profile", "people": ["Adrian Cole"]}}}

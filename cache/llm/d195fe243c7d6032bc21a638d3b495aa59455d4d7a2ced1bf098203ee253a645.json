@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "I need to find Noah Williams's email address from his resume.", "action": {"tool": "get_profile", "people": ["resume_002"]}}}

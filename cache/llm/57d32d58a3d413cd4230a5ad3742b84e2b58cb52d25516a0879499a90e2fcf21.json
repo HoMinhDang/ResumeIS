@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "Charlotte Wilson is the candidate. Now I need to see her full resume to find the job just before Caledonian Research Centre.", "action": {"tool": "get_profile", "people": ["resume_018"]}}}

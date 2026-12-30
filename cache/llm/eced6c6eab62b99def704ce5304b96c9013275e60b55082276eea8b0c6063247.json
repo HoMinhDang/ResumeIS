@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "I need to compare the education of Imogen Featherwick and Anneli Vingrava to see who has a master's degree.", "action": {"tool": "get_profile", "people": ["Imogen Featherwick", "Anneli Vingrava"]}}}

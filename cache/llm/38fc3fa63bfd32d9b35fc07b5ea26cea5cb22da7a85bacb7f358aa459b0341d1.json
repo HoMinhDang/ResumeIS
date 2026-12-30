@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "First I need to find Imogen Featherwick's bachelor's degree field.", "action": {"tool": "get_profile", "people": ["Imogen Featherwick"]}}}

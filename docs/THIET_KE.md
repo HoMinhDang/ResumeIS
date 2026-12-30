@@ -1,6 +1,6 @@
 # Thiết kế hệ thống – Task 1
 
-Phiên bản: v5, bản chốt (30/12/2026, sau 2 vòng phản biện; xem `Bien_ban_phan_bien.md`). Hạn nộp: 11h ngày 1/1/2027, một người làm. `extract` và `index` đã có code.
+Phiên bản: v5, bản chốt (30/12/2026, sau 2 vòng phản biện; xem `Bien_ban_phan_bien.md`). Hạn nộp: 11h ngày 1/1/2027, một người làm. `extract`, `index` và `ask` đã có code.
 Mỗi quyết định có mã `D..` để tham chiếu khi phản biện.
 
 ## 1. Overview
@@ -27,7 +27,7 @@ eval: chạy lại đúng ba bước trên với data/resumes, rồi so với la
   4. 5 file/câu liên tiếp **không kết nối được** (timeout không tính): dừng, thoát mã khác 0, giữ kết quả đã xong; chạy lại thì tiếp tục từ cache.
   5. Câu lỗi vẫn có một dòng ra: `answer` bắt đầu bằng `[ERROR]`, `citations: []`, `answerable: false`. Khi dừng ở bước 4, mọi câu còn lại cũng được ghi như vậy. `eval` nhận biết lỗi qua trạng thái nội bộ, không suy từ `answerable`.
   6. Kết quả lỗi/fallback không bao giờ được cache.
-- **D2c.** `llm.py` ước lượng token trước mỗi lần gọi. `ask`: vượt ngân sách thì bớt chunk vector hạng thấp trước, không bớt người đã được chọn; vẫn vượt thì chia lô khi trả lời rồi gộp bằng code, và ghi cảnh báo. `extract`: CV quá dài thì tách theo trang rồi gộp. So `usage.prompt_tokens` với ước lượng và kiểm `finish_reason` để phát hiện server cắt ngầm.
+- **D2c.** `llm.py` ước lượng token trước mỗi lần gọi. `ask`: mỗi tool trả tối đa 24.000 ký tự (khoảng 6.000 token), phần bị bỏ được ghi tên người; `scan` chia lô theo cùng mức này. `extract`: CV quá dài thì tách theo trang rồi gộp. So `usage.prompt_tokens` với ước lượng và kiểm `finish_reason` để phát hiện server cắt ngầm.
 - **D3.** OCR, layout và embedding chạy CPU, model được tải sẵn trong Docker image. Chỉ LLM cần dịch vụ ngoài.
 - **D4.** Không dùng LangChain hay vector DB. Vài nghìn chunk thì ma trận numpy là đủ.
 
@@ -43,9 +43,10 @@ ResumeIS/
 │   ├── extract.py          # text -> JSON hợp lệ schema
 │   ├── index.py            # chunk, dò nguồn, bảng ứng viên, lưu/đọc store, tìm kiếm
 │   ├── embed.py            # text -> vector bằng bge-m3
-│   ├── ask.py              # tìm kiếm, trả lời, kiểm quote
+│   ├── ask.py              # agent, các tool, kiểm quote
+│   ├── career.py           # tính thời gian làm việc từ ngày trên CV
 │   ├── evaluate.py         # mọi metric
-│   └── prompts/            # extract.txt, plan.txt, scan.txt, answer.txt, judge.txt
+│   └── prompts/            # extract.txt, ask.txt, scan.txt, judge.txt
 ├── tests/test_contract.py  # chạy 4 lệnh trên bộ nhỏ, kiểm format
 ├── labels/  ie_gold.json, qa_gold.jsonl, judge_human.jsonl, LABELING.md, dataset.json, corpus_facts.csv
 ├── data/    resume.schema.json, job_description.md, resumes/, reference/ (PDF gốc của CV scan/JPG), SOURCES.md, licenses/
@@ -87,17 +88,22 @@ ResumeIS/
   - Mỗi chunk: `resume_id`, `kind`, `text`, `sources: [{page, quote}]`; một mục trải qua hai trang có hai nguồn. Cách cũ (200 token, chồng 40) để dành làm mốc so sánh cho Task 2.
 - **D18.** Embedding: `bge-m3`, chạy CPU bằng `onnxruntime`, bản int8 `Xenova/bge-m3` (570 MB) cố định revision. Đo trên 40 CV dev (486 chunk) và 8 câu hỏi dev: int8 mất 21 giây, RAM 1,1 GB, Recall@3 0,875, MRR 0,900; bản đầy đủ (2,3 GB) mất 57 giây, 1,9 GB, 0,938 và 0,917; Recall@1, @5, @10 bằng nhau. 8 câu là quá ít để kết luận bản nào tốt hơn, nên **không đưa các số này vào REPORT.md**.
 - **D18a.** (Thêm 30/12, người làm quyết định.) **Hybrid search.** Một lần chạy model cho cả vector dense (nghĩa) và sparse (trọng số từng token, tìm đúng từ), lưu chung trong `vectors.npz`. Lớp sparse là file `sparse_linear.pt` 3,5 KB của `BAAI/bge-m3`, đọc bằng numpy. Đã đối chiếu với ví dụ trong README của model: điểm sparse 0,191 so với 0,196. `search(mode=...)` có `dense`, `sparse`, `hybrid` (mặc định); hybrid gộp hai bảng xếp hạng bằng RRF, k = 60, không có tham số phải chỉnh. Đo sơ bộ trên dev, 8 câu: hybrid Recall@5 bằng dense (0,938), Recall@10 cao hơn (1,000 so với 0,938), MRR thấp hơn (0,900 so với 0,938). Với 150 câu tự sinh từ bảng ứng viên, ba cách ngang nhau (MRR 0,978–0,979). **Chưa có bằng chứng hybrid tốt hơn**; so lại ở Task 2 khi có `eval`.
-- **D19.** Bảng ứng viên: từ JSON, mỗi người một dòng gọn (tên, email, phone, địa điểm, chức danh, công ty, kỹ năng, ngôn ngữ, học vấn, chứng chỉ, tên dự án). Mỗi giá trị kèm `page` và dòng nguồn nguyên văn, do code dò lại trong text trang. Bảng chỉ lưu ngày bắt đầu, kết thúc của từng mục; **số năm kinh nghiệm do `ask` tính bằng code** từ các ngày đó, dòng nguồn là các dòng ngày tháng đã dùng, theo ngày mốc: `ask` dùng ngày hiện tại, `eval` dùng ngày cố định ghi trong `labels/`.
+- **D19.** Bảng ứng viên: từ JSON, mỗi người một dòng gọn (tên, email, phone, địa điểm, chức danh, công ty, kỹ năng, ngôn ngữ, học vấn, chứng chỉ, tên dự án). Mỗi giá trị kèm `page` và dòng nguồn nguyên văn, do code dò lại trong text trang. Bảng chỉ lưu ngày bắt đầu, kết thúc của từng mục; **thời gian do code tính** (`career.py`) lúc `ask` nạp index, theo ngày mốc: `ask` dùng tháng hiện tại, `eval` dùng ngày cố định ghi trong `labels/`. Độ dài = kết thúc trừ bắt đầu; các việc trùng thời gian chỉ tính một lần; ngày chỉ có năm coi là giữa năm và kết quả ghi "about". Dòng nguồn là các dòng ngày tháng đã dùng.
 
 ### 3.4 `ask`
 
 - **D20.** Đọc câu hỏi chịu lỗi: nhận `question`/`query`/`text`, thiếu `id` thì dùng số dòng. Mỗi câu vào có đúng một dòng ra, kể cả khi lỗi.
-- **D21.** Lập kế hoạch rồi mới tìm. LLM nhận câu hỏi + danh sách tên ứng viên, trả về `scope` (`specific`/`corpus`), các `resume_id` được nhắc kèm **phần tên xuất hiện trong câu hỏi**, `needs_jd`, và `rank_by_years` (có/không). Code nhận một id khi: câu hỏi chứa chính `resume_id` đó; hoặc phần tên có thật trong câu hỏi và mọi từ của nó (bỏ `'s`) khớp ≥ 0,9 với tên trong CV. "Maya" đạt; "Daniel Brown" không thành "Daniel Brooks". Nếu ngay sau phần tên trong câu hỏi còn một từ viết hoa thì từ đó cũng phải khớp, để LLM không lách bằng cách chỉ trả về "Daniel". Nhiều người cùng khớp thì lấy tất cả. CV không có `name` thì dùng dòng đầu trang 1 làm tên tạm để định tuyến, không ghi vào JSON.
-  - **`specific`:** tìm vector trong CV của những người đó, top 5 mỗi người, cộng dòng của họ trong bảng. Không còn id hợp lệ nào thì chuyển sang `corpus`; prompt có tên thật nên LLM tự thấy người được hỏi không có trong kho.
-  - **`corpus`:** quét bảng ứng viên theo lô **lớn nhất vừa ngân sách token** (khoảng 200 token mỗi người), dòng của người được nhắc tên có mặt trong mọi lô; LLM chọn mọi người liên quan, không giới hạn số lượng. Bước quét chỉ gửi **giá trị**, không gửi dòng nguồn, và trả về mã E của các mục liên quan; bước trả lời chỉ nhận các mục đó kèm dòng nguồn, không nhận cả hàng, cộng với top 5 vector toàn kho. Nếu `rank_by_years`, code sắp xếp số năm trên cả kho và đưa thứ tự đó vào bằng chứng, LLM không tự so giữa các lô.
-- **D22.** `data/job_description.md` luôn được đưa vào nhánh `corpus`, và vào nhánh `specific` khi `needs_jd`.
+- **D21.** (Đổi 30/12, người làm quyết định: LLM là agent.) Mỗi bước LLM trả về một JSON gồm `thought` và một `action`; code thực hiện rồi gửi kết quả lại. Tối đa 4 bước (`ROUNDS`), bước cuối bắt buộc là `answer`. Dùng JSON qua `ask_json` chứ không dùng tool calling của server, nên chạy được với mọi server và phát lại được từ cache. Các hành động:
+  - **`find_candidates`** (code): **mọi** người thỏa tất cả điều kiện `{field, values, exclude}`, khớp nguyên từ, một trong các `values` là đủ; `exclude` cho câu phủ định. Trường: kỹ năng, ngôn ngữ, việc (bất kỳ / hiện tại / gần nhất), dự án, học vấn, chứng chỉ, địa điểm, và `text` (từ bất kỳ trong CV). Thêm `min_years`, `max_years`, `sort_by`.
+  - **`get_profile`** (code): toàn bộ chunk của tối đa 5 người, kèm thời lượng từng việc và tổng kinh nghiệm.
+  - **`search`** (code): hybrid search, 20 chunk khi tìm toàn kho, 5 chunk mỗi người khi có tên. LLM tự viết truy vấn, nên không cần ghép JD vào câu hỏi.
+  - **`scan`** (LLM): đọc bảng của mọi ứng viên theo lô, cho tiêu chí mờ như "hợp với JD". Tối đa 2 lần mỗi câu.
+  - **`answer`**: trả lời, kết thúc.
+- **D21a.** Code giữ các ràng buộc: (1) dò tên trong câu hỏi, báo cho LLM ai được nhắc tới và ai chỉ **gần giống** ("Daniel Brown" không phải Daniel Brooks); đây là lời nhắc, không chặn cứng; (2) lặp lại y nguyên một hành động thì phải trả lời ngay; (3) trước khi từ chối phải thử `search`, `get_profile` hoặc `scan`, trừ khi tên đã cho thấy không có người đó; (4) liệt kê từ hai người trở lên mà mới chỉ dùng `search` thì phải kiểm lại bằng `find_candidates`. Mục 3 và 4 chỉ nhắc một lần mỗi câu.
+- **D22.** `data/job_description.md` luôn có trong prompt của agent (khoảng 350 token).
 - **D23.** Mọi bằng chứng đưa cho LLM là một danh sách có mã `E1, E2…`: một chunk, hoặc một mục của bảng ứng viên gồm **giá trị + dòng nguồn nguyên văn**; đều có `resume_id`, `page`. LLM trả về `answer`, `answerable`, `resume_ids` (người thuộc đáp án, chỉ dùng nội bộ), và citation dạng (mã E, quote). Code tự điền `resume_id`, `page`.
-- **D24.** Code kiểm quote với text của trang: chuẩn hoá Unicode, gạch ngang, bullet, khoảng trắng, hoa thường, rồi khớp gần đúng ≥ 0,9; **chữ số phải khớp chính xác**. Khớp thì ghi ra đoạn nguyên văn trong trang. Mã E là mục của bảng ứng viên thì dùng luôn dòng nguồn mà code đã dò. Không khớp nhưng mã E hợp lệ thì lấy dòng giống nhất trong đúng E đó, **chỉ khi** độ giống ≥ 0,6 và mọi số trong quote đều có trong dòng đó. Không đạt thì loại citation. Không còn citation nào thì hỏi lại một lần, kèm danh sách quote bị loại; vẫn không có thì chuyển thành `answerable: false`. Số lần thay dòng và số lần chuyển được ghi vào metrics.
+- **D24.** Code kiểm quote với các dòng gốc của đúng mã E đó. Bỏ qua dấu câu, khoảng trắng, hoa thường; **chữ số phải có đủ**. Thử lần lượt: nguyên đoạn liền; từng phần của quote nằm ở các dòng khác nhau (chunk xếp lại thứ tự so với trang); 1–4 dòng liền nhau chứa ≥ 80% số từ; từng dòng của đoạn dài. Ba cách sau cũng phải đủ 80% số từ. Khớp thì ghi ra **dòng nguyên văn trong trang**; các dòng không liền nhau thành nhiều trích dẫn riêng, nhờ index lưu số thứ tự dòng (`lines`). Mã E là mục của bảng ứng viên thì dùng luôn dòng nguồn. Không đạt thì loại citation. Không còn citation nào thì hỏi lại một lần, kèm danh sách quote bị loại; vẫn không có thì chuyển thành `answerable: false`.
+- **D24a.** Mọi bước của lần chạy gần nhất được ghi vào `.store/ask_trace.jsonl` để tìm nguyên nhân câu sai.
 - **D25.** Thông tin không có trong CV, hoặc người không có trong kho → `answerable: false`, `citations: []`, câu trả lời nói rõ là không tìm thấy.
 - **D26.** Nội dung CV được đặt trong thẻ dữ liệu; prompt nói rõ không làm theo chỉ dẫn nằm trong CV.
 

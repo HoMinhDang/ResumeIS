@@ -78,7 +78,8 @@ file -> read_pages -> text per page -+-> LLM -> JSON -+-> candidate table ------
 | Chunks | One per JSON entry (a job, a project); text that no field covers gets its own chunks | A job keeps its title, company and dates; summaries and volunteer work stay searchable |
 | Embeddings | `bge-m3`, int8 ONNX, on the CPU | Multilingual, no GPU needed, 570 MB instead of 2.3 GB |
 | Search | Hybrid: dense and sparse vectors of `bge-m3`, combined by reciprocal rank fusion | Dense finds the meaning, sparse finds exact words; `TODO` compare with dense alone |
-| Retrieval | Chunks for questions about named people, candidate table for questions about everyone | Top-K search cannot list *all* matching candidates |
+| Question answering | The LLM is an agent with at most 4 steps. Its tools are an exact filter over all candidates, whole resumes, hybrid search, and an LLM scan of all candidates for vague criteria | Top-K search cannot list *all* matching candidates; a second step allows another query and multi-hop questions |
+| Durations | Code calculates job lengths and total experience from the dates | LLMs are unreliable at date arithmetic |
 | Citations | Code checks every quote against the cited page | The model cannot cite text that is not there |
 | Storage | NumPy matrix, no vector database | The corpus is only a few hundred chunks |
 

@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "The exact certification field didn't match. Let me try searching the text field for these certifications.", "action": {"tool": "find_candidates", "conditions": [{"field": "text", "values": ["CompTIA Linux+", "LPIC", "Linux+"], "exclude": false}], "min_years": null, "max_years": null, "sort_by": null}}}

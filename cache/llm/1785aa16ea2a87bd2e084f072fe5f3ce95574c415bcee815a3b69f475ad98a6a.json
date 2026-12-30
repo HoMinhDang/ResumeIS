@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "I need to find candidates who describe breaking up or rebuilding a monolith. Let me search for relevant terms.", "action": {"tool": "search", "query": "breaking up monolith or rebuilding monolith into microservices", "people": null}}}

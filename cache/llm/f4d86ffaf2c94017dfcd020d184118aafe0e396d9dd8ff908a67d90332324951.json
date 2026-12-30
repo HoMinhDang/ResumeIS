@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "Botir Yusupov has 22 years 9 months of total experience and worked as a Lead Cloud Engineer. Let me get his full profile to confirm details.", "action": {"tool": "get_profile", "people": ["Botir Yusupov"]}}}

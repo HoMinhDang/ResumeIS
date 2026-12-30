@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "The question asks about Daniel Brown, but no candidate by that name exists. Daniel Brooks is a different person.", "action": {"tool": "answer", "answer": "No candidate named Daniel Brown is in the resumes, so the question cannot be answered.", "answerable": false, "resume_ids": [], "citations": []}}}

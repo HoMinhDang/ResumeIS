@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "I need to find Heloise Bramwell's resume to see her job history at Pinebridge Software Collective and Halcyon Ridge Interactive.", "action": {"tool": "get_profile", "people": ["Heloise Bramwell"]}}}
