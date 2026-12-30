@@ -1,6 +1,6 @@
 # Thiết kế hệ thống – Task 1
 
-Phiên bản: v5, bản chốt (30/12/2026, sau 2 vòng phản biện; xem `Bien_ban_phan_bien.md`). Hạn nộp: 11h ngày 1/1/2027, một người làm. `extract`, `index` và `ask` đã có code.
+Phiên bản: v5, bản chốt (30/12/2026, sau 2 vòng phản biện; xem `Bien_ban_phan_bien.md`). Hạn nộp: 11h ngày 1/1/2027, một người làm. Cả 4 lệnh đã có code.
 Mỗi quyết định có mã `D..` để tham chiếu khi phản biện.
 
 ## 1. Overview
@@ -18,6 +18,8 @@ eval: chạy lại đúng ba bước trên với data/resumes, rồi so với la
 ```
 
 - **D1.** Mọi lệnh gọi LLM đi qua một client kiểu OpenAI, cấu hình trong `.env`: `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`. Phát triển bằng Qwen local. Nhiệt độ 0.
+> **Cập nhật 31/12, người làm quyết định: chưa làm Docker, chạy local thuần.** `./setup.sh` là "one-command setup" mà đề cho phép thay cho `Dockerfile`: tạo `.venv`, cài gói, tải model OCR/layout/embedding, tạo `.env`. LLM là một server kiểu OpenAI do người chạy tự bật (model và lệnh ghi trong README). D2, D2a và các mốc Docker ở D45, mục 6 không còn áp dụng.
+
 - **D2.** Người chấm không truy cập được máy tác giả. `docker compose` mặc định dựng cả LLM: service `ollama`, service `model-pull` tự tải model (đã có thì bỏ qua, không cần mạng), và `app` chỉ chạy khi `model-pull` xong (`service_completed_successfully`). Không dùng profile. Context đặt rõ bằng `OLLAMA_CONTEXT_LENGTH`. Muốn dùng API khác thì điền `LLM_BASE_URL` trong `.env`, khi đó `model-pull` cũng bỏ qua: compose dùng `${LLM_BASE_URL:-http://ollama:11434/v1}`, `.env.example` để trống biến này, chạy trên host mặc định `localhost`. Số trong report đo bằng đúng cấu hình mặc định được nộp.
 - **D2a.** Trong container: thư mục dự án mount vào `/work` (cũng là thư mục làm việc, nên `.store/`, `data/`, `labels/` còn nguyên giữa các lần `run --rm`); model OCR/embedding nằm ở `/opt/models`, ngoài vùng mount. Thư mục ngoài dự án được đưa vào bằng `-v <dir>:/input -v <dir>:/output`; README ghi nguyên văn lệnh này, và khi không tìm thấy `--input` thông báo lỗi nhắc lại nó. Compose chạy **CPU**; khi phát triển thì chạy LLM bằng GPU trên host, cùng model và cùng bản lượng tử. Chạy thẳng trên host cũng được: `pip install`, model OCR/embedding tự tải lần đầu.
 - **D2b.** **Một chính sách lỗi LLM duy nhất cho cả 4 lệnh:**
@@ -108,6 +110,10 @@ ResumeIS/
 - **D26.** Nội dung CV được đặt trong thẻ dữ liệu; prompt nói rõ không làm theo chỉ dẫn nằm trong CV.
 
 ## 4. Cách đánh giá
+
+> **Cập nhật 30/12, người làm quyết định: `eval` chỉ làm đúng những gì đề yêu cầu.** Cách tính chính xác ghi ở `REPORT.md` mục 3.1 và `ris/evaluate.py`. Khác với các mục dưới:
+> - **Bỏ:** D27a (`corpus_facts.csv`), D30 (ResumeBench), D35 (đo lỗi OCR), D37b (độ phủ context), `eval --no-cache`.
+> - **Đổi:** không có `dataset.json`; thư mục CV và ngày mốc (12/2026) là hằng số trong `evaluate.py`. Ghép cặp ở D33 lấy cặp giống nhất trước, không dùng Hungarian, để khỏi thêm thư viện. `judge_human.jsonl` (D39) có thêm câu trả lời viết lại vì hệ thống không sai câu dev nào.
 
 ### 4.1 Dữ liệu và nhãn
 
