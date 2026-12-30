@@ -10,6 +10,7 @@ from unittest import mock
 import numpy as np
 
 from ris import extract, index, llm
+from ris.embed import Vectors
 
 EMPTY = {
     "name": None, "email": None, "phone": None, "location": None,
@@ -19,6 +20,13 @@ EMPTY = {
 
 def job(title, company, start, end, description=None):
     return {"title": title, "company": company, "start_date": start, "end_date": end, "description": description}
+
+
+def fake_vectors(dense, sparse):
+    """`sparse` is one {token: weight} per text."""
+    entries = [(row, token, weight) for row, tokens in enumerate(sparse) for token, weight in tokens.items()]
+    rows, tokens, weights = (np.array(column) for column in zip(*entries))
+    return Vectors(np.array(dense, np.float32), rows, tokens, weights)
 
 
 def find(items, field):
@@ -77,6 +85,23 @@ class ChunkTest(unittest.TestCase):
         self.assertEqual("\n".join(s["quote"] for c in chunks for s in c["sources"]), pages[0])
 
 
+class SearchTest(unittest.TestCase):
+    chunks = [{"resume_id": r, "text": t} for r, t in (("a", "near"), ("a", "both"), ("b", "word"), ("b", "none"))]
+    vectors = fake_vectors([[1, 0], [0.8, 0.6], [0, 1], [-1, 0]], [{1: 0.5}, {7: 0.3}, {7: 0.9}, {1: 0.5}])
+
+    def search(self, **options):
+        with mock.patch.object(index, "embed", lambda texts: fake_vectors([[1, 0]], [{7: 1.0, 900: 1.0}])):
+            return [chunk["text"] for _, chunk in index.search("query", self.chunks, self.vectors, **options)]
+
+    def test_modes(self):
+        self.assertEqual(self.search(mode="dense"), ["near", "both", "word", "none"])
+        self.assertEqual(self.search(mode="sparse"), ["word", "both"])  # the others share no token
+        self.assertEqual(set(self.search(k=2)), {"both", "word"})  # good in both rankings beats best in one
+
+    def test_only_some_resumes(self):
+        self.assertEqual(self.search(resume_ids={"b"}), ["word", "none"])
+
+
 class BuildTest(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
@@ -87,7 +112,7 @@ class BuildTest(unittest.TestCase):
         self.ask = mock.Mock(return_value=EMPTY | {"name": "From LLM"})
         for target, name, value in [
             (index, "MANIFEST", self.dir / "manifest.json"),
-            (index, "embed", lambda texts: np.eye(len(texts), 1024, dtype=np.float32)),
+            (index, "embed", lambda texts: fake_vectors(np.eye(len(texts), 1024), [{5: 1.0}] * len(texts))),
             (index, "read_pages", lambda path: ("sha", ["Jane Roe\nSQL"])),
             (index, "cached_pages", lambda sha: ["Jane Roe\nSQL"]),
             (extract, "read_pages", lambda path: ("sha", ["From LLM\nSQL"])),

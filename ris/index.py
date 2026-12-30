@@ -9,6 +9,7 @@ import json
 import re
 import sys
 import unicodedata
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -16,7 +17,7 @@ from jsonschema import Draft202012Validator
 
 from . import llm
 from .config import STORE
-from .embed import MODEL, ModelError, embed
+from .embed import MODEL, ModelError, Vectors, embed, similarity
 from .extract import MANIFEST, extract_one, load_schema, write_json
 from .read import cached_pages, find_resumes, read_pages
 
@@ -25,6 +26,7 @@ NEAR = 10  # lines; values of one entry that are farther apart do not belong tog
 MAX_GAP = 2  # lines between two lines of an entry that are taken as part of it, such as a job's city
 MIN_WORDS = 8  # smaller groups of leftover lines share one chunk per page
 MAX_WORDS = 150  # longer groups of leftover lines are split
+RRF = 60  # the usual constant of reciprocal rank fusion; a larger one makes the top ranks count less
 
 HEADING_WORDS = set(
     "about and awards background career certificates certifications contact core courses credentials details"
@@ -339,7 +341,7 @@ def build(input_dir, index_dir=INDEX):
         return 1
     index_dir = Path(index_dir)
     index_dir.mkdir(parents=True, exist_ok=True)
-    np.save(index_dir / "vectors.npy", vectors)
+    np.savez(index_dir / "vectors.npz", **vectors._asdict())
     write_json(index_dir / "index.json", {"model": MODEL, "chunks": chunks, "candidates": candidates})
     print(f"{len(candidates)} resumes, {len(chunks)} chunks indexed, {len(skipped)} skipped")
     if llm.is_down():
@@ -351,15 +353,36 @@ def build(input_dir, index_dir=INDEX):
 def load(index_dir=INDEX):
     """(chunks, vectors, candidates) of the last `build`."""
     index_dir = Path(index_dir)
-    data = json.loads((index_dir / "index.json").read_text(encoding="utf-8"))
-    vectors = np.load(index_dir / "vectors.npy")
-    if data["model"] != MODEL or len(vectors) != len(data["chunks"]):
+    try:
+        data = json.loads((index_dir / "index.json").read_text(encoding="utf-8"))
+        with np.load(index_dir / "vectors.npz") as saved:
+            vectors = Vectors(**saved)
+    except FileNotFoundError:
+        raise ValueError(f"There is no complete index in {index_dir}. Run index first.") from None
+    if data["model"] != MODEL or len(vectors.dense) != len(data["chunks"]):
         raise ValueError(f"The index in {index_dir} is incomplete or from another model. Run index again.")
     return data["chunks"], vectors, data["candidates"]
 
 
-def search(query, chunks, vectors, resume_ids=None, k=5):
-    """The k most similar chunks as [(score, chunk)], only from `resume_ids` if given."""
-    scores = vectors @ embed([query])[0]
-    order = [i for i in np.argsort(-scores) if resume_ids is None or chunks[i]["resume_id"] in resume_ids]
-    return [(float(scores[i]), chunks[i]) for i in order[:k]]
+def search(query, chunks, vectors, resume_ids=None, k=5, mode="hybrid"):
+    """The k best chunks as [(score, chunk)], only from `resume_ids` if given.
+
+    `mode` is "dense" (meaning), "sparse" (exact words) or "hybrid". Hybrid adds 1 / (RRF + rank)
+    of both rankings, because their scores have different scales.
+    """
+    dense, sparse = similarity(embed([query]), vectors)
+    allowed = [i for i, c in enumerate(chunks) if resume_ids is None or c["resume_id"] in resume_ids]
+    rankings = []
+    if mode != "sparse":
+        rankings.append(sorted(allowed, key=lambda i: -dense[i]))
+    if mode != "dense":  # a chunk that shares no word with the query has no rank
+        rankings.append(sorted((i for i in allowed if sparse[i] > 0), key=lambda i: -sparse[i]))
+    if mode == "hybrid":
+        scores = Counter()
+        for ranking in rankings:
+            for rank, i in enumerate(ranking, 1):
+                scores[i] += 1 / (RRF + rank)
+        best = scores.most_common(k)
+    else:
+        best = [(i, float((dense if mode == "dense" else sparse)[i])) for i in rankings[0][:k]]
+    return [(score, chunks[i]) for i, score in best]

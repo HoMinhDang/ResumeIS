@@ -75,6 +75,7 @@ file -> read_pages -> text per page -+-> LLM -> JSON -+-> candidate table ------
 | Email and phone | Must occur in the page text; otherwise regex or `null` | Prevents invented contact details |
 | Chunks | One per JSON entry (a job, a project); text that no field covers gets its own chunks | A job keeps its title, company and dates; summaries and volunteer work stay searchable |
 | Embeddings | `bge-m3`, int8 ONNX, on the CPU | Multilingual, no GPU needed, 570 MB instead of 2.3 GB |
+| Search | Hybrid: dense and sparse vectors of `bge-m3`, combined by reciprocal rank fusion | Dense finds the meaning, sparse finds exact words; `TODO` compare with dense alone |
 | Retrieval | Chunks for questions about named people, candidate table for questions about everyone | Top-K search cannot list *all* matching candidates |
 | Citations | Code checks every quote against the cited page | The model cannot cite text that is not there |
 | Storage | NumPy matrix, no vector database | The corpus is only a few hundred chunks |
