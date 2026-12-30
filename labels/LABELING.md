@@ -129,3 +129,11 @@ Lưu ý khi viết report: các PDF text đã được dùng để chọn cách 
 - "X có biết Java không?" mà CV không nhắc tới Java là **không trả lời được**: CV không ghi không có nghĩa là không biết.
 
 **Duyệt:** mở CV ở đúng trang, so `answer` và `quote`, xong đổi `checked_by` thành `"human"` và `done` thành `true`. `"ai_cross_check"` nghĩa là mới có model khác (Claude Haiku) tự trả lời lại và so, **chưa có người duyệt**: q001–q030 một agent, q031–q050 hai agent độc lập, không thấy đáp án nháp. `null` nghĩa là chưa ai kiểm (câu mới soạn, `done: false`). Câu hỏi nhiều người thì tìm từ khoá trên mọi CV để chắc là không sót ai. Chạy `python scripts/check_qa.py` để bắt lỗi format.
+
+## Chấm tay để kiểm LLM giám khảo
+
+`labels/judge_human.jsonl` có 18 câu trả lời của nhóm dev. Với mỗi dòng, so `answer` với `expected` rồi đổi `"human": null` thành `true` (đúng) hoặc `false` (sai). Đề yêu cầu **người chấm ít nhất 10 câu**; AI không được điền cột này. Chấm xong thì chạy lại `eval`: giám khảo chấm đúng các câu đó và `metrics.json` ghi tỷ lệ đồng thuận.
+
+- Đúng: nêu cùng dữ kiện. Khác cách viết, khác dạng ngày hoặc thêm chi tiết không mâu thuẫn vẫn là đúng.
+- Sai: khác số, khác ngày, kém chi tiết hơn đáp án, danh sách thiếu hoặc thừa mục, hoặc trả lời không tìm thấy.
+- `source`: `system` là câu trả lời thật của hệ thống; `edited` là câu do AI (Claude) viết lại, có câu vẫn đúng và có câu sai. Cần loại này vì hệ thống không trả lời sai câu dev nào, mà chỉ chấm câu đúng thì không biết giám khảo có phát hiện được lỗi không.

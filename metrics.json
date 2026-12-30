@@ -1,0 +1,340 @@
+{
+  "model": "local-model",
+  "today": "2026-12",
+  "extraction_fallbacks": [],
+  "dev": {
+    "extraction": {
+      "n_resumes": 40,
+      "fields": {
+        "name": {
+          "precision": 0.975,
+          "recall": 0.975,
+          "f1": 0.975,
+          "tp": 39,
+          "fp": 1,
+          "fn": 1
+        },
+        "email": {
+          "precision": 0.975,
+          "recall": 0.975,
+          "f1": 0.975,
+          "tp": 39,
+          "fp": 1,
+          "fn": 1
+        },
+        "phone": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 40,
+          "fp": 0,
+          "fn": 0
+        },
+        "education": {
+          "precision": 0.9932,
+          "recall": 0.9932,
+          "f1": 0.9932,
+          "tp": 293,
+          "fp": 2,
+          "fn": 2
+        },
+        "experience": {
+          "precision": 0.9981,
+          "recall": 0.9981,
+          "f1": 0.9981,
+          "tp": 519,
+          "fp": 1,
+          "fn": 1
+        },
+        "skills": {
+          "precision": 0.9544,
+          "recall": 0.9667,
+          "f1": 0.9605,
+          "tp": 377,
+          "fp": 18,
+          "fn": 13
+        },
+        "projects": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 61,
+          "fp": 0,
+          "fn": 0
+        },
+        "certifications": {
+          "precision": 0.9277,
+          "recall": 1.0,
+          "f1": 0.9625,
+          "tp": 77,
+          "fp": 6,
+          "fn": 0
+        }
+      },
+      "micro": {
+        "precision": 0.9803,
+        "recall": 0.9877,
+        "f1": 0.984,
+        "tp": 1445,
+        "fp": 29,
+        "fn": 18
+      },
+      "macro_f1": 0.983,
+      "micro_by_input_type": {
+        "image": {
+          "n_resumes": 13,
+          "precision": 0.9705,
+          "recall": 0.9801,
+          "f1": 0.9753,
+          "tp": 395,
+          "fp": 12,
+          "fn": 8
+        },
+        "scanned_pdf": {
+          "n_resumes": 13,
+          "precision": 0.968,
+          "recall": 0.981,
+          "f1": 0.9745,
+          "tp": 515,
+          "fp": 17,
+          "fn": 10
+        },
+        "text_pdf": {
+          "n_resumes": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 535,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "micro_by_layout": {
+        "designed": {
+          "n_resumes": 13,
+          "precision": 0.9868,
+          "recall": 0.989,
+          "f1": 0.9879,
+          "tp": 450,
+          "fp": 6,
+          "fn": 5
+        },
+        "multi-column": {
+          "n_resumes": 14,
+          "precision": 0.9825,
+          "recall": 0.986,
+          "f1": 0.9843,
+          "tp": 563,
+          "fp": 10,
+          "fn": 8
+        },
+        "single-column": {
+          "n_resumes": 13,
+          "precision": 0.9708,
+          "recall": 0.9886,
+          "f1": 0.9796,
+          "tp": 432,
+          "fp": 13,
+          "fn": 5
+        }
+      }
+    },
+    "retrieval": {
+      "n_questions": 20,
+      "recall@1": 0.5535,
+      "recall@3": 0.6911,
+      "recall@5": 0.8212,
+      "recall@10": 0.8401,
+      "mrr": 0.8876
+    },
+    "qa": {
+      "n_answerable": 20,
+      "n_unanswerable": 5,
+      "n_errors": 0,
+      "n_judge_failures": 0,
+      "correctness_judge": 1.0,
+      "correctness_code": 0.9,
+      "citation_accuracy": 0.9649,
+      "n_citations": 57,
+      "citation_recall": 0.942,
+      "n_evidence": 69,
+      "correct_refusal_rate": 1.0,
+      "wrong_refusal_rate": 0.0
+    }
+  },
+  "test": {
+    "extraction": {
+      "n_resumes": 10,
+      "fields": {
+        "name": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "email": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9,
+          "tp": 9,
+          "fp": 1,
+          "fn": 1
+        },
+        "phone": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "education": {
+          "precision": 1.0,
+          "recall": 0.9733,
+          "f1": 0.9865,
+          "tp": 73,
+          "fp": 0,
+          "fn": 2
+        },
+        "experience": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 136,
+          "fp": 0,
+          "fn": 0
+        },
+        "skills": {
+          "precision": 0.99,
+          "recall": 0.9802,
+          "f1": 0.9851,
+          "tp": 99,
+          "fp": 1,
+          "fn": 2
+        },
+        "projects": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 34,
+          "fp": 0,
+          "fn": 0
+        },
+        "certifications": {
+          "precision": 0.6842,
+          "recall": 0.7647,
+          "f1": 0.7222,
+          "tp": 13,
+          "fp": 6,
+          "fn": 4
+        }
+      },
+      "micro": {
+        "precision": 0.9796,
+        "recall": 0.9771,
+        "f1": 0.9783,
+        "tp": 384,
+        "fp": 8,
+        "fn": 9
+      },
+      "macro_f1": 0.9492,
+      "micro_by_input_type": {
+        "image": {
+          "n_resumes": 3,
+          "precision": 0.9391,
+          "recall": 0.931,
+          "f1": 0.9351,
+          "tp": 108,
+          "fp": 7,
+          "fn": 8
+        },
+        "scanned_pdf": {
+          "n_resumes": 4,
+          "precision": 0.9939,
+          "recall": 0.9939,
+          "f1": 0.9939,
+          "tp": 164,
+          "fp": 1,
+          "fn": 1
+        },
+        "text_pdf": {
+          "n_resumes": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 112,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "micro_by_layout": {
+        "designed": {
+          "n_resumes": 3,
+          "precision": 0.9664,
+          "recall": 0.9664,
+          "f1": 0.9664,
+          "tp": 115,
+          "fp": 4,
+          "fn": 4
+        },
+        "multi-column": {
+          "n_resumes": 3,
+          "precision": 0.9649,
+          "recall": 0.9565,
+          "f1": 0.9607,
+          "tp": 110,
+          "fp": 4,
+          "fn": 5
+        },
+        "single-column": {
+          "n_resumes": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 159,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    },
+    "retrieval": {
+      "n_questions": 20,
+      "recall@1": 0.4222,
+      "recall@3": 0.5905,
+      "recall@5": 0.6933,
+      "recall@10": 0.8893,
+      "mrr": 0.8151
+    },
+    "qa": {
+      "n_answerable": 20,
+      "n_unanswerable": 5,
+      "n_errors": 0,
+      "n_judge_failures": 0,
+      "correctness_judge": 0.95,
+      "correctness_code": 0.9,
+      "citation_accuracy": 0.7895,
+      "n_citations": 57,
+      "citation_recall": 0.8,
+      "n_evidence": 60,
+      "correct_refusal_rate": 1.0,
+      "wrong_refusal_rate": 0.0
+    }
+  },
+  "judge_validation": {
+    "n_graded_by_hand": 0,
+    "agreement": null,
+    "judge_too_lenient": 0,
+    "judge_too_strict": 0,
+    "disagreements": []
+  },
+  "llm_usage_of_this_run": {
+    "cache_hits": 235,
+    "cache_misses": 20,
+    "calls": 20,
+    "completion_tokens": 640,
+    "prompt_tokens": 6452,
+    "seconds": 10.5
+  }
+}
