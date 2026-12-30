@@ -2,13 +2,18 @@
 
 ## Cách làm
 
-1. Mở `labels/ie_gold.json`. Có sẵn **bản nháp do AI soạn** cho cả 50 CV; CV chưa duyệt có `labeled_by: "ai_draft"`, `done: false`; mở file ở `label_from` để đối chiếu.
+1. Mở `labels/ie_gold.json`. Có sẵn **bản nháp do AI soạn** cho cả 50 CV; CV chưa ai kiểm có `labeled_by: "ai_draft"`, `done: false`; mở file ở `label_from` để đối chiếu.
 2. So từng trường với CV, sửa chỗ sai. Duyệt xong một CV thì đổi `done` thành `true` và `labeled_by` thành `"ai_draft_human_reviewed"`.
 3. Chạy `python scripts/check_labels.py` (cần `pip install jsonschema pypdfium2`). Script bắt lỗi format và nhắc các giá trị không thấy trong file gốc.
 
 **Phải đọc CV, không chỉ đọc bản nháp.** Không xem kết quả của model, và không chép từ `data/external/*/labels`, cho đến khi duyệt xong CV đó. Chỉ CV có `done: true` mới được dùng để tính điểm.
 
 Report phải ghi rõ: nhãn do AI (Claude) soạn nháp từ nội dung từng trang, người làm duyệt và sửa; kèm số chỗ đã sửa (so với bản nháp gốc giữ ở `labels/ie_gold_ai_draft.json`, đừng sửa file này).
+
+Ý nghĩa của `labeled_by`:
+
+- `ai_draft_human_reviewed`: AI soạn nháp, người làm đã duyệt (20 CV đầu, gồm cả nhóm test).
+- `ai_draft_ai_cross_checked`: AI soạn nháp, hai agent Claude Haiku kiểm độc lập, **chưa có người duyệt** (30 CV thêm sau, đều thuộc dev). Người duyệt xong CV nào thì đổi CV đó thành `ai_draft_human_reviewed`.
 
 ## Nguyên tắc chung
 
@@ -34,7 +39,7 @@ Report phải ghi rõ: nhãn do AI (Claude) soạn nháp từ nội dung từng 
 | `projects` | Mọi mục trong phần dự án; `description` như trên | |
 | – `technologies` | Chỉ khi CV có dòng liệt kê riêng, không nhặt từ câu mô tả | `Tech: Html, Drupal` → `["Html", "Drupal"]` |
 | `certifications` | Mọi mục trong phần chứng chỉ | |
-| – `issuer` | Chỉ khi là **tổ chức** cấp. Dòng mô tả như "Distributed Systems Track" thì `null` | `Google` |
+| – `issuer` | Chỉ khi là **tổ chức** cấp. Dòng phụ ghi tên chương trình như "Distributed Systems Track" thì `null`; dòng đó không được lưu và không phải một chứng chỉ riêng | `Google` |
 | – `date` | Ngày cấp. Có khoảng thời hạn thì lấy ngày đầu | `Jul 2016 – Jul 2019` → `Jul 2016` |
 | `languages` | Chỉ tên ngôn ngữ, bỏ mức độ | `English (Bilingual)` → `English` |
 
