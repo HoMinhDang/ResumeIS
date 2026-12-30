@@ -53,12 +53,12 @@ Nhận xét:
 - [x] 17 PDF scan và 10 ảnh JPG: đã đủ 50 CV
 - [ ] `labels/ie_gold.json`: ít nhất 10 CV, nên làm 12–15, trải đều loại file và layout
 - [ ] `labels/qa_gold.jsonl`: ít nhất 20 câu, ít nhất 3 câu không trả lời được
-- [ ] `job_description.md`
+- [ ] `data/job_description.md`
 
 
 ## 5. Thứ tự làm
 
-1. `resume.schema.json` + quy tắc gán nhãn (chốt trước khi gán nhãn)
+1. `data/resume.schema.json` + quy tắc gán nhãn (chốt trước khi gán nhãn)
 2. `read_pages()`, chưa cần Qwen
 3. `extract`, rồi eval phần IE
 4. `index` + `ask`, rồi eval phần tìm kiếm và QA

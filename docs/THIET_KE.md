@@ -46,10 +46,8 @@ ResumeIS/
 │   ├── evaluate.py         # mọi metric
 │   └── prompts/            # extract.txt, plan.txt, scan.txt, answer.txt, judge.txt
 ├── tests/test_contract.py  # chạy 4 lệnh trên bộ nhỏ, kiểm format
-├── resume.schema.json
-├── job_description.md
 ├── labels/  ie_gold.json, qa_gold.jsonl, judge_human.jsonl, LABELING.md, dataset.json, corpus_facts.csv
-├── data/    resumes/, reference/ (PDF gốc của CV scan/JPG), SOURCES.md, licenses/
+├── data/    resume.schema.json, job_description.md, resumes/, reference/ (PDF gốc của CV scan/JPG), SOURCES.md, licenses/
 ├── cache/                  # phản hồi LLM + text trang của data/resumes, nộp kèm (D43)
 ├── .store/                 # sinh ra khi chạy, không nộp
 ├── docs/                   # đề bài, thiết kế, ghi chú, biên bản phản biện
@@ -73,7 +71,7 @@ ResumeIS/
 ### 3.2 `extract`
 
 - **D10.** Gửi text toàn bộ CV (có đánh dấu trang) cho LLM trong một lần gọi, yêu cầu JSON theo schema.
-- **D11.** Schema bên trong: xem `resume.schema.json`. Education `{school, degree, field, start_date, end_date}`; experience `{company, title, start_date, end_date, description}`; skills là danh sách chuỗi; projects `{name, description, technologies}`; certifications `{name, issuer, date}`. Thêm hai key ngoài đề là `location` và `languages` (đề cho phép: "at least these top-level keys"). Ngày giữ **nguyên văn** trong CV.
+- **D11.** Schema bên trong: xem `data/resume.schema.json`. Education `{school, degree, field, start_date, end_date}`; experience `{company, title, start_date, end_date, description}`; skills là danh sách chuỗi; projects `{name, description, technologies}`; certifications `{name, issuer, date}`. Thêm hai key ngoài đề là `location` và `languages` (đề cho phép: "at least these top-level keys"). Ngày giữ **nguyên văn** trong CV.
 - **D12.** Kiểm schema bằng `jsonschema`; sai thì gửi lại kèm lỗi một lần; vẫn sai thì ghi JSON hợp lệ với email/phone lấy bằng regex, các trường khác `null`/`[]`, và ghi cảnh báo. Lỗi kết nối theo D2b. Cuối lệnh in số file thành công/fallback.
 - **D13.** Email và phone phải xuất hiện trong text gốc (sau chuẩn hoá), nếu không thì thay bằng kết quả regex hoặc `null`.
 - **D14.** Thư mục output chỉ chứa đúng một `<resume_id>.json` cho mỗi CV.
@@ -92,7 +90,7 @@ ResumeIS/
 - **D21.** Lập kế hoạch rồi mới tìm. LLM nhận câu hỏi + danh sách tên ứng viên, trả về `scope` (`specific`/`corpus`), các `resume_id` được nhắc kèm **phần tên xuất hiện trong câu hỏi**, `needs_jd`, và `rank_by_years` (có/không). Code nhận một id khi: câu hỏi chứa chính `resume_id` đó; hoặc phần tên có thật trong câu hỏi và mọi từ của nó (bỏ `'s`) khớp ≥ 0,9 với tên trong CV. "Maya" đạt; "Daniel Brown" không thành "Daniel Brooks". Nếu ngay sau phần tên trong câu hỏi còn một từ viết hoa thì từ đó cũng phải khớp, để LLM không lách bằng cách chỉ trả về "Daniel". Nhiều người cùng khớp thì lấy tất cả. CV không có `name` thì dùng dòng đầu trang 1 làm tên tạm để định tuyến, không ghi vào JSON.
   - **`specific`:** tìm vector trong CV của những người đó, top 5 mỗi người, cộng dòng của họ trong bảng. Không còn id hợp lệ nào thì chuyển sang `corpus`; prompt có tên thật nên LLM tự thấy người được hỏi không có trong kho.
   - **`corpus`:** quét bảng ứng viên theo lô **lớn nhất vừa ngân sách token** (khoảng 200 token mỗi người), dòng của người được nhắc tên có mặt trong mọi lô; LLM chọn mọi người liên quan, không giới hạn số lượng. Bước quét chỉ gửi **giá trị**, không gửi dòng nguồn, và trả về mã E của các mục liên quan; bước trả lời chỉ nhận các mục đó kèm dòng nguồn, không nhận cả hàng, cộng với top 5 vector toàn kho. Nếu `rank_by_years`, code sắp xếp số năm trên cả kho và đưa thứ tự đó vào bằng chứng, LLM không tự so giữa các lô.
-- **D22.** `job_description.md` luôn được đưa vào nhánh `corpus`, và vào nhánh `specific` khi `needs_jd`.
+- **D22.** `data/job_description.md` luôn được đưa vào nhánh `corpus`, và vào nhánh `specific` khi `needs_jd`.
 - **D23.** Mọi bằng chứng đưa cho LLM là một danh sách có mã `E1, E2…`: một chunk, hoặc một mục của bảng ứng viên gồm **giá trị + dòng nguồn nguyên văn**; đều có `resume_id`, `page`. LLM trả về `answer`, `answerable`, `resume_ids` (người thuộc đáp án, chỉ dùng nội bộ), và citation dạng (mã E, quote). Code tự điền `resume_id`, `page`.
 - **D24.** Code kiểm quote với text của trang: chuẩn hoá Unicode, gạch ngang, bullet, khoảng trắng, hoa thường, rồi khớp gần đúng ≥ 0,9; **chữ số phải khớp chính xác**. Khớp thì ghi ra đoạn nguyên văn trong trang. Mã E là mục của bảng ứng viên thì dùng luôn dòng nguồn mà code đã dò. Không khớp nhưng mã E hợp lệ thì lấy dòng giống nhất trong đúng E đó, **chỉ khi** độ giống ≥ 0,6 và mọi số trong quote đều có trong dòng đó. Không đạt thì loại citation. Không còn citation nào thì hỏi lại một lần, kèm danh sách quote bị loại; vẫn không có thì chuyển thành `answerable: false`. Số lần thay dòng và số lần chuyển được ghi vào metrics.
 - **D25.** Thông tin không có trong CV, hoặc người không có trong kho → `answerable: false`, `citations: []`, câu trả lời nói rõ là không tìm thấy.

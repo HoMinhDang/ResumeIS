@@ -55,7 +55,7 @@ A second model (Claude Haiku) then answered every question from the resumes on i
 
 `TODO` Human review: 0 of 30 done.
 
-`job_description.md` describes one target role, Junior Cloud Infrastructure Engineer. The level is defined by years of experience, not by age. The author chose the expected answer to "Which two candidates are the most relevant?" (q020): Devin Castellanos and Greta Vollmar have junior-level experience in cloud or DevOps roles and list both Linux and Ansible. No resume mentions OpenStack, Ceph, Podman or libvirt, so a good answer also states what is missing.
+`data/job_description.md` describes one target role, Junior Cloud Infrastructure Engineer. The level is defined by years of experience, not by age. The author chose the expected answer to "Which two candidates are the most relevant?" (q020): Devin Castellanos and Greta Vollmar have junior-level experience in cloud or DevOps roles and list both Linux and Ansible. No resume mentions OpenStack, Ceph, Podman or libvirt, so a good answer also states what is missing.
 
 ## 2. Architecture and choices
 
@@ -71,7 +71,7 @@ file -> read_pages -> text per page -+-> LLM -> JSON -> candidate table -+
 |---|---|---|
 | Text PDFs | Read the text layer with `pypdfium2`, keep its stored order | Reordering by detected layout moved dates away from their entries |
 | Scans and images | RapidOCR, with PP-DocLayoutV3 for reading order | OCR alone mixes the columns of multi-column pages |
-| Extraction | One LLM call per resume, validated against `resume.schema.json`, one retry | Section names and layouts vary too much for rules |
+| Extraction | One LLM call per resume, validated against `data/resume.schema.json`, one retry | Section names and layouts vary too much for rules |
 | Email and phone | Must occur in the page text; otherwise regex or `null` | Prevents invented contact details |
 | Retrieval | Chunks for questions about named people, candidate table for questions about everyone | Top-K search cannot list *all* matching candidates |
 | Citations | Code checks every quote against the cited page | The model cannot cite text that is not there |

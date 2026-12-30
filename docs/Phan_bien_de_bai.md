@@ -17,7 +17,7 @@ Hạn nộp: 11h ngày 1/1/2027.
 |---|---|
 | `index --input` là thư mục CV gốc hay thư mục JSON? | Nhận cả hai; thiếu JSON thì tự extract |
 | `ask` không có tham số chỉ index | Lưu index ở đường dẫn cố định; Docker phải mount volume |
-| `ask` không có tham số chỉ job description | Đọc `job_description.md` ở đường dẫn cố định; nếu câu hỏi chứa sẵn mô tả công việc thì ưu tiên nó |
+| `ask` không có tham số chỉ job description | Đọc `data/job_description.md` ở đường dẫn cố định; nếu câu hỏi chứa sẵn mô tả công việc thì ưu tiên nó |
 | `eval` chỉ nhận `labels/`, không nhận thư mục CV | Quy ước CV của mình nằm ở `data/resumes/` |
 | Format file câu hỏi | Giả định `{"id", "question"}`, ghi rõ trong README |
 | `resume_id` là gì | Tên file; xử lý trùng như `a.pdf` và `a.png` |

@@ -1,6 +1,6 @@
 """Check labels/ie_gold.json: python scripts/check_labels.py
 
-Validates finished and draft entries against resume.schema.json and, when the source PDF
+Validates finished and draft entries against data/resume.schema.json and, when the source PDF
 has a text layer, warns about values that do not appear in it (likely typos).
 """
 import json
@@ -41,7 +41,7 @@ def main():
         entries = json.loads(labels.read_text(encoding="utf-8"))
     except json.JSONDecodeError as e:
         sys.exit(f"{labels}: JSON hỏng ở dòng {e.lineno}, cột {e.colno}: {e.msg}")
-    validator = Draft202012Validator(json.loads((ROOT / "resume.schema.json").read_text(encoding="utf-8")))
+    validator = Draft202012Validator(json.loads((ROOT / "data/resume.schema.json").read_text(encoding="utf-8")))
     errors = done = 0
     for e in entries:
         rid = e["resume_id"]
