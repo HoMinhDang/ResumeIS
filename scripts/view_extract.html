@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>Kết quả extract</title>
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#f4f5f6, #17191c); --card: light-dark(#fff, #202327);
+  --line: light-dark(#d9dce0, #363b41); --dim: light-dark(#5c646d, #9aa3ad); --hit: light-dark(#ffe08a, #7a5c00);
+  --bad: light-dark(#b3261e, #ff9a8f); --badbg: light-dark(#ffd3cf, #6b1f1a);
+  --good: light-dark(#17692f, #8fdc9f); --goodbg: light-dark(#c9f0d1, #1c5229); --on: light-dark(#dfe9f8, #2b3b52); }
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; display: grid; grid-template: auto 1fr / 190px 1.1fr 1fr 1fr; gap: 1px;
+  background: var(--line); font: 14px/1.5 system-ui, sans-serif; }
+header { grid-column: 1 / -1; background: var(--card); padding: 8px 14px; display: flex; gap: 6px 18px; flex-wrap: wrap; align-items: baseline; }
+header b { font-size: 16px; } header span { color: var(--dim); }
+section, nav { background: var(--bg); overflow: auto; padding: 10px; min-width: 0; }
+nav { padding: 6px; }
+nav button[hidden] { display: none; }
+nav button:not([hidden]) { display: flex; justify-content: space-between; width: 100%; padding: 4px 8px; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; cursor: pointer; }
+nav button[aria-current=true] { background: var(--on); font-weight: 600; }
+h2 { font-size: 13px; margin: 0 0 8px; color: var(--dim); font-weight: 600; }
+img { width: 100%; display: block; margin-bottom: 10px; border: 1px solid var(--line); }
+pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 12.5px/1.6 ui-monospace, monospace; }
+mark { background: var(--hit); color: inherit; border-radius: 2px; }
+.field { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 6px 10px; margin-bottom: 8px; }
+.field > b { display: block; }
+.entry { border-top: 1px solid var(--line); padding: 4px 0; } .entry:first-of-type { border: 0; }
+.row { display: grid; grid-template-columns: 92px 1fr; gap: 8px; } .row > span:first-child { color: var(--dim); }
+.value { all: unset; cursor: pointer; border-radius: 3px; padding: 0 3px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.value:hover, .value:focus-visible { background: var(--on); } .value.sel { background: var(--hit); }
+.value.lost { text-decoration: underline dotted var(--dim); text-underline-offset: 3px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.none { color: var(--dim); }
+.wrong, mark.wrong { background: var(--badbg); border-bottom: 2px solid var(--bad); }
+.right, mark.right { background: var(--goodbg); border-bottom: 2px dashed var(--good); }
+.right.value::before { content: "✓ "; } .wrong.value::before { content: "✗ "; }
+.entry.wrong { border: 1px solid var(--bad); background: none; padding: 4px; }
+#errors { border-color: var(--bad); } #errors:empty { display: none; }
+#errors button.item { all: unset; display: block; width: 100%; cursor: pointer; padding: 3px 4px; border-top: 1px solid var(--line); }
+#errors button.item:hover, #errors button.item:focus-visible, #errors button.item.sel { background: var(--on); }
+#errors small { color: var(--dim); display: block; }
+nav label { display: block; padding: 4px 8px 8px; } .count { color: var(--bad); font-weight: 600; }
+</style>
+<header><b id="title"></b><span id="kind"></span>
+  <span><span class="wrong">✗ đỏ</span>: hệ thống trả sai. <span class="right">✓ xanh</span>: đáp án đúng. <span style="text-decoration: underline dotted">Gạch chấm</span>: không thấy nguyên văn trong text, chưa chắc sai. Bấm vào một lỗi hoặc giá trị để tìm trong text. Phím ← → để đổi CV.</span></header>
+<nav aria-label="Danh sách CV"><label><input type="checkbox" id="only"> Chỉ CV có lỗi</label><div id="list"></div></nav>
+<section><h2>CV gốc</h2><div id="images"></div></section>
+<section><h2>Tầng A: text đã đọc</h2><pre id="text"></pre></section>
+<section><h2>Tầng B: JSON</h2><div id="errors" class="field"></div><div id="json"></div></section>
+<script>
+const DATA = /*DATA*/[];
+const $ = id => document.getElementById(id);
+const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const norm = s => (s ?? "").toLowerCase().replace(/[^\p{L}\p{N}+#]/gu, "");
+let current = 0, text = "", squashed = "", positions = [];
+
+function loadText(pages) {
+  text = pages.map((p, i) => `── trang ${i + 1} ──\n${p}`).join("\n\n");
+  squashed = ""; positions = [];
+  for (let i = 0; i < text.length; i++) for (const c of norm(text[i])) { squashed += c; positions.push(i); }
+}
+function find(value) {
+  const key = norm(value), hits = [], inside = [];
+  // "Content design" must not match in "Content Designer", unless OCR glued words together
+  const inWord = i => /[\p{L}\p{N}]/u.test(text[i] ?? "");
+  for (let at = squashed.indexOf(key); key && at >= 0; at = squashed.indexOf(key, at + 1)) {
+    const from = positions[at], to = positions[at + key.length - 1] + 1;
+    (inWord(from - 1) || inWord(to) ? inside : hits).push([from, to]);
+  }
+  if (hits.length) return hits;
+  const pieces = findPieces(value);
+  return pieces.length || key.length <= 4 ? pieces : inside;
+}
+/* A value whose words are split by other text, as in "Harborline Software Sep 2021 - Mar / Guild 2023":
+   the words of the value, when all of them stand within three lines. */
+function findPieces(value) {
+  const words = (value ?? "").split(/\s+/).filter(norm);
+  if (words.length < 2) return [];
+  const starts = [0]; for (let i = 0; i < text.length; i++) if (text[i] === "\n") starts.push(i + 1);
+  for (let n = 0; n < starts.length; n++) {
+    const from = starts[n], used = [];
+    const tokens = [...text.slice(from, starts[n + 3] ?? text.length).matchAll(/\S+/g)];
+    const complete = words.every(word => {
+      const t = tokens.find(t => norm(t[0]) === norm(word) && !used.includes(t));
+      return t && used.push(t);
+    });
+    if (complete) return used.map(t => [from + t.index, from + t.index + t[0].length]).sort((a, b) => a[0] - b[0]);
+  }
+  return [];
+}
+const spans = (value, cls) => find(value).map(([from, to]) => ({ from, to, cls }));
+function showText(hits, scroll = true) {
+  // where two marks start together the longer one wins, so "Agile Scrum" is not hidden by "Agile"
+  hits.sort((a, b) => a.from - b.from || b.to - a.to);
+  const box = $("text"); box.textContent = ""; let end = 0;
+  for (const { from, to, cls } of hits) {
+    if (from < end) continue;
+    box.append(text.slice(end, from), make("mark", cls, text.slice(from, to))); end = to;
+  }
+  box.append(text.slice(end));
+  if (scroll) box.querySelector("mark")?.scrollIntoView({ block: "center" });
+}
+function select(element, hits) {
+  document.querySelectorAll(".sel").forEach(e => e.classList.remove("sel"));
+  element.classList.add("sel"); showText(hits);
+}
+function value(v, cls) {
+  if (v == null) return make("span", cls ? "value " + cls : "none", "null");
+  const b = make("button", "value " + (cls ?? (find(v).length ? "" : "lost")), v);
+  if (b.classList.contains("lost")) b.title = "Không tìm thấy nguyên văn trong text; không có nghĩa là sai";
+  b.onclick = () => select(b, spans(v, cls ?? ""));
+  return b;
+}
+
+// ---- comparison with the labels; `description` is not compared
+const KEYS = { education: ["school", "degree", "field"], experience: ["company", "title", "start_date"], projects: ["name"], certifications: ["name"] };
+let errors = [];
+function similar(a, b) {
+  const pairs = s => { const t = norm(s), out = []; for (let i = 0; i < t.length - 1; i++) out.push(t.slice(i, i + 2)); return out; };
+  const x = pairs(a), y = pairs(b), total = x.length + y.length; let common = 0;
+  for (const p of x) { const i = y.indexOf(p); if (i >= 0) { y.splice(i, 1); common++; } }
+  return total ? 2 * common / total : 0;
+}
+/* Pair each predicted item with the most similar label: [[pred, gold], ...]; null when there is no partner. */
+function pairUp(pred, gold, toText) {
+  const options = [];
+  pred.forEach((p, i) => gold.forEach((g, j) => {
+    const a = toText(p), b = toText(g);
+    options.push([norm(a) === norm(b) ? 2 : similar(a, b), -Math.abs(i - j), i, j]);
+  }));
+  options.sort((a, b) => b[0] - a[0] || b[1] - a[1]);
+  const partner = new Map(), used = new Set();
+  for (const [score, , i, j] of options) if (score >= 0.5 && !partner.has(i) && !used.has(j)) { partner.set(i, j); used.add(j); }
+  return [...pred.map((p, i) => [p, partner.has(i) ? gold[partner.get(i)] : null]), ...gold.filter((_, j) => !used.has(j)).map(g => [null, g])];
+}
+function compared(field, pred, gold, isLabeled) {
+  if (!isLabeled || norm(pred) === norm(gold)) return [value(pred)];
+  const wrong = value(pred, "wrong"), right = value(gold, "right");
+  errors.push({ field, pred, gold, element: wrong });
+  return pred == null ? [right] : gold == null ? [wrong] : [wrong, " ", right];
+}
+function strings(field, pred, gold) {
+  const box = make("div", "chips");
+  for (const [p, g] of gold ? pairUp(pred, gold, x => x) : pred.map(p => [p, null])) box.append(...compared(field, p, g, !!gold));
+  if (!box.childNodes.length) box.append(make("span", "none", "[]"));
+  return box;
+}
+function row(key, content) {
+  const r = make("div", "row"), cell = make("div"); cell.append(...content);
+  r.append(make("span", "", key), cell); return r;
+}
+function entry(section, pred, gold, isLabeled) {
+  const e = make("div", "entry"), whole = isLabeled && !(pred && gold);
+  if (whole) {
+    e.classList.add("wrong"); e.append(make("div", "count", pred ? "✗ Thừa cả mục này" : "✓ Thiếu cả mục này"));
+    const main = x => x && KEYS[section].map(k => x[k]).find(Boolean);
+    errors.push({ field: section, pred: main(pred), gold: main(gold), element: e });
+  }
+  for (const [k, v] of Object.entries(pred ?? gold)) {
+    const field = `${section}.${k}`, check = isLabeled && !whole && k !== "description";
+    e.append(row(k, Array.isArray(v) ? [strings(field, v, check ? gold[k] : null)] : compared(field, v, check ? gold[k] : null, check)));
+  }
+  return e;
+}
+function render(resume, gold) {
+  const box = $("json"); box.textContent = ""; errors = [];
+  for (const [key, v] of Object.entries(resume)) {
+    const f = make("div", "field"), g = gold?.[key];
+    if (!Array.isArray(v)) f.append(row(key, compared(key, v, g, !!gold)));
+    else {
+      f.append(make("b", "", `${key} (${v.length})`));
+      if (key in KEYS) {
+        const toText = x => KEYS[key].map(k => x[k] ?? "").join(" ");
+        for (const [p, q] of gold ? pairUp(v, g, toText) : v.map(x => [x, null])) f.append(entry(key, p, q, !!gold));
+      } else f.append(strings(key, v, g));
+    }
+    box.append(f);
+  }
+}
+function listErrors() {
+  const box = $("errors"); box.textContent = "";
+  if (!errors.length) return;
+  box.append(make("b", "count", `${errors.length} chỗ sai`));
+  for (const e of errors) {
+    const b = make("button", "item"), inText = e.gold && find(e.gold).length;
+    b.append(e.field + ": ");
+    if (e.pred) b.append(make("span", "wrong", "✗ " + e.pred), " ");
+    b.append(e.gold ? make("span", "right", "✓ " + e.gold) : "(thừa)");
+    if (!e.pred) b.append(" (thiếu)");
+    if (e.gold) b.append(make("small", "", inText ? "Text có đáp án đúng: lỗi do LLM hoặc do thứ tự dòng" : "Text không có đáp án đúng: lỗi ở tầng đọc"));
+    b.onclick = () => { select(b, [...spans(e.pred, "wrong"), ...spans(e.gold, "right")]); (e.element.isConnected ? e.element : b).scrollIntoView({ block: "nearest" }); };
+    box.append(b);
+  }
+}
+function open(i) {
+  current = i;
+  const d = DATA[current];
+  $("title").textContent = d.id; $("kind").textContent = d.kind + (d.gold ? "" : ", chưa gán nhãn");
+  $("images").replaceChildren(...d.images.map((src, n) => { const im = make("img"); im.src = src; im.alt = `${d.id}, trang ${n + 1}`; return im; }));
+  loadText(d.pages); render(d.resume, d.gold); listErrors();
+  document.querySelectorAll("section").forEach(s => s.scrollTop = 0);
+  showText(errors.flatMap(e => [...spans(e.pred, "wrong"), ...spans(e.gold, "right")]), false);
+  [...$("list").children].forEach((b, n) => b.setAttribute("aria-current", n === current));
+  $("list").children[current].scrollIntoView({ block: "nearest" });
+  history.replaceState(null, "", "#" + d.id);
+}
+function step(by) {
+  const shown = DATA.map((_, i) => i).filter(i => !$("list").children[i].hidden || i === current);
+  open(shown[(shown.indexOf(current) + by + shown.length) % shown.length]);
+}
+DATA.forEach((d, i) => {
+  loadText(d.pages); render(d.resume, d.gold);
+  const b = make("button", "", d.id);
+  if (d.gold) b.append(make("span", errors.length ? "count" : "none", errors.length ? `✗ ${errors.length}` : "✓"));
+  d.wrong = errors.length; b.onclick = () => open(i); $("list").append(b);
+});
+$("only").onchange = () => {
+  [...$("list").children].forEach((b, i) => b.hidden = $("only").checked && !DATA[i].wrong);
+  if ($("only").checked && !DATA[current].wrong) step(1);
+};
+onkeydown = e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); };
+const asked = DATA.findIndex(d => "#" + d.id === location.hash), firstWrong = DATA.findIndex(d => d.wrong);
+open(asked >= 0 ? asked : Math.max(0, firstWrong));
+</script>
+</html>
