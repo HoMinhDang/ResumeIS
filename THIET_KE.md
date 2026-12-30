@@ -103,7 +103,7 @@ ResumeIS/
 
 - **D27.** AI soạn nháp nhãn 20 CV (trải đều 3 loại × 3 layout) từ file gốc, người làm duyệt và sửa từng CV, **trước khi** xem kết quả model trên các CV đó; danh sách và quy tắc ở `labels/LABELING.md`; chạy thử pipeline chỉ dùng CV ngoài nhóm này. Khoảng 30 câu hỏi: 10 đơn, 6 nhiều người, 6 so sánh/JD, 8 không trả lời được; ưu tiên hỏi cả nội dung ở trang 2.
 - **D27a.** Câu hỏi cả kho chỉ xoay quanh tối đa 3 thuộc tính, trong đó **một thuộc tính không có cột trong bảng ứng viên** (ví dụ "từng làm việc với khách hàng ngành bán lẻ") và được báo cáo riêng, để không chỉ đo phần dễ. Người làm soát 3 thuộc tính đó trên **mọi** CV và ghi vào `labels/corpus_facts.csv`, chỉ viết câu hỏi này sau khi danh sách CV đã đóng băng (D45).
-- **D28.** `qa_gold.jsonl`: `{id, question, type, answerable, split, expected_answer, key_facts, resume_ids, evidence: [{resume_id, page, quote}]}`.
+- **D28.** `qa_gold.jsonl`: `{id, split, category, question, answerable, type, answer, alias, resume_ids, evidence: [{resume_id, page, quote}], reason, done}`; `type` quyết định format của `answer` và cách so bằng code (xem `labels/LABELING.md`).
 - **D29.** Chia dev/test: 10 CV và 15 câu để chỉnh prompt; 10 CV và 15 câu chỉ chạy khi chốt. Report ghi riêng hai nhóm.
 - **D30.** (Tuỳ chọn; người làm quyết định giữ, dù Trọng tài đề nghị bỏ.) Careerflow ResumeBench 20 PDF, chỉ IE. **Chưa xác nhận được giấy phép**: chỉ dùng sau khi người làm đọc file giấy phép trên trang tải; nếu không cho phép phân phối lại thì không nộp kèm PDF, và không đưa số của bộ này vào report. Mỗi thư mục nhãn có `dataset.json` khai thư mục CV và ngày mốc, nên cùng lệnh `eval --labels labels_careerflow/` chạy được; kết quả ở file metrics riêng.
 
@@ -124,7 +124,7 @@ ResumeIS/
 
 - **D38.** Độ đúng: đáp án dạng số, tên thì so bằng code; đáp án tập ứng viên so `resume_ids` nội bộ, phải **bằng đúng** tập nhãn, thừa người là sai. LLM giám khảo chấm mọi câu trả lời được; report ghi cả số của code và của giám khảo.
 - **D39.** Người làm chấm tay ít nhất 10 câu lấy từ nhóm dev, có cả câu đúng lẫn câu sai. `judge_human.jsonl` lưu nguyên (câu hỏi, đáp án, **câu trả lời đã chấm**, nhãn người); `eval` cho giám khảo chấm lại chính các bộ này để tính tỷ lệ đồng thuận, độc lập với câu trả lời hiện tại.
-- **D40.** Độ chính xác trích dẫn: citation đúng khi trùng `(resume_id, page)` **và** quote giao với quote nhãn hoặc chứa một `key_fact`; kèm recall. Tỷ lệ quote có thật được báo cáo riêng, vì D24 khiến số này gần như luôn 100%.
+- **D40.** Độ chính xác trích dẫn: citation đúng khi trùng `(resume_id, page)` **và** quote giao với quote nhãn hoặc chứa `answer`/`alias`; kèm recall. Tỷ lệ quote có thật được báo cáo riêng, vì D24 khiến số này gần như luôn 100%.
 - **D41.** Từ chối đúng = số câu không trả lời được mà hệ thống từ chối / tổng số câu đó. Báo cáo kèm tỷ lệ từ chối nhầm trên câu trả lời được. Câu bị lỗi kỹ thuật tính là **sai ở mọi metric**, kể cả từ chối; `metrics.json` ghi `n_errors`.
 
 ### 4.5 Tái lập

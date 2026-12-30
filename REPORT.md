@@ -39,7 +39,19 @@ Both sources ship their own ground truth. We did not copy it. We used it only as
 
 ### 1.3 Question answering labels
 
-`TODO` Describe `labels/qa_gold.jsonl`: number of questions by type, number of unanswerable ones, and how they were written and checked.
+`labels/qa_gold.jsonl` has 30 questions, split evenly into dev and test.
+
+| | Single candidate | Multiple candidates | Comparison | Job description | Unanswerable |
+|---|---|---|---|---|---|
+| Questions | 10 | 6 | 3 | 3 | 8 |
+
+Every answer has a fixed type (string, number, percent, date, list or unanswerable) and one allowed format, so code can grade it the same way each time. This answer format follows a Zalo AI Challenge dataset; the questions are new. Each answerable question also stores the resumes, pages and exact quotes that support the answer.
+
+The unanswerable questions cover missing information, people who are not in the corpus, names close to a real candidate, false premises, and a skill that no resume mentions.
+
+An AI assistant (Claude) drafted the questions. For multi-candidate questions, it searched all 50 resumes for the relevant term so that no candidate was missed.
+
+`TODO` Human review: 0 of 30 done.
 
 `job_description.md` describes one target role, Cloud Infrastructure Engineer. No resume mentions OpenStack, Ceph, Podman, libvirt or Terraform, so no candidate meets every requirement. A good answer to "who fits best?" must therefore compare partial matches and state what is missing.
 

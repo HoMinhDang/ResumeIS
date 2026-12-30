@@ -87,18 +87,29 @@ Nhãn lấy từ file gốc ở `label_from` cho dễ đọc.
 
 Lưu ý khi viết report: các PDF text đã được dùng để chọn cách đọc PDF, nên nhóm test chỉ độc lập với việc chỉnh prompt và model.
 
-## Câu hỏi QA (làm sau khi đóng băng danh sách CV)
+## Câu hỏi QA
 
-Mỗi dòng của `labels/qa_gold.jsonl` là một câu:
+`labels/qa_gold.jsonl` có 30 câu, mỗi dòng một câu. Cách ghi đáp án (`type`, `answer`, `alias`) theo kiểu bộ dữ liệu của Zalo AI Challenge để chấm được bằng code; câu hỏi là câu mới viết cho bộ CV này. Thêm `resume_ids` và `evidence` vì đề yêu cầu nguồn CV/trang.
 
 ```json
-{"id": "q001", "split": "dev", "question": "Where did Maya Bennett study?", "type": "single", "answerable": true, "expected_answer": "University of Brighton", "key_facts": ["University of Brighton"], "resume_ids": ["resume_007"], "evidence": [{"resume_id": "resume_007", "page": 1, "quote": "University of Brighton"}]}
+{"id": "q004", "split": "dev", "category": "single", "question": "By what percentage did Marcus Evans reduce stockouts at Horizon Goods?", "answerable": true, "type": "percent", "answer": 29, "alias": [], "resume_ids": ["resume_041"], "evidence": [{"resume_id": "resume_041", "page": 1, "quote": "Reduced stockouts by 29% through improved demand reviews"}], "done": false}
 ```
 
-- `type`: `single`, `multi`, `comparison`, `jd`, `unanswerable`.
-- `resume_ids`: những người **thuộc đáp án**, phải đủ và không thừa.
+**Mỗi `type` có một format duy nhất:**
+
+| `type` | `answer` | Coi là đúng khi |
+|---|---|---|
+| `string` | Chuỗi, lấy nguyên từ CV | Trùng `answer` hoặc một `alias`, không tính hoa thường và khoảng trắng |
+| `number` | Số, không kèm đơn vị | Bằng nhau |
+| `percent` | Số, không kèm `%` | Bằng nhau |
+| `date` | `YYYY`, `YYYY-MM` hoặc `YYYY-MM-DD`, chỉ chi tiết đến mức CV ghi | Bằng nhau sau khi quy về cùng dạng |
+| `list` | Mảng, một phần tử vẫn là mảng | Đúng **cả tập**: thiếu hoặc thừa đều sai. Không xét thứ tự |
+| `unanswerable` | `null`, kèm `reason` | Hệ thống trả `answerable: false` |
+
+- `category`: `single`, `multi`, `comparison`, `jd`, `unanswerable`.
+- `resume_ids`: những người **thuộc đáp án**, phải đủ và không thừa. Câu so sánh thì `evidence` có cả người không được chọn.
 - `quote`: chép nguyên văn một đoạn ngắn đủ chứng minh; `page` đếm từ 1; ảnh luôn là trang 1.
-- Câu không trả lời được: `answerable: false`, `expected_answer: null`, ba danh sách còn lại để `[]`. Nên có đủ kiểu: thông tin CV không ghi, người không có trong kho, tên gần giống người có thật, câu hỏi chứa tiền đề sai.
+- `reason` của câu không trả lời được: `not_in_resume` (CV không ghi), `person_not_in_corpus` (không có người này), `similar_name` (tên gần giống người có thật), `false_premise` (câu hỏi giả định sai), `no_candidate` (không CV nào nhắc tới).
 - "X có biết Java không?" mà CV không nhắc tới Java là **không trả lời được**: CV không ghi không có nghĩa là không biết.
-- Khoảng 30 câu: 10 `single`, 6 `multi`, 6 `comparison`/`jd`, 8 `unanswerable`, chia đều dev/test. Có vài câu hỏi nội dung ở trang 2.
-- Câu hỏi cả kho: soát thuộc tính đó trên **mọi** CV và ghi vào `labels/corpus_facts.csv` trước khi viết đáp án.
+
+**Duyệt:** mở CV ở đúng trang, so `answer` và `quote`, xong đổi `done` thành `true`. Câu hỏi nhiều người thì tìm từ khoá trên mọi CV để chắc là không sót ai. Chạy `python scripts/check_qa.py` để bắt lỗi format.
