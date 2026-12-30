@@ -28,6 +28,218 @@
     }
   },
   {
+    "resume_id": "resume_002",
+    "split": "dev",
+    "label_from": "data/resumes/text_pdf/single-column/resume_002.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Noah Williams",
+      "email": "noah.williams@example.com",
+      "phone": "+1 (202) 555-0126",
+      "location": "Manchester, UK",
+      "education": [
+        {"school": "Manchester Metropolitan University", "degree": "BSc", "field": "Cyber Security", "start_date": "2013", "end_date": "2017"}
+      ],
+      "experience": [
+        {"company": "Fortis Financial", "title": "Information Security Analyst", "start_date": "2022", "end_date": "Present", "description": "Improved detection and response processes across a financial services environment supporting 1,800 colleagues.\nTuned monitoring rules and investigation playbooks to reduce non-actionable alerts by 43%.\nPartnered with infrastructure teams to remediate critical vulnerabilities within agreed service targets."},
+        {"company": "Signal Defence", "title": "Information Security Analyst", "start_date": "2019", "end_date": "2022", "description": "Investigated security events and supported incident coordination for managed service customers across the UK.\nBuilt practical awareness workshops and phishing follow-up guidance that improved reporting rates by 36%.\nDocumented evidence and control improvements to support customer assurance reviews and annual audits."}
+      ],
+      "skills": ["Incident response", "Threat detection", "Vulnerability management", "Microsoft Sentinel", "Defender", "AWS", "ISO 27001", "Risk assessment", "Security awareness"],
+      "projects": [
+        {"name": "Incident Readiness Playbook", "technologies": [], "description": "Created concise response checklists and ran tabletop exercises with technology and business teams. Exercises clarified ownership and reduced escalation delays."}
+      ],
+      "certifications": [
+        {"name": "Certified Information Systems Security Professional", "issuer": "ISC2", "date": "2024"}
+      ],
+      "languages": ["English", "Italian"]
+    }
+  },
+  {
+    "resume_id": "resume_003",
+    "split": "dev",
+    "label_from": "data/resumes/text_pdf/single-column/resume_003.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "LUCAS MARTINS",
+      "email": "lucas.martins@example.com",
+      "phone": "+1 (202) 555-0122",
+      "location": "Lisbon, Portugal",
+      "education": [
+        {"school": "Universidade Nova de Lisboa", "degree": "MSc", "field": "Information Systems", "start_date": "2013", "end_date": "2017"}
+      ],
+      "experience": [
+        {"company": "Atlas Mobility", "title": "Senior Product Manager", "start_date": "2022", "end_date": "Present", "description": "Owned the rider experience roadmap for a mobility platform operating in 12 European cities.\nLed two cross-functional squads to launch flexible booking, increasing repeat usage by 21% in six months.\nEstablished a discovery cadence combining interviews, funnel analysis and experiments to guide investment."},
+        {"company": "Waypoint Digital", "title": "Product Coordinator", "start_date": "2019", "end_date": "2022", "description": "Managed B2B workflow products from concept to launch in close partnership with design and engineering.\nSimplified account activation and reduced average onboarding time from nine days to four.\nAligned commercial and technical teams around measurable goals, transparent priorities and regular launch reviews."},
+        {"company": "Westbridge Partners", "title": "Associate, Customer-focused product development", "start_date": "2017", "end_date": "2019", "description": "Supported client projects from research and planning through delivery, building a strong foundation in customer\u0002focused product development.\nMaintained accurate project documentation, coordinated stakeholder feedback and presented clear recommendations to senior colleagues."}
+      ],
+      "skills": ["Discovery", "Roadmapping", "Prioritisation", "Experiment design", "SQL", "Customer interviews", "Cross-functional leadership", "Agile planning", "Go-to-market"],
+      "projects": [
+        {"name": "Accessible Journey Planner", "technologies": [], "description": "Piloted step-free route preferences and clearer transfer information with 60 riders. Findings shaped a practical accessibility roadmap and partner requirements."},
+        {"name": "Team Knowledge & Practice Library", "technologies": [], "description": "Developed practical templates, examples and onboarding resources for customer-focused product development. Shared lessons through monthly peer sessions and made proven approaches easier to reuse."}
+      ],
+      "certifications": [
+        {"name": "Professional Scrum Product Owner I", "issuer": "Scrum.org", "date": "2024"}
+      ],
+      "languages": ["English", "French"]
+    }
+  },
+  {
+    "resume_id": "resume_004",
+    "split": "dev",
+    "label_from": "data/resumes/text_pdf/single-column/resume_004.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Alex Robinson",
+      "email": "alex.robinson@example.com",
+      "phone": "+1 (202) 555-0120",
+      "location": "Atlanta, GA",
+      "education": [
+        {"school": "Georgia State University", "degree": "MS", "field": "Human Resource Management", "start_date": "2013", "end_date": "2017"}
+      ],
+      "experience": [
+        {"company": "Kindred Health", "title": "People & Culture Partner", "start_date": "2022", "end_date": "Present", "description": "Partnered with senior leaders across a 360-person healthcare technology organisation during rapid growth.\nRedesigned manager onboarding and coaching support, increasing new manager confidence scores by 26 points.\nLed engagement action planning that improved employee participation to 91% and strengthened team follow-through."},
+        {"company": "Crescent Partners", "title": "People & Culture Partner", "start_date": "2019", "end_date": "2022", "description": "Delivered recruitment, employee relations and development support for teams across three regional offices.\nCreated clear career frameworks and promotion guidance to improve consistency and employee visibility.\nFacilitated leadership workshops focused on feedback, inclusive decision-making and effective team communication."}
+      ],
+      "skills": ["Workforce planning", "Manager coaching", "Employee relations", "Performance growth", "Inclusion", "Engagement", "Workday", "Culture Amp", "Greenhouse"],
+      "projects": [
+        {"name": "Career Growth Framework", "technologies": [], "description": "Co-designed transparent role expectations and growth conversations with 40 employees. Pilot improved clarity of career opportunities by 31 points."},
+        {"name": "Team Knowledge & Practice Library", "technologies": [], "description": "Developed practical templates, examples and onboarding resources for people development and workplace culture. Shared lessons through monthly peer sessions and made proven approaches easier to reuse."}
+      ],
+      "certifications": [
+        {"name": "SHRM Certified Professional", "issuer": "SHRM", "date": "2024"}
+      ],
+      "languages": ["English", "Italian"]
+    }
+  },
+  {
+    "resume_id": "resume_006",
+    "split": "dev",
+    "label_from": "data/resumes/text_pdf/single-column/resume_006.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Cormac Featherstone",
+      "email": "cormac.featherstone@example.com",
+      "phone": "+1 555-0175",
+      "location": "Bristol, United Kingdom",
+      "education": [
+        {"school": "Severnvale Metropolitan University", "degree": "Bachelor of Science", "field": "Information Systems", "start_date": "2010", "end_date": "2013"}
+      ],
+      "experience": [
+        {"company": "Harrowgate Data Stewardship", "title": "Lead Database Administrator", "start_date": "02/2024", "end_date": "01/2026", "description": "Owned the health, performance, and recovery posture of the database estate behind the company's core platform. Led a high-availability redesign that turned a fragile single-point setup into something that survived a node loss without anyone paging in. Set the backup and restore standards the rest of the engineering org now follows."},
+        {"company": "Pendlebury Storage Systems", "title": "Senior Database Administrator", "start_date": "11/2021", "end_date": "01/2024", "description": "Ran the production databases for a busy transactional product and acted as the escalation point for the gnarliest performance incidents. Drove an indexing and query-tuning effort that cut the worst report times from minutes to seconds. Built the runbooks that let on-call engineers handle routine failovers without waking a specialist."},
+        {"company": "Thistledown Records Engineering", "title": "Database Administrator", "start_date": "10/2019", "end_date": "11/2021", "description": "Managed schema evolution and data migrations for a product going through rapid growth. Introduced a controlled, reviewed migration process that ended a long run of risky ad hoc changes. Partnered with developers to design data models that held up as the workload scaled."},
+        {"company": "Marlowe Hill Data Services", "title": "Database Administrator", "start_date": "07/2017", "end_date": "10/2019", "description": "Maintained and tuned databases supporting several internal applications with very different access patterns. Set up proactive monitoring that caught capacity problems well before they became outages. Led a consolidation effort that retired a sprawl of underused instances and trimmed the maintenance burden."},
+        {"company": "Ravenglass Information Works", "title": "Junior Database Administrator", "start_date": "03/2016", "end_date": "06/2017", "description": "Supported the operations team with backups, restores, and routine maintenance across a mixed fleet of databases. Learned to read execution plans and turn a vague slowness complaint into a concrete, fixable query problem. Documented the recovery procedures that had previously lived only in one senior colleague's head."},
+        {"company": "Coldharbour Systems Bureau", "title": "Database Support Analyst", "start_date": "10/2014", "end_date": "02/2016", "description": "First database-focused role, handling support tickets and assisting senior staff with maintenance windows. Built small scripts that automated the most repetitive health checks and freed the team for higher-value work. Got hands-on with monitoring tooling and developed the instinct for spotting trouble before users reported it."}
+      ],
+      "skills": ["Microsoft SQL", "Postgresql", "NoSql", "Gitlab", "Communication", "CI/CD (Gitlab, Jenkins)", "Nginx", "Agile Scrum", "Ansible", "Laravel", "Rust"],
+      "projects": [
+        {"name": "Freight Manifest Data Platform", "technologies": [], "description": "Architected the data layer for a freight and shipping platform that tracked manifests across a high volume of daily movements. Tuned the storage and query design so the busiest lookups stayed fast even at peak season. Containerized the database tooling so the environment could be recreated identically across staging and production."},
+        {"name": "Restaurant Operations Dashboard Backend", "technologies": [], "description": "Built the data backend for a food-services dashboard that gave restaurant managers a live view of orders and stock. Modeled the schema so the lightweight web front end could pull exactly what it needed without heavy joins. Set up the refresh cadence so the figures on screen stayed trustworthy throughout service."}
+      ],
+      "certifications": [],
+      "languages": ["English"]
+    }
+  },
+  {
+    "resume_id": "resume_007",
+    "split": "dev",
+    "label_from": "data/resumes/text_pdf/multi-column/resume_007.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Maya Bennett",
+      "email": "maya.bennett@example.com",
+      "phone": "+1 (202) 555-0110",
+      "location": "London, UK",
+      "education": [
+        {"school": "University of Brighton", "degree": "BA", "field": "Communication Design", "start_date": "2013", "end_date": "2017"}
+      ],
+      "experience": [
+        {"company": "Northstar Health", "title": "Senior Product Designer", "start_date": "2022", "end_date": "Present", "description": "Led a patient booking redesign across web and mobile, increasing completed appointments by 28% in six months.\nBuilt an accessible component library used by six squads; reduced design handoff time from five days to two.\nPartnered with clinicians and engineers to test early concepts with 42 patients and prioritise launch scope."},
+        {"company": "Studio Assembly", "title": "Product Designer", "start_date": "2019", "end_date": "2022", "description": "Designed self-service journeys for retail and education clients, improving task success from 64% to 89%.\nIntroduced weekly critique and research playback sessions to align a distributed team of 12 specialists.\nDelivered responsive interfaces, motion studies and production specifications for eight product launches."},
+        {"company": "Westbridge Partners", "title": "Associate, Digital product design", "start_date": "2017", "end_date": "2019", "description": "Supported client projects from research and planning through delivery, building a strong foundation in digital product design.\nMaintained accurate project documentation, coordinated stakeholder feedback and presented clear recommendations to senior colleagues."}
+      ],
+      "skills": ["Interaction design", "Design systems", "Prototyping", "Usability testing", "Interviewing", "Journey mapping", "Figma", "FigJam", "Adobe Creative Cloud"],
+      "projects": [
+        {"name": "CareConnect Design System", "technologies": [], "description": "Created 64 reusable components and practical accessibility guidance. Supported adoption with office hours, examples and a contribution workflow."},
+        {"name": "Team Knowledge & Practice Library", "technologies": [], "description": "Developed practical templates, examples and onboarding resources for digital product design. Shared lessons through monthly peer sessions and made proven approaches easier to reuse."}
+      ],
+      "certifications": [
+        {"name": "UX Design Professional Certificate", "issuer": "Google", "date": "2024"}
+      ],
+      "languages": ["English", "French"]
+    }
+  },
+  {
+    "resume_id": "resume_009",
+    "split": "dev",
+    "label_from": "data/resumes/text_pdf/multi-column/resume_009.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Marcus Wexley",
+      "email": "marcus.wexley@example.com",
+      "phone": "+1 555-0137",
+      "location": "Bristol, United Kingdom",
+      "education": [
+        {"school": "Aldermere University of Technology", "degree": "BSc", "field": "Computing and Information Systems", "start_date": "2004", "end_date": "2007"}
+      ],
+      "experience": [
+        {"company": "Harrowgate Insight Partners", "title": "Lead Data Specialist", "start_date": "Dec 2022", "end_date": "Present", "description": "Lead a small team responsible for the integrity of the company's core reporting platform, setting standards for validation and lineage. I own the relationship with downstream stakeholders and translate fuzzy business questions into reliable, repeatable datasets."},
+        {"company": "Pellmire Analytics Group", "title": "Principal Data Engineer", "start_date": "Jan 2020", "end_date": "Oct 2022", "description": "Rebuilt a brittle batch reporting estate into a tested, well-documented pipeline that finance and operations could finally trust. I also introduced a review process for new data sources that cut recurring quality incidents substantially."},
+        {"company": "Crowthorne Data Labs", "title": "Senior Data Engineer", "start_date": "Oct 2016", "end_date": "Nov 2019", "description": "Designed and maintained ingestion processes feeding the customer analytics warehouse, working closely with product teams on event tracking. I mentored two junior engineers and led the migration away from a fragile hand-rolled scheduler."},
+        {"company": "Vauntley Information Systems", "title": "Data Engineer", "start_date": "Feb 2014", "end_date": "Aug 2016", "description": "Built reporting datasets for the commercial team and acted as the go-to person for reconciling figures across disparate source systems. I documented previously tribal knowledge so the team could onboard new starters without weeks of hand-holding."},
+        {"company": "Brennick Quantitative Services", "title": "Business Intelligence Developer", "start_date": "Sep 2011", "end_date": "Feb 2014", "description": "Developed dashboards and curated datasets for a fast\u0002growing operations group, partnering with analysts to define consistent metrics. I helped retire a sprawl of conflicting spreadsheets into a single agreed source of truth."},
+        {"company": "Tindlewood Reporting Co.", "title": "Junior Data Analyst", "start_date": "Jun 2008", "end_date": "Aug 2011", "description": "Produced regular operational reports and investigated data discrepancies for the support and logistics teams. This is where I learned how much careful validation matters before anyone makes a decision from a number."}
+      ],
+      "skills": ["CI/CD (Gitlab, Jenkins)", "MySQL", "Communication", "Jira", "Python", "Agile Scrum", "Linux", "Confluence", "Nginx", "C"],
+      "projects": [
+        {"name": "Site Telemetry Consolidation Platform", "technologies": [], "description": "Led the data workstream for a platform that pulled equipment telemetry from dozens of construction sites into a single analytical store. My focus was defining the canonical schema and the validation rules that kept noisy field readings from corrupting downstream reporting."},
+        {"name": "Learner Progress Data Hub", "technologies": [], "description": "Built the data layer behind a hub combining course engagement and fulfilment records for an online learning provider. I designed the reconciliation logic that married learner activity with shipment and access data so the team could report on outcomes end to end."}
+      ],
+      "certifications": [
+        {"name": "Certified Data Quality Practitioner", "issuer": null, "date": null}
+      ],
+      "languages": ["English"]
+    }
+  },
+  {
+    "resume_id": "resume_010",
+    "split": "dev",
+    "label_from": "data/resumes/text_pdf/multi-column/resume_010.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Lennart Rauschert",
+      "email": "lennart.rauschert@example.com",
+      "phone": "+1 555-0101",
+      "location": "Stuttgart, Germany",
+      "education": [
+        {"school": "Hochschule Adlerstein", "degree": "MSc", "field": "Information Management", "start_date": "2014", "end_date": "2018"},
+        {"school": "Fernkolleg Weidenbach", "degree": "BSc", "field": "Business Informatics", "start_date": "2012", "end_date": "2014"},
+        {"school": "Berufsakademie Lindholm", "degree": "Diploma", "field": "Business Process Management", "start_date": "2008", "end_date": "2012"}
+      ],
+      "experience": [
+        {"company": "Brightmoor Advisory Works", "title": "Business Analyst", "start_date": "May 2024", "end_date": "Present", "description": "Gather and shape requirements for a product team delivering internal tooling, running workshops that turn vague asks into agreed scope. I keep the backlog grounded in real user needs and act as translator between commercial stakeholders and engineering."},
+        {"company": "Nebelhardt Consulting Haus", "title": "Business Analyst", "start_date": "Dec 2022", "end_date": "May 2024", "description": "Led requirements analysis for a process-automation rollout, mapping current workflows before proposing leaner replacements. I produced the specifications the delivery team built from and validated outcomes against the original business case."},
+        {"company": "Samarqand Raqamli Yechimlar", "title": "Junior Business Analyst", "start_date": "May 2021", "end_date": "Oct 2022", "description": "Supported a senior analyst on a regional platform project, documenting processes and writing up user stories. I learned how to interview reluctant stakeholders and tease out the requirements they did not know they had."},
+        {"company": "Talgrund Systemberatung", "title": "Requirements Analyst", "start_date": "Nov 2019", "end_date": "May 2021", "description": "Captured and maintained the requirements baseline for a software project serving an internal operations group. This role taught me to write specifications precise enough that nobody had to guess what was meant later."}
+      ],
+      "skills": ["Jira", "Agile Scrum", "Communication", "Linux", "Confluence", "CI/CD (Gitlab, Jenkins)", "Gitlab", "Sql", "Docker", "Cyber Security", "JavaScript", "C"],
+      "projects": [
+        {"name": "Learner Pathway Requirements Study", "technologies": [], "description": "Acted as business analyst for a redesign of an online learning provider's course pathways, charting how learners moved through content. I produced the requirements and acceptance criteria that turned a fuzzy improvement brief into something the team could build and measure."},
+        {"name": "Staff Attrition Prediction Tool", "technologies": [], "description": "Took on a machine learning engineer role for an HR analytics prototype that flagged employees at risk of leaving. I built the modelling pipeline and worked with HR partners to make the outputs interpretable enough that managers would actually trust them."}
+      ],
+      "certifications": [],
+      "languages": ["English"]
+    }
+  },
+  {
     "resume_id": "resume_011",
     "split": "dev",
     "label_from": "data/resumes/text_pdf/multi-column/resume_011.pdf",
@@ -61,6 +273,37 @@
     }
   },
   {
+    "resume_id": "resume_013",
+    "split": "dev",
+    "label_from": "data/resumes/text_pdf/designed/resume_013.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Leila Morgan",
+      "email": "leila.morgan@example.com",
+      "phone": "+1 (202) 555-0112",
+      "location": "Amsterdam, Netherlands",
+      "education": [
+        {"school": "University of the Arts London", "degree": "MA", "field": "Brand Communication", "start_date": "2013", "end_date": "2017"}
+      ],
+      "experience": [
+        {"company": "Fieldwork Collective", "title": "Brand & Creative Strategist", "start_date": "2022", "end_date": "Present", "description": "Developed brand positioning for a sustainable homeware business entering three European markets.\nLed a six-person creative team on an integrated launch reaching 3.2 million people in its first quarter.\nEstablished a verbal identity and campaign toolkit adopted by 24 regional marketing partners."},
+        {"company": "Paper & Form", "title": "Brand & Creative Strategist", "start_date": "2019", "end_date": "2022", "description": "Translated customer interviews and cultural research into distinctive narratives for consumer brands.\nDirected identity, packaging and digital projects from briefing through production and launch review.\nBuilt long-term client relationships that increased repeat project revenue by 31% in one year."},
+        {"company": "Westbridge Partners", "title": "Associate, Brand strategy and storytelling", "start_date": "2017", "end_date": "2019", "description": "Supported client projects from research and planning through delivery, building a strong foundation in brand strategy and storytelling.\nMaintained accurate project documentation, coordinated stakeholder feedback and presented clear recommendations to senior colleagues."}
+      ],
+      "skills": ["Positioning", "Audience insight", "Brand architecture", "Art direction", "Copywriting", "Campaign planning", "Workshops", "Creative briefs", "Stakeholder alignment"],
+      "projects": [
+        {"name": "Second Nature Launch", "technologies": [], "description": "Connected a circular packaging story across retail, social and editorial channels. Campaign testing lifted unaided brand recall by 19 points."},
+        {"name": "Team Knowledge & Practice Library", "technologies": [], "description": "Developed practical templates, examples and onboarding resources for brand strategy and storytelling. Shared lessons through monthly peer sessions and made proven approaches easier to reuse."},
+        {"name": "Creative Briefing Playbook", "technologies": [], "description": "Built a practical briefing framework connecting audience needs, brand positioning and creative decisions. Shared examples and facilitated workshops to help client teams commission stronger, more focused work."}
+      ],
+      "certifications": [
+        {"name": "Brand Management: Aligning Business & Brand", "issuer": "London Business School", "date": "2024"}
+      ],
+      "languages": ["English", "German"]
+    }
+  },
+  {
     "resume_id": "resume_014",
     "split": "dev",
     "label_from": "data/resumes/text_pdf/designed/resume_014.pdf",
@@ -84,6 +327,35 @@
       ],
       "certifications": [
         {"name": "Chartered Global Management Accountant", "issuer": "CIMA", "date": "2024"}
+      ],
+      "languages": ["English", "German"]
+    }
+  },
+  {
+    "resume_id": "resume_015",
+    "split": "dev",
+    "label_from": "data/resumes/text_pdf/designed/resume_015.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Isabella Rossi",
+      "email": "isabella.rossi@example.com",
+      "phone": "+1 (202) 555-0124",
+      "location": "Milan, Italy",
+      "education": [
+        {"school": "University of Surrey", "degree": "BA", "field": "International Hospitality Management", "start_date": "2013", "end_date": "2017"}
+      ],
+      "experience": [
+        {"company": "Casa Aurelia Hotels", "title": "Hospitality & Guest Experience Manager", "start_date": "2022", "end_date": "Present", "description": "Led front office and guest relations for a 126-room boutique hotel with a team of 24 colleagues.\nRaised guest satisfaction from 88% to 95% through service coaching and a structured feedback response process.\nBuilt local partnerships and personalised stay experiences that increased ancillary revenue by 18%."},
+        {"company": "The Linden Collection", "title": "Hospitality & Guest Experience Coordinator", "start_date": "2019", "end_date": "2022", "description": "Managed daily guest operations and supported opening preparations for two city-centre hotel properties.\nIntroduced service standards and cross-training that improved consistency during peak occupancy periods.\nCoordinated reservations, housekeeping and food service teams to resolve issues quickly and discreetly."}
+      ],
+      "skills": ["Service design", "Quality assurance", "Complaint resolution", "Revenue coordination", "Team scheduling", "Vendor partnerships", "Opera PMS", "ReviewPro", "Excel"],
+      "projects": [
+        {"name": "Neighbourhood Guest Guide", "technologies": [], "description": "Created a curated local experience programme with independent restaurants, galleries and guides. The programme strengthened community partnerships and repeat bookings."},
+        {"name": "Team Knowledge & Practice Library", "technologies": [], "description": "Developed practical templates, examples and onboarding resources for hospitality and guest experience. Shared lessons through monthly peer sessions and made proven approaches easier to reuse."}
+      ],
+      "certifications": [
+        {"name": "Hospitality Revenue Management Certificate", "issuer": "Cornell University", "date": "2024"}
       ],
       "languages": ["English", "German"]
     }
@@ -121,6 +393,40 @@
     }
   },
   {
+    "resume_id": "resume_017",
+    "split": "dev",
+    "label_from": "data/resumes/text_pdf/designed/resume_017.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Desmond Fairweather",
+      "email": "desmond.fairweather@example.com",
+      "phone": "+1 555-0149",
+      "location": "San Diego, United States",
+      "education": [
+        {"school": "Seabright Institute of Technology", "degree": "Bachelor of Science", "field": "Mobile and Software Engineering", "start_date": "2012", "end_date": "2016"}
+      ],
+      "experience": [
+        {"company": "Tidewater Mobile Studio", "title": "Senior Mobile Developer", "start_date": "July 2024", "end_date": "Present", "description": "Lead development of cross-platform mobile applications for consumer and enterprise clients. Own architecture decisions for new app modules and mentor developers on platform best practices. Drive improvements in release reliability and crash-free session rates across the product line."},
+        {"company": "Camberlock Interactive", "title": "Mobile Engineer", "start_date": "August 2022", "end_date": "July 2024", "description": "Built and maintained native features for a high-traffic consumer application. Collaborated with designers to deliver fluid interfaces and resolved tricky platform-specific issues. Contributed to a shared component library that sped up feature delivery across teams."},
+        {"company": "Harborstone Apps", "title": "iOS Developer", "start_date": "November 2020", "end_date": "August 2022", "description": "Developed and shipped several iOS releases for a subscription-based product. Improved app startup time and reduced memory pressure through focused profiling work. Partnered with backend engineers to design clean, efficient client-server contracts."},
+        {"company": "Nettlebridge Software", "title": "Android Developer", "start_date": "February 2020", "end_date": "November 2020", "description": "Owned Android feature development for a fast-moving startup product. Implemented offline-first behaviour and synchronization that improved the experience on poor connections. Helped establish testing practices that caught regressions before release."},
+        {"company": "Driftpine Digital", "title": "Mobile Developer", "start_date": "October 2018", "end_date": "January 2020", "description": "Built features across both mobile platforms for a small client services team. Took ownership of bug triage and steadily improved the stability of shipped builds. Learned to balance speed and quality under tight client deadlines."},
+        {"company": "Quartzfield Labs", "title": "Junior Mobile Developer", "start_date": "October 2017", "end_date": "August 2018", "description": "Supported the development of mobile features under the guidance of senior engineers. Fixed defects, wrote unit tests, and learned the team's release workflow. Gradually took on independent ownership of smaller features."}
+      ],
+      "skills": ["Jira", "Avalonia", "Swift", "Flutter", "Xamarin/MAUI", "iOS Development (Swift, Objective-C)", "Communication", "WCF", "Drupal"],
+      "projects": [
+        {"name": "Banking Delivery Coordination Platform", "technologies": [], "description": "Coordinated delivery of a cross-platform application supporting banking and software development workflows, working across mobile and desktop clients. Managed scope, timelines, and dependencies between design, backend, and client teams. Kept stakeholders aligned on priorities while ensuring a consistent experience across surfaces."},
+        {"name": "AI Workflow Companion App", "technologies": [], "description": "Built a mobile companion application that surfaced AI\u0002driven insights and task tracking for field teams. Integrated the app with internal issue-tracking and routing services to keep work synchronized. Focused on a responsive interface that stayed usable even with intermittent connectivity."}
+      ],
+      "certifications": [
+        {"name": "Certified Mobile Application Developer", "issuer": null, "date": null},
+        {"name": "Advanced Mobile UX Engineering", "issuer": null, "date": null}
+      ],
+      "languages": ["English", "Russian", "Hebrew"]
+    }
+  },
+  {
     "resume_id": "resume_018",
     "split": "dev",
     "label_from": "data/to_print/SCAN/resume_018.pdf",
@@ -146,6 +452,93 @@
         {"name": "Good Clinical Practice Certificate", "issuer": "NIHR", "date": "2024"}
       ],
       "languages": ["English", "Dutch"]
+    }
+  },
+  {
+    "resume_id": "resume_019",
+    "split": "dev",
+    "label_from": "data/to_print/SCAN/resume_019.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Gabriel Santos",
+      "email": "gabriel.santos@example.com",
+      "phone": "+1 (202) 555-0125",
+      "location": "Rotterdam, Netherlands",
+      "education": [
+        {"school": "Delft University of Technology", "degree": "MSc", "field": "Mechanical Engineering", "start_date": "2013", "end_date": "2017"}
+      ],
+      "experience": [
+        {"company": "Delta Motion Systems", "title": "Mechanical Design Engineer", "start_date": "2022", "end_date": "Present", "description": "Designed precision assemblies for automated handling equipment deployed at 18 manufacturing sites.\nReduced assembly cost by 17% through component standardisation, tolerance review and supplier collaboration.\nLed prototype testing and design verification to resolve reliability issues before production release."},
+        {"company": "Forge Engineering", "title": "Mechanical Design Engineer", "start_date": "2019", "end_date": "2022", "description": "Developed CAD models, technical drawings and test fixtures for industrial equipment and tooling projects.\nWorked with manufacturing teams to improve build quality and reduce assembly time by 22%.\nMaintained clear engineering change records and supported customer installation and commissioning reviews."}
+      ],
+      "skills": ["SolidWorks", "GD&T", "Design for manufacture", "FEA", "Thermal analysis", "Tolerance studies", "Prototyping", "Supplier collaboration", "Technical documentation"],
+      "projects": [
+        {"name": "Modular Drive Assembly", "technologies": [], "description": "Developed a compact, serviceable drive module with fewer unique parts. Bench testing validated a 30% improvement in maintenance access and faster replacement."}
+      ],
+      "certifications": [
+        {"name": "Certified SOLIDWORKS Professional", "issuer": "Dassault Systemes", "date": "2024"}
+      ],
+      "languages": ["English", "Portuguese"]
+    }
+  },
+  {
+    "resume_id": "resume_020",
+    "split": "dev",
+    "label_from": "data/to_print/SCAN/resume_020.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Olufemi Adeyemi",
+      "email": "olufemi.adeyemi@example.com",
+      "phone": "+1 555-0170",
+      "location": "Birmingham, United Kingdom",
+      "education": [
+        {"school": "Birmingham Metropolitan University", "degree": "Bachelor of Science", "field": "Data Science and Statistics", "start_date": "2020", "end_date": "2024"},
+        {"school": "Severnside College", "degree": "Foundation Diploma", "field": "Mathematics and Computing", "start_date": "2018", "end_date": "2020"}
+      ],
+      "experience": [
+        {"company": "Brindley Data Collective", "title": "Junior Data Analyst", "start_date": "Jul 2025", "end_date": "Present", "description": "Support the analytics team by preparing datasets, running routine reports, and checking figures before they reach stakeholders. Learn to build clear visualizations and to question results that look inconsistent. Assist senior analysts on larger studies and document the steps so work can be repeated."}
+      ],
+      "skills": ["Sql", "Jira", "Gitlab", "MySQL", "CI/CD (Gitlab, Jenkins)", "Blazor", "NoSql", "Unity", "Scala", "WCF", "Agile Scrum"],
+      "projects": [],
+      "certifications": [
+        {"name": "Certified Data Analytics Associate", "issuer": null, "date": "Apr 2025"},
+        {"name": "Spreadsheet and Query Fundamentals", "issuer": null, "date": "Jun 2026"}
+      ],
+      "languages": ["English", "Spanish", "French"]
+    }
+  },
+  {
+    "resume_id": "resume_023",
+    "split": "dev",
+    "label_from": "data/to_print/SCAN/resume_023.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Visvaldis Ozolins",
+      "email": "visvaldis.ozolins@example.com",
+      "phone": "+1 555-0190",
+      "location": "Riga, Latvia",
+      "education": [
+        {"school": "Riga University of Computational Sciences", "degree": "Master of Science", "field": "Machine Learning", "start_date": "2012", "end_date": "2016"},
+        {"school": "Latgale Institute of Technology", "degree": "Bachelor of Science", "field": "Applied Mathematics", "start_date": "2009", "end_date": "2012"},
+        {"school": "Zemgale Polytechnic Academy", "degree": "Professional Certificate", "field": "Data Engineering Foundations", "start_date": "2006", "end_date": "2009"}
+      ],
+      "experience": [
+        {"company": "Spinney Brook ML Systems", "title": "Senior Machine Learning Engineer", "start_date": "Jan 2025", "end_date": "Present", "description": "Own several production models from data pipelines through serving and monitoring. Partner with product teams to scope problems that are actually worth modelling. Mentor engineers on writing maintainable training and evaluation code."},
+        {"company": "Amberfield Intelligence Works", "title": "Machine Learning Engineer", "start_date": "Apr 2023", "end_date": "Jan 2025", "description": "Built and deployed models behind customer-facing features and kept them healthy in production. Improved retraining workflows so updates shipped with less manual effort. Worked closely with data engineers to harden upstream pipelines."},
+        {"company": "Nordhaven Data Foundry", "title": "ML Engineer", "start_date": "Jun 2021", "end_date": "Feb 2023", "description": "Developed predictive models and moved promising prototypes into reliable services. Set up evaluation harnesses that made model comparisons trustworthy. Helped the team adopt clearer experiment-tracking habits."},
+        {"company": "Saltreed Analytics Studio", "title": "Junior Machine Learning Engineer", "start_date": "May 2020", "end_date": "Apr 2021", "description": "Supported senior engineers on feature engineering and model evaluation. Learned to balance model accuracy against latency and maintenance cost. Contributed tooling that sped up repetitive training tasks."},
+        {"company": "Greywater Research Collective", "title": "Data Engineer", "start_date": "Oct 2018", "end_date": "May 2020", "description": "Built and maintained data pipelines feeding early modelling efforts. Cleaned and reconciled messy sources into dependable datasets. Grew from pipeline work into hands-on model development."},
+        {"company": "Briarwood Software Labs", "title": "Junior Data Engineer", "start_date": "Jul 2017", "end_date": "Aug 2018", "description": "Assisted with data preparation and reporting under senior guidance. Learned to question data quality before any analysis. Built a solid foundation in working with large datasets."}
+      ],
+      "skills": ["Golang", ".NET", "Rust", "Agile Scrum", ".NET 7", "Sql", "ASP.NET", "CI/CD (Gitlab, Jenkins)", "Postgresql", "Perl", "ASP.NET 4.5+", "Vue.js"],
+      "projects": [
+        {"name": "Trial Outcome Prediction Platform", "technologies": ["Jira", "Vue.js"], "description": "Built a modelling system supporting a pharmaceuticals research workflow, coordinating tasks through a shared issue tracker and a lightweight web interface. Worked with researchers to keep predictions interpretable and well documented. The tooling helped teams focus attention on the most promising candidates."}
+      ],
+      "certifications": [],
+      "languages": ["English", "Hebrew", "French"]
     }
   },
   {
@@ -176,6 +569,36 @@
         {"name": "Professional API Design Foundations", "issuer": null, "date": "Mar 2024"}
       ],
       "languages": ["English", "Uzbek"]
+    }
+  },
+  {
+    "resume_id": "resume_025",
+    "split": "dev",
+    "label_from": "data/to_print/SCAN/resume_025.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Ieva Skuja",
+      "email": "ieva.skuja@example.com",
+      "phone": "+1 555-0176",
+      "location": "Riga, Latvia",
+      "education": [
+        {"school": "Riga Academy of Applied Sciences", "degree": "Bachelor of Science", "field": "Business Analytics", "start_date": "2020", "end_date": "2023"}
+      ],
+      "experience": [
+        {"company": "Daugava Insight Studio", "title": "Junior Data Analyst", "start_date": "Jan 2025", "end_date": "Present", "description": "Prepare recurring reports and support the product team with ad-hoc analysis of usage trends. Clean and reconcile incoming data so that the metrics presented to managers are accurate and consistent."},
+        {"company": "Harbourgate Metrics Ltd", "title": "Data Analyst Assistant", "start_date": "Jul 2024", "end_date": "Jan 2025", "description": "Supported the analytics team in building summary dashboards for the operations group. Helped validate report outputs and documented the steps needed to reproduce key figures."},
+        {"company": "Vidzeme Datu Birojs", "title": "Reporting Intern", "start_date": "Jan 2024", "end_date": "Jul 2024", "description": "Assisted with collecting and organizing data from several internal sources into a single reporting workbook. Learned the basics of querying and presenting findings to a small team."}
+      ],
+      "skills": ["Docker", "Communication", "Sql", "Postgresql", "Jira", "Scala", "Agile Scrum", "C++", ".NET 6", "PHP", "Photoshop"],
+      "projects": [
+        {"name": "Cloud Usage Reporting Dashboard", "technologies": ["TypeScript", "Blazor", "C#"], "description": "Built a self-service reporting view that let internal teams track how cloud resources were being consumed across projects. The work involved shaping raw billing exports into a clean model and presenting the results in an interactive interface so non-technical managers could explore costs themselves."}
+      ],
+      "certifications": [
+        {"name": "Foundations of Data Analysis", "issuer": null, "date": "May 2026"},
+        {"name": "Certified Spreadsheet Specialist", "issuer": null, "date": "May 2025"}
+      ],
+      "languages": ["English", "Russian", "German", "Spanish"]
     }
   },
   {
@@ -212,6 +635,186 @@
     }
   },
   {
+    "resume_id": "resume_027",
+    "split": "dev",
+    "label_from": "data/to_print/SCAN/resume_027.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Mathis Weghorst",
+      "email": "mathis.weghorst@example.com",
+      "phone": "+1 555-0158",
+      "location": "Hamburg, Germany",
+      "education": [
+        {"school": "Hanseatic University of Applied Sciences", "degree": "MSc", "field": "Technology and Product Management", "start_date": "2015", "end_date": "2017"}
+      ],
+      "experience": [
+        {"company": "Lindenmark Legal Cloud", "title": "Senior Product Owner", "start_date": "Mar 2024", "end_date": "Jan 2026", "description": "Own the product vision for a suite of tools serving in-house legal teams, translating customer needs into a prioritised backlog. Partner with engineering and design to ship incremental releases and validate them with pilot customers before broad rollout."},
+        {"company": "Halmstead Digital Werke", "title": "Product Owner", "start_date": "Aug 2022", "end_date": "Mar 2024", "description": "Led discovery and delivery for a workflow platform, running regular refinement sessions and maintaining a clear, outcome-driven roadmap. Coordinated cross-functional teams to balance new features against technical debt and reliability work."},
+        {"company": "Carraway Product Studio", "title": "Associate Product Owner", "start_date": "Jun 2021", "end_date": "Aug 2022", "description": "Supported a senior product owner on a B2B platform, owning specific epics from concept through release. Gathered customer feedback and turned it into well-defined user stories with clear acceptance criteria."},
+        {"company": "Steinbeck Plattform Labor", "title": "Product Analyst", "start_date": "Mar 2020", "end_date": "Jun 2021", "description": "Analysed usage data and customer interviews to inform roadmap decisions and prioritisation. Worked with the product team to define success metrics and track the impact of new releases."},
+        {"company": "Wendlinger Software Haus", "title": "Junior Product Manager", "start_date": "May 2019", "end_date": "Feb 2020", "description": "Helped manage a small product backlog and coordinated between sales, support, and engineering. Contributed to release planning and authored documentation for new features."},
+        {"company": "Falkenried Technik Gruppe", "title": "Business Analyst", "start_date": "Mar 2018", "end_date": "May 2019", "description": "Captured business requirements from internal stakeholders and translated them into specifications for the development team. Facilitated workshops to align teams on scope and priorities."}
+      ],
+      "skills": ["Jira", "Confluence", "Sql", "Communication", "Gitlab", "CI/CD (Gitlab, Jenkins)", "Agile Scrum", "Docker", "Spring", "Avalonia"],
+      "projects": [
+        {"name": "Counsel Workbench Platform", "technologies": ["Postgresql", "Jira", ".NET 7"], "description": "Owned the delivery of a centralised matter-management workbench for corporate legal departments, replacing fragmented spreadsheets with a single source of truth. Defined the roadmap and acceptance criteria, ran stakeholder reviews, and guided the team through a phased rollout that improved how counsel tracked obligations and approvals."}
+      ],
+      "certifications": [
+        {"name": "Certified Product Owner", "issuer": null, "date": "Nov 2022"}
+      ],
+      "languages": ["English"]
+    }
+  },
+  {
+    "resume_id": "resume_028",
+    "split": "dev",
+    "label_from": "data/to_print/SCAN/resume_028.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Botir Yusupov",
+      "email": "botir.yusupov@example.com",
+      "phone": "+1 555-0140",
+      "location": "Tashkent, Uzbekistan",
+      "education": [
+        {"school": "Tashkent Polytechnic Institute of Applied Sciences", "degree": "Master of Science", "field": "Distributed Computing Systems", "start_date": "1999", "end_date": "2002"},
+        {"school": "Ferghana State Technical Academy", "degree": "Bachelor of Engineering", "field": "Computer Engineering", "start_date": "1997", "end_date": "1999"},
+        {"school": "Samarkand Institute of Information Technology", "degree": "Postgraduate Diploma", "field": "Systems Architecture and Operations", "start_date": "1994", "end_date": "1997"}
+      ],
+      "experience": [
+        {"company": "Silkroad Cloud Foundry", "title": "Lead Cloud Engineer", "start_date": "Apr 2022", "end_date": "Jan 2026", "description": "Lead the cloud platform group responsible for the company's multi-region hosting environment and internal developer tooling. I set the architectural direction for migrations, standardized provisioning across teams, and drove a steady reduction in unplanned downtime. Much of my time goes into coaching senior engineers and reviewing high-risk infrastructure changes."},
+        {"company": "Baltic Stratus Systems", "title": "Principal Infrastructure Engineer", "start_date": "Jun 2018", "end_date": "Feb 2022", "description": "Owned the design of the shared platform serving several product lines and coordinated its gradual move to fully automated provisioning. I introduced disciplined capacity planning and on-call practices that the wider engineering organization later adopted. The role combined deep technical work with cross-team coordination across distributed offices."},
+        {"company": "Amudarya Hosting Collective", "title": "Senior Systems Architect", "start_date": "Dec 2013", "end_date": "Jun 2018", "description": "Architected the migration of legacy on-premise services toward a consolidated, redundant environment. I documented runbooks, hardened monitoring, and rebuilt the deployment pipeline so releases stopped causing outages. The work gave the operations team a far more predictable platform to grow on."},
+        {"company": "Dvina Datawerk", "title": "Infrastructure Engineering Manager", "start_date": "Sep 2009", "end_date": "Dec 2013", "description": "Managed a small team responsible for the hosting estate and its surrounding automation. I balanced day-to-day operational firefighting with longer-term efforts to standardize how services were built and deployed. The role taught me how to grow engineers while keeping a busy platform stable."},
+        {"company": "Zarafshan Compute Works", "title": "Systems Engineer", "start_date": "May 2006", "end_date": "Sep 2009", "description": "Maintained and scaled the company's core server environment as demand grew quickly. I scripted away repetitive manual tasks and built the first version of the monitoring stack the team relied on for years. It was a formative period for learning how systems actually fail under load."},
+        {"company": "Tashkent Mainframe Bureau", "title": "Junior Systems Administrator", "start_date": "Jan 2003", "end_date": "Apr 2006", "description": "Supported the daily operation of internal servers, backups, and network services for a busy data bureau. I handled incident response, routine maintenance, and helped document the procedures that were previously kept only in people's heads. This was where I first developed a real respect for operational reliability."}
+      ],
+      "skills": ["Agile Scrum", "Golang", "Traefik", "Linux", "Python", "Confluence", "Gitlab", "Communication", "Haskell", "Delphi"],
+      "projects": [],
+      "certifications": [],
+      "languages": ["English", "Uzbek"]
+    }
+  },
+  {
+    "resume_id": "resume_029",
+    "split": "dev",
+    "label_from": "data/to_print/SCAN/resume_029.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Sofia Reyes",
+      "email": "sofia.reyes@example.com",
+      "phone": "+1 (202) 555-0115",
+      "location": "Barcelona, Spain",
+      "education": [
+        {"school": "Universitat Pompeu Fabra", "degree": "BA", "field": "Marketing & Communications", "start_date": "2013", "end_date": "2017"}
+      ],
+      "experience": [
+        {"company": "Lumen Learning", "title": "Growth Marketing Manager", "start_date": "2022", "end_date": "Present", "description": "Owned acquisition strategy across five markets, increasing qualified trial registrations by 38% year over year.\nRebuilt onboarding email journeys to improve trial-to-paid conversion from 11% to 17% in two quarters.\nManaged a EUR 650k annual media budget and reduced blended acquisition cost by 22% through testing."},
+        {"company": "Brightside Digital", "title": "Growth Marketing Coordinator", "start_date": "2019", "end_date": "2022", "description": "Planned integrated campaigns for education, travel and subscription brands across paid and organic channels.\nBuilt a repeatable landing page testing programme that improved conversion across six core funnels.\nAligned creative, sales and analytics partners around weekly performance reviews and clear learning goals."},
+        {"company": "Westbridge Partners", "title": "Associate, Customer acquisition and growth", "start_date": "2017", "end_date": "2019", "description": "Supported client projects from research and planning through delivery, building a strong foundation in customer acquisition and growth.\nMaintained accurate project documentation, coordinated stakeholder feedback and presented clear recommendations to senior colleagues."}
+      ],
+      "skills": ["Lifecycle marketing", "Paid search", "Conversion testing", "GA4", "Looker Studio", "Attribution", "Campaign strategy", "Email", "Landing pages"],
+      "projects": [
+        {"name": "Learn Together Referral Programme", "technologies": [], "description": "Launched an ambassador and referral experience with segmented messaging. Referred customers achieved 24% higher retention than paid acquisition cohorts."},
+        {"name": "Team Knowledge & Practice Library", "technologies": [], "description": "Developed practical templates, examples and onboarding resources for customer acquisition and growth. Shared lessons through monthly peer sessions and made proven approaches easier to reuse."},
+        {"name": "Activation Experiment Series", "technologies": [], "description": "Tested clearer value propositions and onboarding messages across three customer segments. Shared experiment results with product and sales teams, turning campaign insights into practical improvements across the full customer journey."}
+      ],
+      "certifications": [
+        {"name": "Digital Marketing & Ecommerce Certificate", "issuer": "Google", "date": "2024"}
+      ],
+      "languages": ["English", "Dutch"]
+    }
+  },
+  {
+    "resume_id": "resume_030",
+    "split": "dev",
+    "label_from": "data/to_print/SCAN/resume_030.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Amelia Hart",
+      "email": "amelia@example.com",
+      "phone": "+1 (202) 555-0116",
+      "location": "Melbourne, Australia",
+      "education": [
+        {"school": "University of Melbourne", "degree": "MSc", "field": "Environmental Management", "start_date": "2013", "end_date": "2017"}
+      ],
+      "experience": [
+        {"company": "Greenline Advisory", "title": "Environmental Project Manager", "start_date": "2022", "end_date": "Present", "description": "Managed a portfolio of six decarbonisation projects for local government and infrastructure partners.\nBuilt emissions baselines and practical transition plans covering 84 facilities and a fleet of 320 vehicles.\nSecured stakeholder agreement on a phased investment roadmap projected to cut operational emissions by 34%."},
+        {"company": "Coastal Futures", "title": "Environmental Project Coordinator", "start_date": "2019", "end_date": "2022", "description": "Coordinated coastal restoration programmes with ecologists, contractors and community volunteers.\nImproved project reporting and risk escalation, delivering 95% of milestones within agreed timeframes.\nPrepared evidence-led funding applications that secured AUD 1.8m for habitat restoration and monitoring."},
+        {"company": "Westbridge Partners", "title": "Associate, Climate and environmental programmes", "start_date": "2017", "end_date": "2019", "description": "Supported client projects from research and planning through delivery, building a strong foundation in climate and environmental programmes.\nMaintained accurate project documentation, coordinated stakeholder feedback and presented clear recommendations to senior colleagues."}
+      ],
+      "skills": ["Carbon accounting", "Impact assessment", "Biodiversity", "Project planning", "Risk management", "Procurement", "GIS", "Excel", "Power BI"],
+      "projects": [
+        {"name": "Neighbourhood Climate Dashboard", "technologies": [], "description": "Turned complex emissions and biodiversity indicators into accessible public reporting. Piloted with three councils and refined through resident feedback."},
+        {"name": "Team Knowledge & Practice Library", "technologies": [], "description": "Developed practical templates, examples and onboarding resources for climate and environmental programmes. Shared lessons through monthly peer sessions and made proven approaches easier to reuse."},
+        {"name": "Sustainable Procurement Guide", "technologies": [], "description": "Created practical supplier assessment criteria and purchasing guidance for council teams. Combined environmental evidence with cost and delivery considerations, making lower-impact options easier to compare and select during routine procurement."}
+      ],
+      "certifications": [
+        {"name": "PRINCE2 Practitioner", "issuer": "PeopleCert", "date": "2024"}
+      ],
+      "languages": ["English", "French"]
+    }
+  },
+  {
+    "resume_id": "resume_032",
+    "split": "dev",
+    "label_from": "data/to_print/SCAN/resume_032.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Katrin Vohwinkel",
+      "email": "katrin.vohwinkel@example.com",
+      "phone": "+1 555-0101",
+      "location": "Düsseldorf, Germany",
+      "education": [
+        {"school": "Rheinwerk University of Applied Sciences", "degree": "Bachelor of Science", "field": "Media Informatics", "start_date": "2013", "end_date": "2016"}
+      ],
+      "experience": [
+        {"company": "Hellwege Interface Labs", "title": "Senior Frontend Developer", "start_date": "2023-09", "end_date": "Present", "description": "Lead the frontend chapter for a multi-tenant analytics product, owning the shared component library and design-token pipeline. I drive architecture decisions, run code reviews, and partner with designers to keep the interface consistent across modules."},
+        {"company": "Brackenmoor Digital Studio", "title": "Frontend Developer", "start_date": "2021-03", "end_date": "2023-09", "description": "Built customer-facing dashboards and onboarding flows for a portfolio of subscription products. Worked closely with backend engineers to shape pragmatic APIs and improved page performance through careful bundling and lazy loading."},
+        {"company": "Wendelstrom Software", "title": "Web Developer", "start_date": "2019-11", "end_date": "2021-02", "description": "Maintained and extended a legacy retail storefront while gradually migrating it toward a modern component architecture. I introduced automated visual regression checks that cut down on recurring layout bugs before release."},
+        {"company": "Falkenried Web Werkstatt", "title": "Junior Frontend Developer", "start_date": "2017-11", "end_date": "2019-10", "description": "Implemented marketing pages and small internal tools from supplied designs and contributed to a shared style guide. This is where I learned to write semantic, accessible markup and to test thoroughly across browsers."}
+      ],
+      "skills": ["TypeScript", "JavaScript", "Vue.js", "CSS", "Confluence", "Communication", "Blazor", "Ansible", "React"],
+      "projects": [],
+      "certifications": [],
+      "languages": ["English", "Hebrew", "French", "Spanish"]
+    }
+  },
+  {
+    "resume_id": "resume_033",
+    "split": "dev",
+    "label_from": "data/to_print/SCAN/resume_033.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Anneli Vingrava",
+      "email": "anneli.vingrava@example.com",
+      "phone": "+1 555-0188",
+      "location": "Riga, Latvia",
+      "education": [
+        {"school": "Baltvilde University of Technology", "degree": "Master of Science", "field": "Applied Data Science", "start_date": "2018", "end_date": "2020"},
+        {"school": "Sēlmane Higher School of Economics", "degree": "Bachelor of Science", "field": "Mathematics and Statistics", "start_date": "2015", "end_date": "2018"}
+      ],
+      "experience": [
+        {"company": "Helbruck Insight Analytics", "title": "Data Scientist", "start_date": "2024-02", "end_date": "Present", "description": "Built and deployed predictive models that fed directly into product decision\u0002making, working alongside engineering to move them into production. Owned the full modeling lifecycle from feature design through monitoring of live performance. Translated ambiguous business questions into measurable experiments for non\u0002technical stakeholders."},
+        {"company": "Kessenbrook Data Studio", "title": "Machine Learning Engineer", "start_date": "2022-06", "end_date": "2024-02", "description": "Developed recommendation and forecasting components for a platform handling high-volume event data. Partnered with backend teams to package models behind reliable services and to track drift over time. Improved a core prediction pipeline so that retraining became routine rather than a manual effort."},
+        {"company": "Daugavpark Quantitative Solutions", "title": "Junior Data Scientist", "start_date": "2021-01", "end_date": "2022-06", "description": "Supported analytics initiatives by cleaning messy source data and prototyping early models for internal review. Produced clear visualizations and reports that helped the team prioritize which directions were worth pursuing. Gained hands-on experience taking an idea from notebook to a shareable result."}
+      ],
+      "skills": ["Sql", "Agile Scrum", "Communication", "Confluence", "Python", "NoSql", "C++", "Linux", "Traefik", "Photoshop", "Scala"],
+      "projects": [
+        {"name": "Electronics Production Yield Modeling Platform", "technologies": [], "description": "Built models to predict defect rates on electronics manufacturing lines and surface the factors driving variation. Combined the modeling work with supporting visual assets and a containerized service so engineers could query predictions on demand. The result gave production teams early warning signs they previously missed."},
+        {"name": "Logistics Demand and Routing Analytics", "technologies": [], "description": "Created forecasting models to anticipate shipment volumes and smooth resource planning for a logistics operation. Delivered the insights through an interactive front-end dashboard that planners used in daily reviews. The work tightened the link between forecasted demand and the schedules teams actually committed to."},
+        {"name": "Connected Machinery Telemetry Intelligence", "technologies": [], "description": "Analyzed sensor telemetry from heavy machinery distributed across network\u0002provider infrastructure to flag anomalies before failures occurred. Helped extend the insights into a companion mobile experience so field crews could act on alerts in the moment. The models reduced reliance on reactive maintenance and made patterns in the raw signals legible."}
+      ],
+      "certifications": [],
+      "languages": ["English", "Uzbek"]
+    }
+  },
+  {
     "resume_id": "resume_035",
     "split": "dev",
     "label_from": "data/resumes/image/single-column/resume_035.png",
@@ -240,6 +843,55 @@
     }
   },
   {
+    "resume_id": "resume_036",
+    "split": "dev",
+    "label_from": "data/resumes/image/single-column/resume_036.png",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Lyle Pemberton",
+      "email": "lyle.pemberton@example.com",
+      "phone": "+1 555-0175",
+      "location": "Leeds, United Kingdom",
+      "education": [
+        {"school": "Aireborough Metropolitan University", "degree": "Bachelor of Science", "field": "Software Development", "start_date": "2019", "end_date": "2023"}
+      ],
+      "experience": [
+        {"company": "Brightmoor Web Studio", "title": "Junior Full Stack Developer", "start_date": "Jul 2025", "end_date": "Present", "description": "Build and maintain features across the front end and back end of a small client-facing web platform. I pick up bug tickets, write the accompanying tests, and pair with a senior developer when a change touches unfamiliar parts of the system. Slowly taking ownership of a reporting screen that I helped design."},
+        {"company": "Quill and Anchor Digital", "title": "Developer Intern", "start_date": "Nov 2024", "end_date": "May 2025", "description": "Joined as an intern helping the team clear a backlog of small front-end fixes and form-validation tasks. I learned how a real codebase is organised and how to make a change without breaking three other things. By the end I was trusted with my own minor features."}
+      ],
+      "skills": ["Scala", "Gitlab", "Golang", "Docker", "React", "Nginx", "Sql", "Traefik", "Blazor", "Rust"],
+      "projects": [],
+      "certifications": [
+        {"name": "Full Stack Web Development Foundations", "issuer": null, "date": "May 2024"}
+      ],
+      "languages": ["English", "Russian", "Hebrew", "Uzbek"]
+    }
+  },
+  {
+    "resume_id": "resume_037",
+    "split": "dev",
+    "label_from": "data/resumes/image/multi-column/resume_037.png",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Orson Vance",
+      "email": "orson.vance@example.com",
+      "phone": "+1 555-0187",
+      "location": "Denver, United States",
+      "education": [
+        {"school": "Westmere Polytechnic College", "degree": "Bachelor of Science", "field": "Software Engineering", "start_date": "2022", "end_date": "2024"}
+      ],
+      "experience": [
+        {"company": "Amberline Soft Studio", "title": "Junior Developer", "start_date": "Feb 2025", "end_date": "Jan 2026", "description": "Supported a small product team by fixing bugs and building minor features under close review. Grew from first commits to owning a handful of recurring tasks and contributing to sprint planning discussions."}
+      ],
+      "skills": ["C#", "Sql", "Java", "ASP.NET", "Html", "JavaScript", "Python", "PHP", "Vue.js"],
+      "projects": [],
+      "certifications": [],
+      "languages": ["English"]
+    }
+  },
+  {
     "resume_id": "resume_038",
     "split": "dev",
     "label_from": "data/resumes/image/multi-column/resume_038.png",
@@ -265,6 +917,229 @@
         {"name": "Certified Backend Services Professional", "issuer": null, "date": "Dec 2021"}
       ],
       "languages": ["English", "Russian", "French"]
+    }
+  },
+  {
+    "resume_id": "resume_040",
+    "split": "dev",
+    "label_from": "data/resumes/image/designed/resume_040.png",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Pierce Hollanby",
+      "email": "pierce.hollanby@example.com",
+      "phone": "+1 555-0125",
+      "location": "Columbus, United States",
+      "education": [
+        {"school": "Harland Valley State College", "degree": "Bachelor of Science", "field": "Computer Science", "start_date": "2020", "end_date": "2024"},
+        {"school": "Cedarbrook Community College", "degree": "Associate of Applied Science", "field": "Web Development", "start_date": "2017", "end_date": "2020"}
+      ],
+      "experience": [
+        {"company": "Maplethorne Interactive", "title": "Junior Frontend Developer", "start_date": "January 2025", "end_date": "Present", "description": "Build and maintain UI components for an internal client portal alongside two senior engineers. I pick up scoped tickets, write tests for my work, and have started contributing small improvements to the shared style guide."}
+      ],
+      "skills": ["React", "Vue.js", "TypeScript", "JavaScript", "Docker", "Communication", "Linux", "Gitlab", "Confluence", "C++", "MySQL"],
+      "projects": [
+        {"name": "Press Room Media Hub", "technologies": [], "description": "Helped build the public-facing frontend for a press release distribution portal used by a public relations agency. I focused on the article browsing and search experience, wiring the interface up to the backend services and making sure the layout stayed clean on every screen size."}
+      ],
+      "certifications": [
+        {"name": "Certified Frontend Foundations", "issuer": null, "date": null},
+        {"name": "Accessible Web Design Essentials", "issuer": null, "date": null}
+      ],
+      "languages": ["English", "French", "Hebrew"]
+    }
+  },
+  {
+    "resume_id": "resume_041",
+    "split": "dev",
+    "label_from": "data/to_print/CHUP_ANH/resume_041.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Marcus Evans",
+      "email": "marcus.evans@example.com",
+      "phone": "+1 (202) 555-0117",
+      "location": "Chicago, IL",
+      "education": [
+        {"school": "Michigan State University", "degree": "BS", "field": "Supply Chain Management", "start_date": "2013", "end_date": "2017"}
+      ],
+      "experience": [
+        {"company": "Horizon Goods", "title": "Operations & Supply Chain Manager", "start_date": "2022", "end_date": "Present", "description": "Led fulfilment operations across two distribution sites supporting 420 retail partners nationwide.\nReduced stockouts by 29% through improved demand reviews, supplier scorecards and safety-stock policies.\nDelivered USD 740k in annual savings by redesigning freight routes and consolidating supplier contracts."},
+        {"company": "Oakridge Distribution", "title": "Operations & Supply Chain Coordinator", "start_date": "2019", "end_date": "2022", "description": "Supervised 28 warehouse and planning staff while maintaining a strong safety and service performance record.\nIntroduced daily visual management and root-cause reviews that improved on-time dispatch to 98.6%.\nCoordinated a warehouse system rollout with phased training, clear cutover plans and uninterrupted shipping."}
+      ],
+      "skills": ["Demand planning", "Inventory control", "Lean improvement", "SAP", "Excel", "Power BI", "Vendor management", "Team development", "Process design"],
+      "projects": [
+        {"name": "Supplier Reliability Programme", "technologies": [], "description": "Created a consistent delivery and quality scorecard for 56 suppliers. Quarterly improvement plans shortened average replenishment lead time by four days."}
+      ],
+      "certifications": [
+        {"name": "Certified Supply Chain Professional", "issuer": "ASCM", "date": "2024"}
+      ],
+      "languages": ["English", "Spanish"]
+    }
+  },
+  {
+    "resume_id": "resume_042",
+    "split": "dev",
+    "label_from": "data/to_print/CHUP_ANH/resume_042.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Devin Castellanos",
+      "email": "devin.castellanos@example.com",
+      "phone": "+1 555-0133",
+      "location": "Austin, US",
+      "education": [
+        {"school": "Lakemont State University", "degree": "Bachelor of Science", "field": "Computer Science", "start_date": "2020", "end_date": "2022"},
+        {"school": "Riverbend Community College", "degree": "Associate of Science", "field": "Network and Systems Administration", "start_date": "2018", "end_date": "2020"},
+        {"school": "Coldwater Technical Institute", "degree": "Diploma", "field": "Cloud Infrastructure Fundamentals", "start_date": "2014", "end_date": "2018"}
+      ],
+      "experience": [
+        {"company": "Brightfall Cloud Systems", "title": "Cloud Engineer", "start_date": "Jan 2023", "end_date": "Jan 2026", "description": "Built and maintained the infrastructure-as-code foundation supporting several production services. Automated provisioning and scaling so teams could ship without filing infrastructure tickets. Led incident reviews and turned recurring failures into permanent guardrails."}
+      ],
+      "skills": ["Ansible", "Traefik", "Nginx", "Confluence", "Jira", "Communication", "CI/CD (Gitlab, Jenkins)", "NoSql", "Gitlab", "Swift", "Linux"],
+      "projects": [],
+      "certifications": [
+        {"name": "Certified Cloud Infrastructure Associate", "issuer": null, "date": "Jul 2026"},
+        {"name": "Container Orchestration Practitioner", "issuer": null, "date": "Jun 2026"}
+      ],
+      "languages": ["English"]
+    }
+  },
+  {
+    "resume_id": "resume_044",
+    "split": "dev",
+    "label_from": "data/to_print/CHUP_ANH/resume_044.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Ineta Vanagleja",
+      "email": "ineta.vanagleja@example.com",
+      "phone": "+1 555-0163",
+      "location": "Riga, Latvia",
+      "education": [
+        {"school": "Daugava Polytechnic Academy", "degree": "Bachelor of Science", "field": "Applied Statistics and Information Analysis", "start_date": "2020", "end_date": "2024"}
+      ],
+      "experience": [
+        {"company": "Driftstone Data Studio", "title": "Junior Data Analyst", "start_date": "Jul 2025", "end_date": "Present", "description": "Prepared and validated recurring reports, taking ownership of the data-cleaning steps that fed the team's dashboards. Worked closely with colleagues to clarify what each metric actually measured before publishing it. Flagged inconsistencies early, which spared the wider team from chasing misleading figures."},
+        {"company": "Nordhaven Insight Works", "title": "Data Analyst Trainee", "start_date": "Jan 2025", "end_date": "Jul 2025", "description": "Supported the analytics team by assembling source extracts and running first-pass checks on incoming records. Learned to document my queries clearly so others could follow the logic, and helped tidy a backlog of one-off reporting requests. Gradually took on small ad-hoc analyses end to end."}
+      ],
+      "skills": ["Sql", "Confluence", "Linux", "Gitlab", "Python", "NoSql", "Jira", "Java", "Delphi"],
+      "projects": [],
+      "certifications": [
+        {"name": "Data Analysis Fundamentals", "issuer": null, "date": "Jul 2026"}
+      ],
+      "languages": ["English", "Hebrew", "Spanish", "Uzbek"]
+    }
+  },
+  {
+    "resume_id": "resume_046",
+    "split": "dev",
+    "label_from": "data/to_print/CHUP_ANH/resume_046.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Phoebe Larchmont",
+      "email": "phoebe.larchmont@example.com",
+      "phone": "+1 555-0155",
+      "location": "Bristol, England",
+      "education": [
+        {"school": "Wyndham Park University", "degree": "MSc", "field": "Machine Learning and Artificial Intelligence", "start_date": "2018", "end_date": "2020"}
+      ],
+      "experience": [
+        {"company": "Quillhaven Intelligence", "title": "Machine Learning Engineer", "start_date": "Nov 2023", "end_date": "Present", "description": "Own the lifecycle of several production models, from feature pipelines through deployment and monitoring for drift. I partner with product teams to scope problems and translate research prototypes into dependable services."},
+        {"company": "Marlcroft Cognitive Labs", "title": "Machine Learning Engineer", "start_date": "Mar 2022", "end_date": "Nov 2023", "description": "Built training and evaluation pipelines for recommendation models and improved how the team tracked experiments. I worked alongside data engineers to make feature delivery faster and more consistent."},
+        {"company": "Bracken Hollow Systems", "title": "Associate Machine Learning Engineer", "start_date": "Feb 2021", "end_date": "Mar 2022", "description": "Supported the development of early classification models and helped automate dataset preparation. I contributed to internal tooling that standardised how models were validated before release."}
+      ],
+      "skills": ["ASP.NET", "NoSql", ".NET", "Python", "Sql", "C", "Communication", "CI/CD (Gitlab, Jenkins)", "PHP", "Docker Swarm"],
+      "projects": [],
+      "certifications": [],
+      "languages": ["English"]
+    }
+  },
+  {
+    "resume_id": "resume_047",
+    "split": "dev",
+    "label_from": "data/to_print/CHUP_ANH/resume_047.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Konstantin Achterberg",
+      "email": "konstantin.achterberg@example.com",
+      "phone": "+1 555-0143",
+      "location": "Munich, Germany",
+      "education": [
+        {"school": "Hohenfeld University of Technology", "degree": "Master of Science", "field": "Mobile and Embedded Software Systems", "start_date": "2010", "end_date": "2014"},
+        {"school": "Birkenau Institute of Computing", "degree": "Bachelor of Science", "field": "Computer Science", "start_date": "2007", "end_date": "2010"}
+      ],
+      "experience": [
+        {"company": "Falkenried Mobile Studio", "title": "Lead Mobile Developer", "start_date": "Dec 2023", "end_date": "Jan 2026", "description": "Lead a small team building consumer mobile apps across iOS and Android, owning architecture and release quality. Set the technical direction for shared modules and review the team's pull requests. Coordinate with product and design to keep the roadmap realistic and the codebase maintainable."},
+        {"company": "Grünwald App Werkstatt", "title": "Senior Mobile Developer", "start_date": "Jul 2021", "end_date": "Nov 2023", "description": "Built and maintained flagship features for a cross-platform mobile product used by a large customer base. Drove improvements to the build pipeline and reduced crash rates through better testing. Mentored mid-level developers on mobile patterns and code structure."},
+        {"company": "Steinhafen Digital Labs", "title": "Mobile Application Developer", "start_date": "Aug 2019", "end_date": "May 2021", "description": "Developed native features for both iOS and Android clients of a logistics application. Worked closely with backend engineers to define stable APIs and handle offline sync. Helped migrate legacy screens to a cleaner, more testable architecture."},
+        {"company": "Morgentau Software GmbH", "title": "Mobile Developer", "start_date": "Jan 2017", "end_date": "Jul 2019", "description": "Implemented user-facing features for a mobile commerce app and tracked down performance issues on older devices. Collaborated with QA to stabilize releases and shrink the defect backlog. Contributed reusable UI components to the shared internal library."},
+        {"company": "Lichtbogen Interactive", "title": "Junior Mobile Developer", "start_date": "Sep 2015", "end_date": "Jan 2017", "description": "Started out building small features and bug fixes for an early-stage mobile product. Learned release workflows and app store submission under senior guidance. Helped maintain a growing suite of automated and manual checks before each build."}
+      ],
+      "skills": ["CI/CD (Gitlab, Jenkins)", "iOS Development (Swift, Objective-C)", "Android Development (Java, Kotlin)", "Avalonia", "Jira", "Swift", "Linux", "Gitlab", "Spring"],
+      "projects": [],
+      "certifications": [],
+      "languages": ["English"]
+    }
+  },
+  {
+    "resume_id": "resume_048",
+    "split": "dev",
+    "label_from": "data/to_print/CHUP_ANH/resume_048.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Grace Okafor",
+      "email": "grace.okafor@example.com",
+      "phone": "+1 (202) 555-0123",
+      "location": "Dublin, Ireland",
+      "education": [
+        {"school": "Trinity College Dublin", "degree": "MA", "field": "Education & Digital Learning", "start_date": "2013", "end_date": "2017"}
+      ],
+      "experience": [
+        {"company": "Open Path Learning", "title": "Learning Experience Designer", "start_date": "2022", "end_date": "Present", "description": "Designed blended learning programmes for more than 4,500 employees across financial and professional services.\nRebuilt compliance training around realistic scenarios, improving assessment scores by 24 percentage points.\nLed discovery sessions with subject experts to turn complex policies into clear and useful learning activities."},
+        {"company": "Bright Oak Education", "title": "Learning Experience Designer", "start_date": "2019", "end_date": "2022", "description": "Produced interactive modules, facilitator guides and performance support resources for distributed teams.\nIntroduced accessible templates and quality reviews that reduced production rework by 30%.\nEvaluated learner feedback and completion data to refine content and support continuous programme improvement."},
+        {"company": "Westbridge Partners", "title": "Associate, Practical learning and development", "start_date": "2017", "end_date": "2019", "description": "Supported client projects from research and planning through delivery, building a strong foundation in practical learning and development.\nMaintained accurate project documentation, coordinated stakeholder feedback and presented clear recommendations to senior colleagues."}
+      ],
+      "skills": ["Instructional design", "Storyboarding", "Assessment", "Articulate 360", "Video scripting", "LMS administration", "Learning analytics", "User testing", "Facilitation"],
+      "projects": [
+        {"name": "First 90 Days Learning Journey", "technologies": [], "description": "Created a role-based onboarding experience combining short lessons, peer practice and manager check-ins. New starter confidence rose from 3.2 to 4.5 out of five."},
+        {"name": "Team Knowledge & Practice Library", "technologies": [], "description": "Developed practical templates, examples and onboarding resources for practical learning and development. Shared lessons through monthly peer sessions and made proven approaches easier to reuse."}
+      ],
+      "certifications": [
+        {"name": "Certified Professional in Talent Development", "issuer": "Association for Talent Development", "date": "2024"}
+      ],
+      "languages": ["English", "Spanish"]
+    }
+  },
+  {
+    "resume_id": "resume_049",
+    "split": "dev",
+    "label_from": "data/to_print/CHUP_ANH/resume_049.pdf",
+    "labeled_by": "ai_draft",
+    "done": false,
+    "fields": {
+      "name": "Della Marchetti",
+      "email": "della.marchetti@example.com",
+      "phone": "+1 555-0173",
+      "location": "Denver, United States",
+      "education": [
+        {"school": "Front Range Business Institute", "degree": "Bachelor of Arts", "field": "Business Administration", "start_date": "2021", "end_date": "2024"},
+        {"school": "Cascade Hills College", "degree": "Certificate", "field": "Product Management Foundations", "start_date": "2019", "end_date": "2021"}
+      ],
+      "experience": [
+        {"company": "Northwind Cadence Labs", "title": "Associate Product Owner", "start_date": "2025-01", "end_date": "Present", "description": "Maintain and prioritize the backlog for a customer-facing product area and run the day-to-day ceremonies with the delivery team. I gather feedback from stakeholders, write clear acceptance criteria, and help the team stay focused on the most valuable work."}
+      ],
+      "skills": ["Communication", "Jira", "Docker", "Confluence", "Gitlab", "CI/CD (Gitlab, Jenkins)", "Agile Scrum", "Sql", "Avalonia", "Ansible", "Golang"],
+      "projects": [
+        {"name": "Helix Lab Tenant Portal", "technologies": [], "description": "Owned the backlog for a portal serving biotechnology labs that also leased commercial space, balancing the needs of two very different user groups. I ran discovery sessions, prioritized security-sensitive features carefully, and kept the roadmap transparent for stakeholders. The work taught me how to make trade-offs when domains with conflicting priorities share one product."},
+        {"name": "Supply Lane Sample Tracker", "technologies": [], "description": "Acted as product owner for a tool tracking biological samples as they moved through a supply chain. I distilled messy operational requirements into a simple, prioritized backlog and worked daily with the team to keep delivery on track."}
+      ],
+      "certifications": [
+        {"name": "Certified Scrum Product Owner", "issuer": null, "date": null}
+      ],
+      "languages": ["English", "Uzbek", "German"]
     }
   },
   {

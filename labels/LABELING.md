@@ -2,11 +2,11 @@
 
 ## Cách làm
 
-1. Mở `labels/ie_gold.json`. Có sẵn **bản nháp do AI soạn** cho 20 CV (`labeled_by: "ai_draft"`); mở file ở `label_from` để đối chiếu.
+1. Mở `labels/ie_gold.json`. Có sẵn **bản nháp do AI soạn** cho cả 50 CV; CV chưa duyệt có `labeled_by: "ai_draft"`, `done: false`; mở file ở `label_from` để đối chiếu.
 2. So từng trường với CV, sửa chỗ sai. Duyệt xong một CV thì đổi `done` thành `true` và `labeled_by` thành `"ai_draft_human_reviewed"`.
 3. Chạy `python scripts/check_labels.py` (cần `pip install jsonschema pypdfium2`). Script bắt lỗi format và nhắc các giá trị không thấy trong file gốc.
 
-**Phải đọc CV, không chỉ đọc bản nháp.** Không xem kết quả của model, và không chép từ `data/external/*/labels`, cho đến khi duyệt xong cả 20 CV. Chỉ CV có `done: true` mới được dùng để tính điểm.
+**Phải đọc CV, không chỉ đọc bản nháp.** Không xem kết quả của model, và không chép từ `data/external/*/labels`, cho đến khi duyệt xong CV đó. Chỉ CV có `done: true` mới được dùng để tính điểm.
 
 Report phải ghi rõ: nhãn do AI (Claude) soạn nháp từ nội dung từng trang, người làm duyệt và sửa; kèm số chỗ đã sửa (so với bản nháp gốc giữ ở `labels/ie_gold_ai_draft.json`, đừng sửa file này).
 
@@ -40,7 +40,7 @@ Report phải ghi rõ: nhãn do AI (Claude) soạn nháp từ nội dung từng 
 
 **Ngày tháng:** chép nguyên văn từng đầu (`Mar 2024`, `2021-11`, `11/2023`, `Present`), bỏ ngoặc và dấu gạch ở giữa. Chỉ có một mốc thì điền `end_date`, để `start_date` là `null`. Eval tự quy về cùng dạng.
 
-## Ví dụ hoàn chỉnh (`resume_007`, không thuộc 20 CV)
+## Ví dụ hoàn chỉnh (`resume_007`)
 
 ```json
 {
@@ -70,7 +70,12 @@ Report phải ghi rõ: nhãn do AI (Claude) soạn nháp từ nội dung từng 
 
 "Community Skills Network" không có mặt vì là hoạt động cộng đồng.
 
-## 20 CV được gán
+## 50 CV được gán
+
+- **test** (10 CV): giữ nguyên, chỉ chạy khi chốt.
+- **dev** (40 CV): 10 CV đầu và 30 CV thêm ngày 30/12. Pipeline đã chạy trên 30 CV này trước khi có nhãn nên chúng chỉ được nằm ở dev. Người soạn nháp không xem kết quả của model.
+
+Hai bảng dưới là 20 CV đầu, chọn để trải đều loại file và layout. Các CV còn lại đều thuộc dev.
 
 | | Text PDF | Scan | Ảnh |
 |---|---|---|---|

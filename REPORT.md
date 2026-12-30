@@ -24,7 +24,7 @@ The 17 scanned PDFs were printed on paper and scanned with a phone app (CamScann
 
 ### 1.2 Information extraction labels
 
-`labels/ie_gold.json` covers 20 resumes, with at least two for each combination of input type and layout. They are split into 10 for development (prompt tuning) and 10 for test (run only for the final result).
+`labels/ie_gold.json` covers all 50 resumes: 40 for development (prompt tuning) and 10 for test (run only for the final result). The first 20 (10 dev, 10 test) were chosen to cover every combination of input type and layout at least twice. The other 30 were added after the extraction pipeline had already been run on them, so all 30 went to dev and the test set did not change.
 
 | | Text PDF | Scanned PDF | Image | Total |
 |---|---|---|---|---|
@@ -33,7 +33,7 @@ The 17 scanned PDFs were printed on paper and scanned with a phone app (CamScann
 
 **How they were labelled.** An AI assistant (Claude) drafted the labels from the content of each page, following the written rules in `labels/LABELING.md`. The main rules are: copy values exactly as written, never guess a missing value, and leave out volunteer work. The author then checks every scored field against the resume and corrects it. Only reviewed entries are scored. The untouched draft is kept in `labels/ie_gold_ai_draft.json`, so the corrections can be counted.
 
-The author reviewed all 20 drafts and changed none of the scored values. Because the reviewer saw the draft first, this is weaker evidence than independent double labelling.
+The author reviewed the first 20 drafts, including the whole test set, and changed none of the scored values. `TODO` The other 30 are still unreviewed drafts (`done: false`) and are not scored until the author has checked them. Because the reviewer saw the draft first, this is weaker evidence than independent double labelling.
 
 Both sources ship their own ground truth. We did not copy it. We used it only as a cross-check of the draft, and it is not part of the submission.
 
