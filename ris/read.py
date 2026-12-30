@@ -39,8 +39,9 @@ def file_kind(path):
     return None
 
 
-def find_resumes(folder):
-    """{resume_id: path} of every resume below `folder`; other files are skipped with a warning.
+def find_resumes(folder, ignore=()):
+    """{resume_id: path} of every resume below `folder`; other files are skipped with a warning,
+    or silently if their extension is in `ignore`.
 
     The id is the file name without its extension. Files that share a name get the extension
     added, and if that is not enough, the whole relative path.
@@ -49,6 +50,8 @@ def find_resumes(folder):
     names = {}
     for path in sorted(p for p in folder.rglob("*") if p.is_file()):
         if file_kind(path) is None:
+            if path.suffix.lower() in ignore:
+                continue
             print(f"warning: skipped {path}: not a PDF, JPG or PNG", file=sys.stderr)
             continue
         extension = path.suffix[1:].lower()
@@ -61,20 +64,29 @@ def find_resumes(folder):
     return {i: path for path, i in ids.items()}
 
 
+def cached_pages(sha):
+    """The pages of a file that was read before, or None."""
+    cached = CACHE / "pages" / f"{sha}.json"
+    if cached.exists():
+        saved = json.loads(cached.read_text(encoding="utf-8"))
+        if saved["version"] == VERSION:
+            return saved["pages"]
+    return None
+
+
 def read_pages(path, use_cache=True):
     """Return (sha256, [text of page 1, text of page 2, ...])."""
     path = Path(path)
     sha = hashlib.sha256(path.read_bytes()).hexdigest()
-    cached = CACHE / "pages" / f"{sha}.json"
-    if use_cache and cached.exists():
-        saved = json.loads(cached.read_text(encoding="utf-8"))
-        if saved["version"] == VERSION:
-            return sha, saved["pages"]
+    pages = cached_pages(sha) if use_cache else None
+    if pages is not None:
+        return sha, pages
     if file_kind(path) == "pdf":
         pages = _read_pdf(path)
     else:
         with Image.open(path) as image:
             pages = [_ocr(ImageOps.exif_transpose(image).convert("RGB"))]
+    cached = CACHE / "pages" / f"{sha}.json"
     cached.parent.mkdir(parents=True, exist_ok=True)
     cached.write_text(json.dumps({"version": VERSION, "pages": pages}, ensure_ascii=False), encoding="utf-8")
     return sha, pages

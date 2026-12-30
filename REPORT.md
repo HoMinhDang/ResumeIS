@@ -62,9 +62,9 @@ A second model (Claude Haiku) then answered every question from the resumes on i
 `TODO` Planned design. Confirm each point once the code exists.
 
 ```
-file -> read_pages -> text per page -+-> LLM -> JSON -> candidate table -+
-                                     |                                   +-> LLM -> quote check -> answer
-                                     +-> chunks -> embeddings -> vectors +
+file -> read_pages -> text per page -+-> LLM -> JSON -+-> candidate table -----------+
+                                     |                +-> chunks -> bge-m3 -> vectors -+-> LLM -> quote check -> answer
+                                     +-> page numbers, original lines, text that the JSON lacks (into both)
 ```
 
 | Step | Choice | Why |
@@ -73,6 +73,8 @@ file -> read_pages -> text per page -+-> LLM -> JSON -> candidate table -+
 | Scans and images | RapidOCR, with PP-DocLayoutV3 for reading order | OCR alone mixes the columns of multi-column pages |
 | Extraction | One LLM call per resume, validated against `data/resume.schema.json`, one retry | Section names and layouts vary too much for rules |
 | Email and phone | Must occur in the page text; otherwise regex or `null` | Prevents invented contact details |
+| Chunks | One per JSON entry (a job, a project); text that no field covers gets its own chunks | A job keeps its title, company and dates; summaries and volunteer work stay searchable |
+| Embeddings | `bge-m3`, int8 ONNX, on the CPU | Multilingual, no GPU needed, 570 MB instead of 2.3 GB |
 | Retrieval | Chunks for questions about named people, candidate table for questions about everyone | Top-K search cannot list *all* matching candidates |
 | Citations | Code checks every quote against the cited page | The model cannot cite text that is not there |
 | Storage | NumPy matrix, no vector database | The corpus is only a few hundred chunks |

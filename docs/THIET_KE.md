@@ -1,6 +1,6 @@
 # Thiết kế hệ thống – Task 1
 
-Phiên bản: v5, bản chốt (30/12/2026, sau 2 vòng phản biện; xem `Bien_ban_phan_bien.md`). Hạn nộp: 11h ngày 1/1/2027, một người làm. Chưa có code.
+Phiên bản: v5, bản chốt (30/12/2026, sau 2 vòng phản biện; xem `Bien_ban_phan_bien.md`). Hạn nộp: 11h ngày 1/1/2027, một người làm. `extract` và `index` đã có code.
 Mỗi quyết định có mã `D..` để tham chiếu khi phản biện.
 
 ## 1. Overview
@@ -10,10 +10,10 @@ Hệ thống nhận CV (PDF có text, PDF scan, JPG/PNG), trích xuất ra JSON 
 **Ưu tiên, theo thứ tự:** (1) đúng interface và luôn chạy được; (2) kết quả trên dữ liệu lạ; (3) đánh giá và phân tích lỗi đáng tin; (4) tính năng.
 
 ```
-             extract                          index                     ask
-file ─> read_pages ─> text theo trang ─┬─> LLM ─> JSON ─┐
-                                       │                ├─> bảng ứng viên ─┐
-                                       └─> chunk ─> embedding ─> vector ───┴─> LLM ─> kiểm quote ─> câu trả lời
+             extract                          index                               ask
+file ─> read_pages ─> text theo trang ─┬─> LLM ─> JSON ─┬─> bảng ứng viên ─────────────┐
+                                       │                └─> chunk ─> embedding ─> vector ─┴─> LLM ─> kiểm quote ─> câu trả lời
+                                       └─> số trang, dòng gốc, phần JSON không có ─> (bảng và chunk)
 eval: chạy lại đúng ba bước trên với data/resumes, rồi so với labels/
 ```
 
@@ -41,7 +41,8 @@ ResumeIS/
 │   ├── llm.py              # client, JSON output, retry, cache, ghi token/chi phí/thời gian
 │   ├── read.py             # read_pages(file) -> [text từng trang]
 │   ├── extract.py          # text -> JSON hợp lệ schema
-│   ├── index.py            # chunk, embedding, bảng ứng viên, lưu/đọc store
+│   ├── index.py            # chunk, dò nguồn, bảng ứng viên, lưu/đọc store, tìm kiếm
+│   ├── embed.py            # text -> vector bằng bge-m3
 │   ├── ask.py              # tìm kiếm, trả lời, kiểm quote
 │   ├── evaluate.py         # mọi metric
 │   └── prompts/            # extract.txt, plan.txt, scan.txt, answer.txt, judge.txt
@@ -65,7 +66,7 @@ ResumeIS/
   - Giới hạn: PDF lạ có thể có thứ tự lưu xấu; thử thêm vài PDF từ Word/Canva nếu có, và ghi vào phân tích lỗi.
 - **D7.** Scan/ảnh: sửa hướng EXIF → chỉnh thẳng → RapidOCR → xếp thứ tự bằng PP-DocLayoutV3 (gán từng dòng vào vùng layout). Ảnh là trang 1.
 - **D7a.** Lỗi đã biết của D7: ngày/bằng cấp căn lề phải bị tách khỏi mục, cả ở CV một cột. Khi làm, đo thêm "tỷ lệ ngày còn cạnh nhãn" trên bản OCR của 17 PDF text (có cả một cột), và thử ghép ngày về dòng cùng hàng bên trái. Chỉ làm chiều 31/12 nếu nhóm dev cho thấy lỗi này trên scan thật, tối đa 2 giờ; không cải thiện được thì giữ D7 và đưa vào phân tích lỗi.
-- **D8.** Text theo trang lưu ở `.store/pages/<sha256>.json`. `extract` và `index` cập nhật `.store/manifest.json`: `resume_id → {sha256, đường dẫn gốc, số trang}`, trùng `resume_id` thì lần mới nhất thắng. Nhờ đó nhánh JSON của D15 tìm được trang.
+- **D8.** Text theo trang lưu ở `cache/pages/<sha256>.json`. `extract` cập nhật `.store/manifest.json`: `resume_id → {sha256, đường dẫn gốc, số trang}`, trùng `resume_id` thì lần mới nhất thắng. Nhờ đó nhánh JSON của D15 tìm được trang.
 - **D9.** `resume_id` = tên file bỏ đuôi. Nếu trùng tên trong cùng lần chạy thì thêm đuôi file (`cv_pdf`, `cv_png`), nếu vẫn trùng thì thêm thư mục cha.
 
 ### 3.2 `extract`
@@ -78,11 +79,14 @@ ResumeIS/
 
 ### 3.3 `index`
 
-- **D15.** `--input` nhận cả hai cách hiểu: thư mục CV gốc (tự đọc và extract nếu chưa có trong cache) hoặc thư mục JSON đã extract (nối với trang qua manifest). Thư mục trộn cả hai cũng được. JSON không đúng schema hoặc không nối được trang thì **bỏ qua kèm cảnh báo**; chỉ thoát mã lỗi khi không index được CV nào.
+- **D15.** `--input` nhận cả hai cách hiểu: thư mục CV gốc (tự đọc và extract nếu chưa có trong cache) hoặc thư mục JSON đã extract (nối với trang qua manifest). Thư mục trộn cả hai cũng được. JSON không đúng schema hoặc không nối được trang thì **bỏ qua kèm cảnh báo**; chỉ thoát mã lỗi khi không index được CV nào. Một CV có cả file gốc lẫn JSON thì dùng JSON.
 - **D16.** Mỗi lần `index` dựng lại từ đầu, ghi vào `.store/index/`, không cộng dồn.
-- **D17.** Chunk theo token: khoảng 200 token, chồng 40, **không vượt qua ranh giới trang**. Đầu mỗi chunk thêm tên ứng viên khi tạo embedding. Metadata: `resume_id`, `page`.
-- **D18.** Embedding: một model nhỏ chạy CPU, chọn bản đa ngữ để phòng câu hỏi hoặc CV không phải tiếng Anh.
-- **D19.** Bảng ứng viên: từ JSON, mỗi người một dòng gọn (tên, email, phone, địa điểm, chức danh, công ty, số năm kinh nghiệm **tính bằng code**, kỹ năng, ngôn ngữ, học vấn, chứng chỉ, tên dự án). Mỗi giá trị kèm `page` và dòng nguồn nguyên văn, do code dò lại trong text trang; với số năm, dòng nguồn là các dòng ngày tháng đã dùng để tính. Số năm tính theo ngày mốc: `ask` dùng ngày hiện tại, `eval` dùng ngày cố định ghi trong `labels/`.
+- **D17.** (Đổi 30/12, người làm quyết định: JSON là nguồn chính.) **Mỗi mục trong JSON là một chunk**: từng kinh nghiệm, dự án, học vấn, chứng chỉ; liên hệ, kỹ năng, ngôn ngữ mỗi loại một chunk. Đầu mỗi chunk có tên ứng viên. Text theo trang chỉ còn hai việc:
+  - **Dò nguồn:** code tìm từng giá trị JSON trong text (bỏ qua dấu câu, dấu thanh, khoảng trắng, hoa thường) để lấy `page` và dòng gốc. Nhiều chỗ khớp thì lấy chỗ gần các giá trị khác của cùng mục nhất. Giá trị bị ngắt dòng, có ô khác chen giữa, được tìm trong 3 dòng liền nhau. Không thấy thì không có nguồn và `index` in tên giá trị đó.
+  - **Bù phần thiếu:** các dòng không thuộc mục nào (giới thiệu, tình nguyện, sở thích) thành chunk loại `other`, tối đa 150 từ. Extract lỗi thì cả CV rơi vào đây nên vẫn tìm được.
+  - Mỗi chunk: `resume_id`, `kind`, `text`, `sources: [{page, quote}]`; một mục trải qua hai trang có hai nguồn. Cách cũ (200 token, chồng 40) để dành làm mốc so sánh cho Task 2.
+- **D18.** Embedding: `bge-m3`, chỉ dùng vector dense, chạy CPU bằng `onnxruntime`, bản int8 `Xenova/bge-m3` (570 MB) cố định revision. Đo trên 40 CV dev (486 chunk) và 8 câu hỏi dev: int8 mất 21 giây, RAM 1,1 GB, Recall@3 0,875, MRR 0,900; bản đầy đủ (2,3 GB) mất 57 giây, 1,9 GB, 0,938 và 0,917; Recall@1, @5, @10 bằng nhau. 8 câu là quá ít để kết luận bản nào tốt hơn, nên **không đưa các số này vào REPORT.md**.
+- **D19.** Bảng ứng viên: từ JSON, mỗi người một dòng gọn (tên, email, phone, địa điểm, chức danh, công ty, kỹ năng, ngôn ngữ, học vấn, chứng chỉ, tên dự án). Mỗi giá trị kèm `page` và dòng nguồn nguyên văn, do code dò lại trong text trang. Bảng chỉ lưu ngày bắt đầu, kết thúc của từng mục; **số năm kinh nghiệm do `ask` tính bằng code** từ các ngày đó, dòng nguồn là các dòng ngày tháng đã dùng, theo ngày mốc: `ask` dùng ngày hiện tại, `eval` dùng ngày cố định ghi trong `labels/`.
 
 ### 3.4 `ask`
 

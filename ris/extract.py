@@ -22,14 +22,14 @@ PHONE = re.compile(r"\+?\(?\d[\d ().\-/]{6,}\d")
 
 
 @lru_cache(maxsize=None)
-def _schema():
+def load_schema():
     return json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
 
 
 def extract_raw(pages, use_cache=True):
     """The LLM's own answer, before any correction by code."""
     text = "\n".join(f"[PAGE {n}]\n{page}" for n, page in enumerate(pages, 1))
-    schema = _schema()
+    schema = load_schema()
     system = PROMPT.read_text(encoding="utf-8") + json.dumps(schema, ensure_ascii=False)
     messages = [
         {"role": "system", "content": system},
@@ -52,7 +52,7 @@ def check_contacts(resume, pages):
 def fallback(pages):
     """A valid resume without the LLM: only email and phone."""
     text = "\n".join(pages)
-    empty = {key: [] if spec["type"] == "array" else None for key, spec in _schema()["properties"].items()}
+    empty = {key: [] if spec["type"] == "array" else None for key, spec in load_schema()["properties"].items()}
     return empty | {"email": find_email(text), "phone": find_phone(text)}
 
 
@@ -79,6 +79,21 @@ def _digits(text):
     return re.sub(r"[\s()+.\-\u2010-\u2015/]", "", text)
 
 
+def extract_one(path):
+    """(sha256, pages, resume, problem). With a problem, `resume` is the fallback."""
+    sha, pages = None, []
+    try:
+        sha, pages = read_pages(path)
+    except Exception as e:  # a damaged or locked file must not stop the other resumes
+        return sha, pages, fallback(pages), f"cannot read the file: {e}"
+    if not any(pages):
+        return sha, pages, fallback(pages), "no text found"
+    try:
+        return sha, pages, check_contacts(extract_raw(pages), pages), None
+    except llm.LLMError as e:
+        return sha, pages, fallback(pages), str(e)
+
+
 def run(input_dir, output_dir):
     """Returns the exit code. A resume that fails still gets a valid JSON file."""
     resumes = find_resumes(input_dir)
@@ -90,28 +105,18 @@ def run(input_dir, output_dir):
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}
     failed = []
     for n, (resume_id, path) in enumerate(resumes.items(), 1):
-        pages, problem = [], None
         try:
-            sha, pages = read_pages(path)
+            sha, pages, resume, problem = extract_one(path)
+        except llm.LLMSetupError as e:
+            print(e, file=sys.stderr)
+            return 1
+        if sha:
             manifest[resume_id] = {"sha256": sha, "path": str(path.resolve()), "pages": len(pages)}
-        except Exception as e:  # a damaged or locked file must not stop the other resumes
-            problem = f"cannot read the file: {e}"
-        if not problem and not any(pages):
-            problem = "no text found"
-        if not problem:
-            try:
-                resume = check_contacts(extract_raw(pages), pages)
-            except llm.LLMError as e:
-                problem = str(e)
-            except llm.LLMSetupError as e:
-                print(e, file=sys.stderr)
-                return 1
         if problem:
             failed.append(resume_id)
-            resume = fallback(pages)
-        _write_json(output_dir / f"{resume_id}.json", resume)
+        write_json(output_dir / f"{resume_id}.json", resume)
         print(f"[{n}/{len(resumes)}] {resume_id}: {'FALLBACK, ' + problem if problem else 'ok'}", flush=True)
-    _write_json(MANIFEST, manifest)
+    write_json(MANIFEST, manifest)
     print(f"{len(resumes) - len(failed)} extracted, {len(failed)} fallback{': ' if failed else ''}{', '.join(failed)}")
     if llm.is_down():
         print("The LLM server stopped answering. Run the command again to finish.", file=sys.stderr)
@@ -119,6 +124,6 @@ def run(input_dir, output_dir):
     return 0
 
 
-def _write_json(path, data):
+def write_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
