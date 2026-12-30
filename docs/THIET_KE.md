@@ -52,6 +52,7 @@ ResumeIS/
 ├── data/    resumes/, reference/ (PDF gốc của CV scan/JPG), SOURCES.md, licenses/
 ├── cache/                  # phản hồi LLM + text trang của data/resumes, nộp kèm (D43)
 ├── .store/                 # sinh ra khi chạy, không nộp
+├── docs/                   # đề bài, thiết kế, ghi chú, biên bản phản biện
 ├── Dockerfile, compose.yaml, requirements.txt, .env.example
 └── README.md, REPORT.md, AI_USAGE.md
 ```
