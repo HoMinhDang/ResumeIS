@@ -1,0 +1,12 @@
+# secrets
+.env
+
+# generated at runtime
+.store/
+.venv/
+__pycache__/
+
+# raw downloads (649 MB) and merged print files; see data/SOURCES.md
+data/external/
+data/to_print/*.pdf
+data/to_print/*.zip
