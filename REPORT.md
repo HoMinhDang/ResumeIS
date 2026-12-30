@@ -53,7 +53,7 @@ The unanswerable questions cover missing information, people who are not in the 
 
 An AI assistant (Claude) drafted the questions. For multi-candidate questions, it searched all 50 resumes for the relevant term so that no candidate was missed.
 
-A second model (Claude Haiku) then answered each of the first 30 questions from the resumes on its own and compared the result with the draft. This led us to reword one ambiguous question. For the 20 added questions, two separate Claude Haiku agents answered from the resumes without seeing the draft answers. Both agreed with the draft on 19 of 20. On the other one (q039) they named the university instead of the subject, because the question was unclear. We reworded it and six other questions that could be read in more than one way; no expected answer changed. These are automated cross-checks, not a human review, and the reworded questions were not run again.
+A second model (Claude Haiku) then answered each of the first 30 questions from the resumes on its own and compared the result with the draft. This led us to reword one ambiguous question. For the 20 added questions, two separate Claude Haiku agents answered from the resumes without seeing the draft answers. Both agreed with the draft on 19 of 20. On the other one (q039) they named the university instead of the subject, because the question was unclear. We replaced it with a new question and reworded six others that could be read in more than one way. Two new Haiku agents then answered these seven the same way, and both agreed with the expected answer on all seven. These are automated cross-checks, not a human review.
 
 `TODO` Human review: 0 of 50 done.
 
