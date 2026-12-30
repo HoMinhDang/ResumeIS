@@ -1,0 +1,113 @@
+# Resume Intelligence System – Report
+
+> **Draft.** Sections marked `TODO` wait for code or results. Section 2 describes the planned design and must be checked against the code before submission. No metric appears here until `python run.py eval --labels labels/ --output metrics.json` produces it.
+
+## 1. Data
+
+### 1.1 Collection
+
+The dataset has 50 resumes of 50 fictional candidates: 35 have one page and 15 have two.
+
+| | Single-column | Multi-column | Designed | Total |
+|---|---|---|---|---|
+| Text PDF | 6 | 6 | 5 | 17 |
+| Scanned PDF | 6 | 5 | 6 | 17 |
+| Image (JPG/PNG) | 5 | 6 | 5 | 16 |
+| **Total** | **17** | **17** | **16** | **50** |
+
+No real person's resume is included. The resumes come from two public sources:
+
+- **Reactive-Resume** (MIT), 18 sample resumes.
+- **resume-parsing-vision** (CC BY 4.0), 32 fully synthetic resumes. We rendered 14 of them with our own templates, because the source provides page images and we also needed text PDFs and designed layouts.
+
+The 17 scanned PDFs were printed on paper and scanned with a phone app (CamScanner). The images are digital exports, not camera photos. `data/SOURCES.md` lists the origin, layout and licence of every file.
+
+### 1.2 Information extraction labels
+
+`labels/ie_gold.json` covers 20 resumes, with at least two for each combination of input type and layout. They are split into 10 for development (prompt tuning) and 10 for test (run only for the final result).
+
+| | Text PDF | Scanned PDF | Image | Total |
+|---|---|---|---|---|
+| Dev | 4 | 3 | 3 | 10 |
+| Test | 3 | 4 | 3 | 10 |
+
+**How they were labelled.** An AI assistant (Claude) drafted the labels from the content of each page, following the written rules in `labels/LABELING.md`. The main rules are: copy values exactly as written, never guess a missing value, and leave out volunteer work. The author then checks every field against the resume and corrects it. Only reviewed entries are scored. The untouched draft is kept in `labels/ie_gold_ai_draft.json`, so the corrections can be counted.
+
+`TODO` Human review: 0 of 20 done. Report the number of corrected values here.
+
+Both sources ship their own ground truth. We did not copy it. We used it only as a cross-check of the draft, and it is not part of the submission.
+
+### 1.3 Question answering labels
+
+`TODO` Describe `labels/qa_gold.jsonl`: number of questions by type, number of unanswerable ones, and how they were written and checked.
+
+`job_description.md` describes one target role, Cloud Infrastructure Engineer. No resume mentions OpenStack, Ceph, Podman, libvirt or Terraform, so no candidate meets every requirement. A good answer to "who fits best?" must therefore compare partial matches and state what is missing.
+
+## 2. Architecture and choices
+
+`TODO` Planned design. Confirm each point once the code exists.
+
+```
+file -> read_pages -> text per page -+-> LLM -> JSON -> candidate table -+
+                                     |                                   +-> LLM -> quote check -> answer
+                                     +-> chunks -> embeddings -> vectors +
+```
+
+| Step | Choice | Why |
+|---|---|---|
+| Text PDFs | Read the text layer with `pypdfium2`, keep its stored order | Reordering by detected layout moved dates away from their entries |
+| Scans and images | RapidOCR, with PP-DocLayoutV3 for reading order | OCR alone mixes the columns of multi-column pages |
+| Extraction | One LLM call per resume, validated against `resume.schema.json`, one retry | Section names and layouts vary too much for rules |
+| Email and phone | Must occur in the page text; otherwise regex or `null` | Prevents invented contact details |
+| Retrieval | Chunks for questions about named people, candidate table for questions about everyone | Top-K search cannot list *all* matching candidates |
+| Citations | Code checks every quote against the cited page | The model cannot cite text that is not there |
+| Storage | NumPy matrix, no vector database | The corpus is only a few hundred chunks |
+
+All LLM calls use an OpenAI-compatible API configured in `.env`, so the same code runs with a local model or a hosted one.
+
+## 3. Evaluation
+
+### 3.1 How each metric is computed
+
+**Extraction.** Values are compared after normalising case, spacing and date format.
+- *Name, email, phone:* exact match. A wrong value counts as one false positive and one false negative.
+- *Skills:* compared as a set, with a small tolerance for spelling.
+- *Education, experience, projects, certifications:* predicted entries are first paired with labelled entries, then each sub-field is scored.
+- *Descriptions* are neither labelled nor scored.
+
+Precision, recall and F1 are reported per field, and by input type and layout.
+
+**Retrieval.** Computed on answerable questions, searching the whole corpus. A chunk is correct when it comes from the labelled page and contains the labelled quote.
+- *Recall@K:* share of the labelled evidence found in the first K chunks, averaged over questions.
+- *MRR:* mean of 1/rank of the first correct chunk.
+
+**Question answering.**
+- *Correctness:* numbers, names and candidate sets are compared by code; free-text answers are graded by an LLM judge.
+- *Citation accuracy:* share of citations that point to the right resume and page and support the answer.
+- *Refusal rate:* share of unanswerable questions the system declines. The share of answerable questions it wrongly declines is reported next to it.
+
+A technical error counts as wrong in every metric.
+
+`TODO` LLM judge: agreement with at least 10 hand-graded answers.
+
+### 3.2 Results
+
+`TODO` Tables from `metrics.json`, dev and test separately, with sample sizes, cost and latency.
+
+## 4. Improvement experiments
+
+`TODO` Weakest part with numbers, at least two changes against the same baseline, one before/after table.
+
+## 5. Error analysis
+
+`TODO` At least five failures: input, expected output, actual output, cause.
+
+## 6. Limitations
+
+- **No camera photos.** Images are clean digital exports, so results on them do not show how the system handles skew, blur or shadows.
+- **Synthetic resumes.** Many share templates and phrasing, and some contain odd facts, such as a city paired with the wrong country. Real resumes are more varied.
+- **English only.**
+- **AI-drafted labels.** Human review reduces but does not remove the risk that a reviewer accepts a plausible mistake.
+- **Test set not fully independent.** The text PDFs, including those in the test split, were used to choose how PDFs are read. The assistant that helps write the prompts also drafted the test labels.
+
+`TODO` Add limitations found during evaluation.
