@@ -52,14 +52,14 @@ Report phải ghi rõ: nhãn do AI (Claude) soạn nháp từ nội dung từng 
     {"school": "University of Brighton", "degree": "BA", "field": "Communication Design", "start_date": "2013", "end_date": "2017"}
   ],
   "experience": [
-    {"company": "Northstar Health", "title": "Senior Product Designer", "start_date": "2022", "end_date": "Present"},
-    {"company": "Studio Assembly", "title": "Product Designer", "start_date": "2019", "end_date": "2022"},
-    {"company": "Westbridge Partners", "title": "Associate, Digital product design", "start_date": "2017", "end_date": "2019"}
+    {"company": "Northstar Health", "title": "Senior Product Designer", "start_date": "2022", "end_date": "Present", "description": "Led a patient booking redesign across web and mobile, ..."},
+    {"company": "Studio Assembly", "title": "Product Designer", "start_date": "2019", "end_date": "2022", "description": "Designed self-service journeys for retail and education clients, ..."},
+    {"company": "Westbridge Partners", "title": "Associate, Digital product design", "start_date": "2017", "end_date": "2019", "description": "Supported client projects from research and planning through delivery, ..."}
   ],
   "skills": ["Interaction design", "Design systems", "Prototyping", "Usability testing", "Interviewing", "Journey mapping", "Figma", "FigJam", "Adobe Creative Cloud"],
   "projects": [
-    {"name": "CareConnect Design System", "technologies": []},
-    {"name": "Team Knowledge & Practice Library", "technologies": []}
+    {"name": "CareConnect Design System", "technologies": [], "description": "Created 64 reusable components and practical accessibility guidance. ..."},
+    {"name": "Team Knowledge & Practice Library", "technologies": [], "description": "Developed practical templates, examples and onboarding resources for digital product design. ..."}
   ],
   "certifications": [
     {"name": "UX Design Professional Certificate", "issuer": "Google", "date": "2024"}

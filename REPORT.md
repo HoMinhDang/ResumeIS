@@ -31,7 +31,7 @@ The 17 scanned PDFs were printed on paper and scanned with a phone app (CamScann
 | Dev | 4 | 3 | 3 | 10 |
 | Test | 3 | 4 | 3 | 10 |
 
-**How they were labelled.** An AI assistant (Claude) drafted the labels from the content of each page, following the written rules in `labels/LABELING.md`. The main rules are: copy values exactly as written, never guess a missing value, and leave out volunteer work. The author then checks every field against the resume and corrects it. Only reviewed entries are scored. The untouched draft is kept in `labels/ie_gold_ai_draft.json`, so the corrections can be counted.
+**How they were labelled.** An AI assistant (Claude) drafted the labels from the content of each page, following the written rules in `labels/LABELING.md`. The main rules are: copy values exactly as written, never guess a missing value, and leave out volunteer work. The author then checks every scored field against the resume and corrects it. Only reviewed entries are scored. The untouched draft is kept in `labels/ie_gold_ai_draft.json`, so the corrections can be counted.
 
 `TODO` Human review: 0 of 20 done. Report the number of corrected values here.
 

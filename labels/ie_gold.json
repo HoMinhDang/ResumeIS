@@ -14,12 +14,12 @@
         {"school": "University of Texas at Austin", "degree": "BS", "field": "Computer Science", "start_date": "2013", "end_date": "2017"}
       ],
       "experience": [
-        {"company": "Cedar Cloud", "title": "Senior Software Engineer", "start_date": "2022", "end_date": "Present"},
-        {"company": "Bridgewell Labs", "title": "Software Engineer", "start_date": "2019", "end_date": "2022"}
+        {"company": "Cedar Cloud", "title": "Senior Software Engineer", "start_date": "2022", "end_date": "Present", "description": "Built a multi-tenant reporting platform serving 180 business customers and more than two million events daily.\nReduced API latency by 46% through query tuning, cache design and instrumentation of critical workflows.\nLed migration to typed service contracts with staged releases and no customer downtime."},
+        {"company": "Bridgewell Labs", "title": "Software Engineer", "start_date": "2019", "end_date": "2022", "description": "Shipped subscription and account workflows with product managers, designers and a six-person engineering team.\nIntroduced contract tests and deployment checks that cut production regressions by 35% over two quarters.\nCoached four engineers through design reviews, pairing and ownership of small production services."}
       ],
       "skills": ["TypeScript", "React", "Node.js", "PostgreSQL", "AWS", "Docker", "System design", "Observability", "Code review"],
       "projects": [
-        {"name": "Open Metrics Toolkit", "technologies": []}
+        {"name": "Open Metrics Toolkit", "technologies": [], "description": "Published a lightweight dashboard starter with structured logs, service health checks and deployment examples. Used by 14 internal teams."}
       ],
       "certifications": [
         {"name": "AWS Certified Developer - Associate", "issuer": "Amazon Web Services", "date": "2024"}
@@ -44,17 +44,17 @@
         {"school": "Halloway Polytechnic College", "degree": "Diploma", "field": "Software Engineering Foundations", "start_date": "2002", "end_date": "2005"}
       ],
       "experience": [
-        {"company": "Marlowe Brightford Systems", "title": "Senior Solution Architect", "start_date": "May 2023", "end_date": "Present"},
-        {"company": "Quillane Digital Foundry", "title": "Solution Architect", "start_date": "Sep 2021", "end_date": "May 2023"},
-        {"company": "Saulkalns Tehno Nams", "title": "Lead Software Architect", "start_date": "Sep 2019", "end_date": "Sep 2021"},
-        {"company": "Detherow Cloud Works", "title": "Principal Engineer", "start_date": "May 2017", "end_date": "Jul 2019"},
-        {"company": "Penhallow Software House", "title": "Senior Backend Engineer", "start_date": "Nov 2014", "end_date": "Mar 2017"},
-        {"company": "Greywater Interactive", "title": "Software Engineer", "start_date": "Jul 2013", "end_date": "Sep 2014"}
+        {"company": "Marlowe Brightford Systems", "title": "Senior Solution Architect", "start_date": "May 2023", "end_date": "Present", "description": "Own the architecture for a multi-team product line, defining service boundaries and guiding engineers through tricky integration decisions. I run the design review forum and act as the technical counterpart to product leadership on roadmap feasibility."},
+        {"company": "Quillane Digital Foundry", "title": "Solution Architect", "start_date": "Sep 2021", "end_date": "May 2023", "description": "Led the architecture of a payments-adjacent platform, balancing strict reliability requirements against an aggressive delivery schedule. I introduced a lightweight decision-record practice that gave teams a shared memory of why the system looks the way it does."},
+        {"company": "Saulkalns Tehno Nams", "title": "Lead Software Architect", "start_date": "Sep 2019", "end_date": "Sep 2021", "description": "Architected the core services for a regional fintech product and mentored local engineers as the team scaled. I drove a phased decomposition of an aging monolith without ever stopping feature delivery."},
+        {"company": "Detherow Cloud Works", "title": "Principal Engineer", "start_date": "May 2017", "end_date": "Jul 2019", "description": "Acted as the lead technical voice across several squads, setting patterns for how services communicated and were deployed. I spent much of my time turning vague non-functional wishes into concrete, testable requirements."},
+        {"company": "Penhallow Software House", "title": "Senior Backend Engineer", "start_date": "Nov 2014", "end_date": "Mar 2017", "description": "Built and operated the backend for a high-traffic consumer service, focusing on resilience and clean domain modelling. I gradually moved into design leadership as the team grew and the architecture needed a steady hand."},
+        {"company": "Greywater Interactive", "title": "Software Engineer", "start_date": "Jul 2013", "end_date": "Sep 2014", "description": "Delivered features across the stack for an early-stage product and helped shape its first real deployment pipeline. This role taught me how architectural shortcuts feel cheap until you have to live with them."}
       ],
       "skills": ["Microsoft SQL", "Azure", "Golang", "Python", "Docker", "Rust", "C#", ".NET 6", "NoSql"],
       "projects": [
-        {"name": "Settlement Ledger Modernisation", "technologies": []},
-        {"name": "Adaptive Course Delivery Frontend", "technologies": []}
+        {"name": "Settlement Ledger Modernisation", "technologies": [], "description": "Architected the replacement of a legacy settlement engine for a banking client, designing the service topology and the migration path. My main contribution was a clean separation between the calculation core and its integrations so each could evolve independently."},
+        {"name": "Adaptive Course Delivery Frontend", "technologies": [], "description": "Worked as a frontend developer on a portal that streamed lessons for learners across patchy network conditions. I built the client-side resilience layer that let the experience degrade gracefully instead of failing outright when connectivity dropped."}
       ],
       "certifications": [],
       "languages": ["English", "French", "German", "Spanish"]
@@ -75,12 +75,12 @@
         {"school": "National University of Singapore", "degree": "BBA", "field": "Accountancy", "start_date": "2013", "end_date": "2017"}
       ],
       "experience": [
-        {"company": "Meridian Technologies", "title": "Financial Planning & Analysis Manager", "start_date": "2022", "end_date": "Present"},
-        {"company": "Harbour Finance Partners", "title": "Financial Planning & Analysis Coordinator", "start_date": "2019", "end_date": "2022"}
+        {"company": "Meridian Technologies", "title": "Financial Planning & Analysis Manager", "start_date": "2022", "end_date": "Present", "description": "Owned annual planning and rolling forecasts for a SaaS business with SGD 48m in annual recurring revenue.\nBuilt a driver-based revenue model that improved quarterly forecast accuracy from 87% to 96%.\nPartnered with sales and product leaders on pricing decisions, resource allocation and investment cases."},
+        {"company": "Harbour Finance Partners", "title": "Financial Planning & Analysis Coordinator", "start_date": "2019", "end_date": "2022", "description": "Prepared management accounts, cash flow scenarios and performance packs for mid-market growth businesses.\nAutomated consolidation and reporting workflows, cutting the monthly close reporting cycle by three days.\nTranslated financial results into actionable recommendations for department heads and executive teams."}
       ],
       "skills": ["Budgeting", "Forecasting", "Unit economics", "Scenario modelling", "Business partnering", "Board reporting", "Excel", "Anaplan", "Power BI"],
       "projects": [
-        {"name": "Commercial Performance Hub", "technologies": []}
+        {"name": "Commercial Performance Hub", "technologies": [], "description": "Unified revenue, cost and customer metrics in a self-service reporting suite. Replaced 18 spreadsheets and strengthened visibility of contribution margin."}
       ],
       "certifications": [
         {"name": "Chartered Global Management Accountant", "issuer": "CIMA", "date": "2024"}
@@ -104,17 +104,17 @@
         {"school": "Ravenscourt College of Design", "degree": "Associate of Arts", "field": "Interactive Media Design", "start_date": "1994", "end_date": "1997"}
       ],
       "experience": [
-        {"company": "Brightwater Interactive Labs", "title": "Lead Frontend Developer", "start_date": "2021-11", "end_date": "Present"},
-        {"company": "Holloway & Pence Digital", "title": "Principal Frontend Engineer", "start_date": "2017-06", "end_date": "2021-09"},
-        {"company": "Cedarfield Commerce Systems", "title": "Senior Frontend Developer", "start_date": "2013-06", "end_date": "2017-06"},
-        {"company": "Maplethorne Media Group", "title": "Frontend Developer", "start_date": "2009-06", "end_date": "2013-04"},
-        {"company": "Stonebridge Web Foundry", "title": "Web Developer", "start_date": "2005-12", "end_date": "2009-06"},
-        {"company": "Quillhaven Interactive", "title": "Junior Web Developer", "start_date": "2001-08", "end_date": "2005-11"}
+        {"company": "Brightwater Interactive Labs", "title": "Lead Frontend Developer", "start_date": "2021-11", "end_date": "Present", "description": "Lead a frontend team building a large customer-facing web platform, setting the architecture and component standards the group works from. I drive accessibility and performance reviews, mentor mid-level engineers, and partner with design on a shared interface system. I balance hands-on coding with the technical direction the product roadmap demands."},
+        {"company": "Holloway & Pence Digital", "title": "Principal Frontend Engineer", "start_date": "2017-06", "end_date": "2021-09", "description": "Owned the frontend architecture for a multi-tenant analytics product and guided its migration to a modern component model. I established the team's review practices and coaching rituals, and I represented frontend concerns in cross-team planning. The work cut load times substantially and stabilized a previously fragile codebase."},
+        {"company": "Cedarfield Commerce Systems", "title": "Senior Frontend Developer", "start_date": "2013-06", "end_date": "2017-06", "description": "Built and maintained the storefront experience for a retail platform serving high traffic during seasonal peaks. I led the move to a reusable component library and tightened the build pipeline to speed up delivery. I also paired regularly with junior developers to raise the team's overall craft."},
+        {"company": "Maplethorne Media Group", "title": "Frontend Developer", "start_date": "2009-06", "end_date": "2013-04", "description": "Developed interactive interfaces for a publishing platform, focusing on responsive layouts and cross-browser reliability. I collaborated closely with editors and designers to turn rough concepts into polished, maintainable screens. This period deepened my instinct for usability and clean markup."},
+        {"company": "Stonebridge Web Foundry", "title": "Web Developer", "start_date": "2005-12", "end_date": "2009-06", "description": "Implemented client websites and small web applications across a range of industries on a fast-moving agency team. I handled everything from markup and styling to light scripting and browser compatibility fixes. The variety taught me to adapt quickly and ship pragmatically."},
+        {"company": "Quillhaven Interactive", "title": "Junior Web Developer", "start_date": "2001-08", "end_date": "2005-11", "description": "Started my career building and maintaining pages for early web products under the guidance of senior developers. I learned the fundamentals of standards-based markup, styling, and the basics of interactive scripting. This first role set the foundation for everything that followed."}
       ],
       "skills": ["TypeScript", "Jira", "Linux", "Vue.js", "Html", "Communication", "JavaScript", "Docker", "C++", "Blazor"],
       "projects": [
-        {"name": "Transit-Linked Property Portal", "technologies": []},
-        {"name": "Utility and Investment Operations Console", "technologies": []}
+        {"name": "Transit-Linked Property Portal", "technologies": [], "description": "Led the frontend for a portal that paired property management listings with nearby public transportation insights, helping residents weigh commute options. I designed the component structure, owned the interactive map and listing views, and tuned rendering for large result sets. The interface made dense location data feel approachable for everyday users."},
+        {"name": "Utility and Investment Operations Console", "technologies": [], "description": "Built the frontend of an operations console serving a water-supply utility and an investment firm sharing a common reporting backbone. As frontend developer I crafted the dashboards, coordinated visual assets with design, and kept the build and ticketing workflow smooth across an agile team. The console replaced a tangle of spreadsheets with a single, reliable view."}
       ],
       "certifications": [],
       "languages": ["English", "Hebrew", "Spanish", "Russian"]
@@ -135,12 +135,12 @@
         {"school": "University of Edinburgh", "degree": "MSc", "field": "Clinical Research", "start_date": "2013", "end_date": "2017"}
       ],
       "experience": [
-        {"company": "Caledonian Research Centre", "title": "Clinical Research Coordinator", "start_date": "2022", "end_date": "Present"},
-        {"company": "Northbridge Clinical Trials", "title": "Clinical Research Coordinator", "start_date": "2019", "end_date": "2022"}
+        {"company": "Caledonian Research Centre", "title": "Clinical Research Coordinator", "start_date": "2022", "end_date": "Present", "description": "Coordinated four multicentre clinical studies across cardiology and long-term condition management.\nImproved participant retention to 94% through accessible study information and proactive appointment support.\nMaintained accurate source records and audit-ready documentation with no major findings at sponsor review."},
+        {"company": "Northbridge Clinical Trials", "title": "Clinical Research Coordinator", "start_date": "2019", "end_date": "2022", "description": "Supported recruitment, consent administration and data collection for studies involving more than 280 participants.\nWorked closely with investigators, nurses and sponsors to resolve queries within agreed quality timelines.\nCreated clear visit checklists and training resources that reduced incomplete study records by 37%."}
       ],
       "skills": ["Study coordination", "Participant recruitment", "Protocol adherence", "GCP", "Data integrity", "Ethics submissions", "REDCap", "EDC systems", "Excel"],
       "projects": [
-        {"name": "Participant Experience Toolkit", "technologies": []}
+        {"name": "Participant Experience Toolkit", "technologies": [], "description": "Developed plain-English study guides, visit planners and feedback surveys with a patient advisory panel. Materials were adopted across six active studies."}
       ],
       "certifications": [
         {"name": "Good Clinical Practice Certificate", "issuer": "NIHR", "date": "2024"}
@@ -164,10 +164,10 @@
         {"school": "Maple Ridge Community College", "degree": "Associate of Science", "field": "Software Development", "start_date": "2015", "end_date": "2018"}
       ],
       "experience": [
-        {"company": "Brightwater Ledger Systems", "title": "Backend Developer", "start_date": "Mar 2024", "end_date": "Present"},
-        {"company": "Northgate Parcel Works", "title": "Backend Developer", "start_date": "Mar 2023", "end_date": "Mar 2024"},
-        {"company": "Harborline Software Guild", "title": "Software Engineer", "start_date": "Sep 2021", "end_date": "Mar 2023"},
-        {"company": "Pennywharf Digital Labs", "title": "Junior Backend Developer", "start_date": "Mar 2021", "end_date": "Sep 2021"}
+        {"company": "Brightwater Ledger Systems", "title": "Backend Developer", "start_date": "Mar 2024", "end_date": "Present", "description": "Owned the order-processing services behind the company's merchant platform, breaking a monolith into smaller services that teams could ship independently. Reduced overnight batch failures by hardening retry logic and adding clearer failure alerts. Partnered with the data team to expose clean internal endpoints for reporting."},
+        {"company": "Northgate Parcel Works", "title": "Backend Developer", "start_date": "Mar 2023", "end_date": "Mar 2024", "description": "Built and maintained the routing and dispatch services that fed the warehouse fulfillment flow. Led a rewrite of the legacy queue consumer that cut message backlog during peak hours. Wrote the integration layer that connected internal inventory to partner shipping endpoints."},
+        {"company": "Harborline Software Guild", "title": "Software Engineer", "start_date": "Sep 2021", "end_date": "Mar 2023", "description": "Developed account and billing services for a subscription product used by small businesses. Improved test coverage on the payment paths and introduced contract tests between services. Helped on-call rotation by writing runbooks that shortened incident response."},
+        {"company": "Pennywharf Digital Labs", "title": "Junior Backend Developer", "start_date": "Mar 2021", "end_date": "Sep 2021", "description": "Supported the core API team on a content management product during an early-career placement. Implemented smaller endpoints, fixed defects from the backlog, and learned the team's review and deployment practices. Contributed to internal tooling that automated repetitive setup tasks."}
       ],
       "skills": ["Postgresql", "Communication", "Confluence", "Spring", "Nginx", "Scala", "Docker", "Ansible", "WPF"],
       "projects": [],
@@ -194,16 +194,16 @@
         {"school": "Vidzeme Institute of Applied Computing", "degree": "BSc", "field": "Computer Systems Engineering", "start_date": "1995", "end_date": "1999"}
       ],
       "experience": [
-        {"company": "Daugava Sentinel Systems", "title": "Lead Security Specialist", "start_date": "Jan 2022", "end_date": "Present"},
-        {"company": "Vientulis Cyber Works", "title": "Principal Security Engineer", "start_date": "Apr 2018", "end_date": "Jan 2022"},
-        {"company": "Ozolkalns Information Security", "title": "Senior Security Analyst", "start_date": "Jul 2014", "end_date": "Mar 2018"},
-        {"company": "Liepkalns Defensive Tech", "title": "Security Engineer", "start_date": "May 2011", "end_date": "Jul 2014"},
-        {"company": "Smilšu Network Guardians", "title": "Information Security Officer", "start_date": "Jan 2007", "end_date": "May 2011"},
-        {"company": "Kalnabeku Secure Holdings", "title": "Junior Security Administrator", "start_date": "Oct 2003", "end_date": "Nov 2006"}
+        {"company": "Daugava Sentinel Systems", "title": "Lead Security Specialist", "start_date": "Jan 2022", "end_date": "Present", "description": "Lead the security function for a growing software firm, owning threat modelling, hardening reviews, and incident response. Rebuilt the vulnerability management process so findings were triaged and closed on a predictable schedule. Mentor a small team of analysts and act as the senior escalation point during major incidents."},
+        {"company": "Vientulis Cyber Works", "title": "Principal Security Engineer", "start_date": "Apr 2018", "end_date": "Jan 2022", "description": "Designed and rolled out a company-wide secure development baseline adopted across every engineering team. Ran red-team exercises that exposed several critical gaps and drove the remediation programme that followed. Served as the technical authority on architecture reviews for new platform launches."},
+        {"company": "Ozolkalns Information Security", "title": "Senior Security Analyst", "start_date": "Jul 2014", "end_date": "Mar 2018", "description": "Handled detection, triage, and response for a managed security service covering multiple client environments. Tuned alerting to cut false positives dramatically, letting the team focus on genuine threats. Produced post-incident reviews that clients used to strengthen their own defences."},
+        {"company": "Liepkalns Defensive Tech", "title": "Security Engineer", "start_date": "May 2011", "end_date": "Jul 2014", "description": "Built and maintained intrusion detection tooling and supported regular penetration testing engagements. Automated a large part of the routine scanning work, freeing the team for deeper investigations. Documented hardening guidance that became the reference standard for new deployments."},
+        {"company": "Smilšu Network Guardians", "title": "Information Security Officer", "start_date": "Jan 2007", "end_date": "May 2011", "description": "Owned policy, access control, and audit readiness for a mid-sized organisation. Led the response to the company's first serious breach and used the lessons to overhaul the access model. Ran awareness training that measurably reduced risky end-user behaviour."},
+        {"company": "Kalnabeku Secure Holdings", "title": "Junior Security Administrator", "start_date": "Oct 2003", "end_date": "Nov 2006", "description": "Maintained firewalls, monitored logs, and supported the early stages of the company's security programme. Helped establish the first formal incident-handling runbook. Grew quickly into a trusted hands-on contributor across day-to-day operations."}
       ],
       "skills": ["C", "Linux", "Communication", "Agile Scrum", "Nginx", "Cyber Security", "C++", "Jira", "Golang", "Microsoft SQL", "MySQL"],
       "projects": [
-        {"name": "Enterprise Hardening and Audit Platform", "technologies": ["Drupal", "Confluence", "Python", "Blazor"]}
+        {"name": "Enterprise Hardening and Audit Platform", "technologies": ["Drupal", "Confluence", "Python", "Blazor"], "description": "Led the security workstream for an internal platform that centralised configuration auditing and policy enforcement across a software organisation. Designed the review workflow so security findings flowed straight into the engineering backlog with clear ownership. The system gave leadership a single, trustworthy view of risk and cut the time to close critical findings."}
       ],
       "certifications": [
         {"name": "Advanced Incident Response Professional", "issuer": null, "date": "Aug 2015"}
@@ -226,12 +226,12 @@
         {"school": "New York University", "degree": "BA", "field": "English & Media Studies", "start_date": "2013", "end_date": "2017"}
       ],
       "experience": [
-        {"company": "Civic Works Digital", "title": "Senior Content Designer", "start_date": "2022", "end_date": "Present"},
-        {"company": "Plainspoken Studio", "title": "Content Designer", "start_date": "2019", "end_date": "2022"}
+        {"company": "Civic Works Digital", "title": "Senior Content Designer", "start_date": "2022", "end_date": "Present", "description": "Led content design for public service journeys used by more than 600,000 residents annually.\nSimplified eligibility guidance and application forms, reducing avoidable support contacts by 27%.\nEstablished inclusive language standards and reusable content patterns across a growing service portfolio."},
+        {"company": "Plainspoken Studio", "title": "Content Designer", "start_date": "2019", "end_date": "2022", "description": "Designed onboarding, account and help content for consumer finance and education products.\nTested terminology and task flows with diverse users to improve comprehension and successful completion.\nBuilt collaborative review processes that brought legal, policy, design and engineering teams into early decisions."}
       ],
       "skills": ["UX writing", "Information architecture", "Content strategy", "Usability testing", "Content audits", "Journey mapping", "Figma", "Design systems", "Editorial governance"],
       "projects": [
-        {"name": "Plain Language Service Library", "technologies": []}
+        {"name": "Plain Language Service Library", "technologies": [], "description": "Created reusable guidance, form patterns and error messages with research notes. Adoption across eight teams shortened review cycles and improved consistency."}
       ],
       "certifications": [
         {"name": "UX Writing Academy Certificate", "issuer": "UX Writing Hub", "date": "2024"}
@@ -254,10 +254,10 @@
         {"school": "Cedar Hollow State College", "degree": "Bachelor of Science", "field": "Computer Science", "start_date": "2016", "end_date": "2019"}
       ],
       "experience": [
-        {"company": "Copperline Data Foundry", "title": "Backend Developer", "start_date": "Apr 2024", "end_date": "Present"},
-        {"company": "Stillwater Server Co", "title": "Software Developer", "start_date": "Dec 2022", "end_date": "Apr 2024"},
-        {"company": "Brightmoor Systems", "title": "Backend Engineer", "start_date": "Dec 2020", "end_date": "Dec 2022"},
-        {"company": "Ashgrove Software Partners", "title": "Junior Backend Developer", "start_date": "Jan 2020", "end_date": "Dec 2020"}
+        {"company": "Copperline Data Foundry", "title": "Backend Developer", "start_date": "Apr 2024", "end_date": "Present", "description": "Owns several core services behind a high-traffic platform, handling everything from API design to on-call support. Led a migration that consolidated duplicated data access logic and trimmed latency on the hottest endpoints."},
+        {"company": "Stillwater Server Co", "title": "Software Developer", "start_date": "Dec 2022", "end_date": "Apr 2024", "description": "Built and maintained backend modules for a billing and reporting product. Tightened the test suite around critical financial paths and reduced a recurring class of integration failures."},
+        {"company": "Brightmoor Systems", "title": "Backend Engineer", "start_date": "Dec 2020", "end_date": "Dec 2022", "description": "Developed internal APIs that several frontend teams depended on daily. Improved request handling under peak load and documented the service contracts to cut down on cross-team back-and-forth."},
+        {"company": "Ashgrove Software Partners", "title": "Junior Backend Developer", "start_date": "Jan 2020", "end_date": "Dec 2020", "description": "Started building backend features and fixing defects under senior guidance. Picked up the deployment workflow quickly and took ownership of a small set of maintenance services within the first year."}
       ],
       "skills": ["Python", "Ruby", "Gitlab", "Sql", "WCF", "Perl", "Golang", "Spring", "C#"],
       "projects": [],
@@ -283,11 +283,11 @@
         {"school": "Kurzeme College of Computing", "degree": "Diploma", "field": "Network and Systems Administration", "start_date": "2016", "end_date": "2018"}
       ],
       "experience": [
-        {"company": "Baltic Sentinel Security", "title": "Security Specialist", "start_date": "May 2023", "end_date": "January 2026"}
+        {"company": "Baltic Sentinel Security", "title": "Security Specialist", "start_date": "May 2023", "end_date": "January 2026", "description": "Responsible for monitoring, investigating, and responding to security events across the company's infrastructure. I tuned detection rules to cut alert noise, ran phishing-awareness exercises, and supported audits and access reviews. I also helped document incident response procedures and led tabletop drills for the wider team."}
       ],
       "skills": ["Docker", "Linux", "Nginx", "Agile Scrum", "Python", "Gitlab", "C++", "CI/CD (Gitlab, Jenkins)", "Vue.js", "Rust", "CSS"],
       "projects": [
-        {"name": "Resilient Booking Network Defence", "technologies": []}
+        {"name": "Resilient Booking Network Defence", "technologies": [], "description": "Hardened the network layer for a combined travel\u0002booking and fashion-retail platform against intrusion and disruption. Acting as networking specialist, I segmented sensitive traffic, validated failover paths, and modelled defensive logic for predictable, verifiable behaviour. The work reduced the platform's exposure during peak load events."}
       ],
       "certifications": [],
       "languages": ["English", "Hebrew", "French", "Uzbek"]
@@ -308,16 +308,16 @@
         {"school": "Daugavpils Technical Academy", "degree": "Bachelor of Science", "field": "Computer Systems Engineering", "start_date": "2011", "end_date": "2014"}
       ],
       "experience": [
-        {"company": "Pelekais Riverstone Software", "title": "Senior Software Developer", "start_date": "11/2023", "end_date": "Present"},
-        {"company": "Vanadzini Digital Forge", "title": "Software Developer", "start_date": "07/2021", "end_date": "11/2023"},
-        {"company": "Saulgriezi Systems House", "title": "Software Developer", "start_date": "09/2019", "end_date": "07/2021"},
-        {"company": "Liepkalni Code Atelier", "title": "Application Developer", "start_date": "12/2016", "end_date": "09/2019"},
-        {"company": "Rheinmoor Application Studio", "title": "Junior Developer", "start_date": "01/2015", "end_date": "12/2016"}
+        {"company": "Pelekais Riverstone Software", "title": "Senior Software Developer", "start_date": "11/2023", "end_date": "Present", "description": "Lead developer on a platform team responsible for the services that everything else in the company depends on. Drove a gradual decomposition of an aging monolith into well-bounded services without freezing feature work. Set the technical direction for two squads and acted as the final reviewer on the trickiest changes."},
+        {"company": "Vanadzini Digital Forge", "title": "Software Developer", "start_date": "07/2021", "end_date": "11/2023", "description": "Built and maintained the backend behind a high-traffic customer-facing product with demanding uptime expectations. Reworked the data layer to remove a long\u0002standing class of race conditions that had caused recurring incidents. Mentored two juniors into confident contributors over the course of the engagement."},
+        {"company": "Saulgriezi Systems House", "title": "Software Developer", "start_date": "09/2019", "end_date": "07/2021", "description": "Worked across the stack on internal tooling that automated workflows the operations staff had previously done by hand. Introduced a test harness that turned a fragile, fear-inducing release process into a routine one. Took the lead on integrating several third-party services into a single coherent interface."},
+        {"company": "Liepkalni Code Atelier", "title": "Application Developer", "start_date": "12/2016", "end_date": "09/2019", "description": "Developed features for a logistics-adjacent product serving regional business clients with varied requirements. Spent significant time profiling and tuning the slowest paths, which noticeably improved how the application felt under load. Helped standardize how the team handled configuration so deployments stopped depending on tribal knowledge."},
+        {"company": "Rheinmoor Application Studio", "title": "Junior Developer", "start_date": "01/2015", "end_date": "12/2016", "description": "First professional role, contributing to a desktop and service codebase for a small product company. Learned to read and extend an unfamiliar codebase quickly and to write changes others could review without friction. Owned the bug backlog for one module and steadily drove its defect count down."}
       ],
       "skills": ["Microsoft SQL", "Postgresql", ".NET", "Vue.js", "Golang", "C", "Sql", "Gitlab", "JavaScript", ".NET 6", "Xamarin/MAUI", "Python"],
       "projects": [
-        {"name": "Site Logistics Coordination Tool", "technologies": []},
-        {"name": "Casework and Dispatch Platform", "technologies": []}
+        {"name": "Site Logistics Coordination Tool", "technologies": [], "description": "Built a coordination tool that helped construction crews and on-site catering teams share schedules and resource availability in real time. Automated the repetitive provisioning steps so spinning up a new site took minutes instead of an afternoon. Paid close attention to making the operator-facing screens legible for non-technical site staff."},
+        {"name": "Casework and Dispatch Platform", "technologies": [], "description": "Developed a platform that tied a law firm's matter tracking to a logistics partner's dispatch system so documents and goods moved on a single timeline. Built native mobile access for couriers and a service backend that several language ecosystems contributed to. Designed the synchronization layer to stay correct even when field devices went offline for stretches."}
       ],
       "certifications": [],
       "languages": ["English", "Uzbek", "Hebrew"]
@@ -338,15 +338,15 @@
         {"school": "Simon Fraser University", "degree": "BA", "field": "Business Administration", "start_date": "2013", "end_date": "2017"}
       ],
       "experience": [
-        {"company": "Evergreen Software", "title": "Customer Success Lead", "start_date": "2022", "end_date": "Present"},
-        {"company": "Anchor Systems", "title": "Customer Success Specialist", "start_date": "2019", "end_date": "2022"},
-        {"company": "Westbridge Partners", "title": "Associate, Customer success and adoption", "start_date": "2017", "end_date": "2019"}
+        {"company": "Evergreen Software", "title": "Customer Success Lead", "start_date": "2022", "end_date": "Present", "description": "Led a team of six customer success managers supporting 140 business accounts and CAD 12m in recurring revenue.\nIntroduced outcome-based account plans that increased net revenue retention from 106% to 119%.\nBuilt a risk review programme combining product signals and customer feedback to improve renewal confidence."},
+        {"company": "Anchor Systems", "title": "Customer Success Specialist", "start_date": "2019", "end_date": "2022", "description": "Managed onboarding and expansion for a portfolio of 45 accounts across retail, media and professional services.\nCreated practical training resources and office hours that reduced time to first value by 32%.\nPartnered with product teams to prioritise customer feedback and close the loop on high-impact improvements."},
+        {"company": "Westbridge Partners", "title": "Associate, Customer success and adoption", "start_date": "2017", "end_date": "2019", "description": "Supported client projects from research and planning through delivery, building a strong foundation in customer success and adoption.\nMaintained accurate project documentation, coordinated stakeholder feedback and presented clear recommendations to senior colleagues."}
       ],
       "skills": ["Account planning", "Adoption strategy", "Renewals", "Executive reviews", "Enablement", "Voice of customer", "Salesforce", "Gainsight", "Zendesk"],
       "projects": [
-        {"name": "Customer Academy", "technologies": []},
-        {"name": "Team Knowledge & Practice Library", "technologies": []},
-        {"name": "Renewal Readiness Programme", "technologies": []}
+        {"name": "Customer Academy", "technologies": [], "description": "Built role-based learning paths and live workshops for customer administrators. Programme reached 1,200 learners and improved feature adoption by 23%."},
+        {"name": "Team Knowledge & Practice Library", "technologies": [], "description": "Developed practical templates, examples and onboarding resources for customer success and adoption. Shared lessons through monthly peer sessions and made proven approaches easier to reuse."},
+        {"name": "Renewal Readiness Programme", "technologies": [], "description": "Created a structured renewal journey with clear milestones, shared success measures and executive check-ins. Helped account teams identify risks earlier and give customers a clear view of the value achieved."}
       ],
       "certifications": [
         {"name": "Certified Customer Success Manager", "issuer": "SuccessCOACHING", "date": "2024"}
@@ -369,15 +369,15 @@
         {"school": "Wexhall University", "degree": "BSc", "field": "Mathematics and Statistics", "start_date": "2015", "end_date": "2019"}
       ],
       "experience": [
-        {"company": "Marlowe Quay Analytics", "title": "Data Scientist", "start_date": "Mar 2024", "end_date": "Present"},
-        {"company": "Hartwell Loop Data Studio", "title": "Data Scientist", "start_date": "Jun 2022", "end_date": "Feb 2024"},
-        {"company": "Pennington Drift Insights", "title": "Junior Data Scientist", "start_date": "Jun 2021", "end_date": "Jun 2022"},
-        {"company": "Caldecott Bridge Research", "title": "Data Analyst", "start_date": "Nov 2020", "end_date": "May 2021"}
+        {"company": "Marlowe Quay Analytics", "title": "Data Scientist", "start_date": "Mar 2024", "end_date": "Present", "description": "Lead the modelling track for the customer retention squad, owning everything from feature design to the dashboards leaders check each morning. I rebuilt our churn scoring pipeline so it retrains on a schedule and flags drift before it reaches the business. I also mentor two junior analysts and run the weekly review where we sanity-check model behaviour against real outcomes."},
+        {"company": "Hartwell Loop Data Studio", "title": "Data Scientist", "start_date": "Jun 2022", "end_date": "Feb 2024", "description": "Built demand-forecasting and segmentation models for a portfolio of retail and logistics clients. I worked directly with each client to scope the problem, then delivered models packaged with plain-language documentation so their own teams could maintain them. A recurring win was replacing spreadsheet guesswork with forecasts the planners genuinely relied on."},
+        {"company": "Pennington Drift Insights", "title": "Junior Data Scientist", "start_date": "Jun 2021", "end_date": "Jun 2022", "description": "Supported the senior modelling team on experimentation and reporting for a subscription business. I owned the A/B test analysis backlog and wrote the reusable scripts that turned raw event logs into clean cohort tables. This was where I learned to defend a result under hard questioning and to admit when the data simply could not say."},
+        {"company": "Caldecott Bridge Research", "title": "Data Analyst", "start_date": "Nov 2020", "end_date": "May 2021", "description": "Produced recurring performance reporting and ad-hoc analysis for an internal operations group. I automated several manual reports that had eaten a day each week and built the first shared definitions for the metrics everyone had been calculating differently. The role gave me a strong grounding in data quality before I moved fully into modelling."}
       ],
       "skills": ["Python", "Agile Scrum", "Confluence", "Docker", "Gitlab", "NoSql", "Jira", "Linux", "Delphi"],
       "projects": [
-        {"name": "Tenancy Yield Forecasting Platform", "technologies": []},
-        {"name": "Itinerary Demand Modelling Engine", "technologies": []}
+        {"name": "Tenancy Yield Forecasting Platform", "technologies": [], "description": "Acted as scrum master for a small cross-functional team building a forecasting tool for a commercial property portfolio. I ran the planning and review cadence, kept the backlog honest, and shielded the engineers from shifting requirements so the modelling work could land on time. The result was a single forecast view that the asset managers checked weekly."},
+        {"name": "Itinerary Demand Modelling Engine", "technologies": [], "description": "Led the data science work on a shared engine serving a property-development group and a set of travel-booking partners. I designed the feature pipeline and the evaluation harness so each partner could see how the model behaved on their own segment. The hardest part was reconciling very different data shapes into one consistent training set."}
       ],
       "certifications": [],
       "languages": ["English"]
@@ -399,7 +399,7 @@
         {"school": "Frankonia Technical Academy", "degree": "Vocational Diploma", "field": "IT Systems Administration", "start_date": "2017", "end_date": "2021"}
       ],
       "experience": [
-        {"company": "Frankenwald Cloud Collective", "title": "Junior DevOps Engineer", "start_date": "Jan 2025", "end_date": "Present"}
+        {"company": "Frankenwald Cloud Collective", "title": "Junior DevOps Engineer", "start_date": "Jan 2025", "end_date": "Present", "description": "Maintain and extend CI/CD pipelines that build and deploy services across staging and production. Write infrastructure-as-code modules and help keep container images patched and lean. Support on-call rotations and contribute runbooks that shorten incident response."}
       ],
       "skills": ["CI/CD (Gitlab, Jenkins)", "Docker", "Linux", "Ansible", "Jira", "Golang", "Confluence", "Communication", "Rust", ".NET"],
       "projects": [],
@@ -423,15 +423,15 @@
         {"school": "Greenmoor Technical Institute", "degree": "Associate Degree", "field": "Software Engineering", "start_date": "2008", "end_date": "2012"}
       ],
       "experience": [
-        {"company": "Marblewood Digital Forge", "title": "Senior Full Stack Developer", "start_date": "Mar 2024", "end_date": "Present"},
-        {"company": "Halcyon Ridge Interactive", "title": "Full Stack Engineer", "start_date": "Apr 2022", "end_date": "Mar 2024"},
-        {"company": "Pinebridge Software Collective", "title": "Full Stack Developer", "start_date": "Oct 2019", "end_date": "Feb 2022"},
-        {"company": "Saltwater Lantern Systems", "title": "Web Application Developer", "start_date": "May 2017", "end_date": "Oct 2019"},
-        {"company": "Dovetail Harbor Labs", "title": "Junior Web Developer", "start_date": "Mar 2015", "end_date": "May 2017"}
+        {"company": "Marblewood Digital Forge", "title": "Senior Full Stack Developer", "start_date": "Mar 2024", "end_date": "Present", "description": "Lead a small product team building customer-facing portals and the services behind them. I own architecture decisions across the stack and run the code review process that keeps our release cadence steady."},
+        {"company": "Halcyon Ridge Interactive", "title": "Full Stack Engineer", "start_date": "Apr 2022", "end_date": "Mar 2024", "description": "Rebuilt a tangled monolith into a set of well-scoped services that the team could actually reason about. I paired frequently with junior engineers and introduced automated testing that cut regression bugs noticeably."},
+        {"company": "Pinebridge Software Collective", "title": "Full Stack Developer", "start_date": "Oct 2019", "end_date": "Feb 2022", "description": "Delivered features end to end for a subscription platform serving thousands of daily users. I worked closely with designers to translate mockups into responsive interfaces while keeping the backend lean."},
+        {"company": "Saltwater Lantern Systems", "title": "Web Application Developer", "start_date": "May 2017", "end_date": "Oct 2019", "description": "Built and maintained internal tooling that replaced a patchwork of spreadsheets used across departments. I gathered requirements directly from operations staff and iterated quickly on their feedback."},
+        {"company": "Dovetail Harbor Labs", "title": "Junior Web Developer", "start_date": "Mar 2015", "end_date": "May 2017", "description": "Started my career maintaining a content-heavy site and gradually took ownership of larger features. This is where I learned to write code that the next developer could understand without a guided tour."}
       ],
       "skills": ["Confluence", "Communication", "NoSql", "Html", "C", "TypeScript", ".NET", "Perl", "Gitlab", "Haskell"],
       "projects": [
-        {"name": "Brightline Property Marketing Portal", "technologies": ["Agile Scrum", "Html", "Drupal", "Postgresql", "Unity"]}
+        {"name": "Brightline Property Marketing Portal", "technologies": ["Agile Scrum", "Html", "Drupal", "Postgresql", "Unity"], "description": "Built a marketing and listing portal for a commercial real estate group, replacing a slow manual workflow with a self-service publishing tool. The work spanned the content management layer, the data store, and an interactive showcase module for prospective tenants."}
       ],
       "certifications": [
         {"name": "Certified Full Stack Practitioner", "issuer": null, "date": "Jul 2016"},
@@ -455,15 +455,15 @@
         {"school": "University of Toronto", "degree": "MSc", "field": "Applied Statistics", "start_date": "2013", "end_date": "2017"}
       ],
       "experience": [
-        {"company": "Maple Market", "title": "Data Analytics Lead", "start_date": "2022", "end_date": "Present"},
-        {"company": "Clearview Analytics", "title": "Data Analytics Specialist", "start_date": "2019", "end_date": "2022"},
-        {"company": "Westbridge Partners", "title": "Associate, Commercial analytics", "start_date": "2017", "end_date": "2019"}
+        {"company": "Maple Market", "title": "Data Analytics Lead", "start_date": "2022", "end_date": "Present", "description": "Led a five-person analytics team supporting pricing, retention and merchandising for a national marketplace.\nCreated a shared commercial metrics layer that eliminated conflicting reports across nine business teams.\nDesigned experiments that identified a checkout change generating a 7.4% increase in conversion."},
+        {"company": "Clearview Analytics", "title": "Data Analytics Specialist", "start_date": "2019", "end_date": "2022", "description": "Built forecast models and executive dashboards for subscription, logistics and financial services clients.\nAutomated recurring data quality checks, reducing reporting incidents by 52% over twelve months.\nPartnered with operations leaders to translate ambiguous questions into clear decisions and measurable outcomes."},
+        {"company": "Westbridge Partners", "title": "Associate, Commercial analytics", "start_date": "2017", "end_date": "2019", "description": "Supported client projects from research and planning through delivery, building a strong foundation in commercial analytics.\nMaintained accurate project documentation, coordinated stakeholder feedback and presented clear recommendations to senior colleagues."}
       ],
       "skills": ["SQL", "Python", "Experiment design", "BigQuery", "dbt", "Looker", "Metric design", "Data storytelling", "Team coaching"],
       "projects": [
-        {"name": "Retention Signal Model", "technologies": []},
-        {"name": "Team Knowledge & Practice Library", "technologies": []},
-        {"name": "Forecast Planning Workspace", "technologies": []}
+        {"name": "Retention Signal Model", "technologies": [], "description": "Combined behavioural and service data to identify customers needing support. Pilot reduced avoidable cancellations by 16% with transparent model reporting."},
+        {"name": "Team Knowledge & Practice Library", "technologies": [], "description": "Developed practical templates, examples and onboarding resources for commercial analytics. Shared lessons through monthly peer sessions and made proven approaches easier to reuse."},
+        {"name": "Forecast Planning Workspace", "technologies": [], "description": "Built a shared planning workspace connecting sales assumptions, seasonal demand and commercial targets. Clear scenarios helped leadership compare investment options and agree a consistent forecast during quarterly business reviews."}
       ],
       "certifications": [
         {"name": "Professional Data Engineer", "issuer": "Google Cloud", "date": "2024"}
@@ -487,16 +487,16 @@
         {"school": "Cedarholt State University", "degree": "Bachelor of Science", "field": "Applied Mathematics", "start_date": "2005", "end_date": "2009"}
       ],
       "experience": [
-        {"company": "Hollowcrest Analytics Labs", "title": "Senior Machine Learning Engineer", "start_date": "May 2024", "end_date": "January 2026"},
-        {"company": "Brightmere Signal Works", "title": "Machine Learning Engineer", "start_date": "July 2022", "end_date": "May 2024"},
-        {"company": "Verdanmoor Data Systems", "title": "Machine Learning Engineer", "start_date": "October 2020", "end_date": "June 2022"},
-        {"company": "Castlereach Intelligence Group", "title": "Applied Scientist", "start_date": "February 2019", "end_date": "October 2020"},
-        {"company": "Pinewright Cognitive Inc", "title": "Data Scientist", "start_date": "May 2016", "end_date": "December 2018"},
-        {"company": "Larkspring Tensor Studio", "title": "Junior Data Scientist", "start_date": "November 2014", "end_date": "May 2016"}
+        {"company": "Hollowcrest Analytics Labs", "title": "Senior Machine Learning Engineer", "start_date": "May 2024", "end_date": "January 2026", "description": "Lead the design and deployment of production ranking and forecasting models, owning everything from feature pipelines through serving. I set our standards for offline evaluation and online experimentation so launches are backed by evidence rather than intuition. I also mentor newer engineers on writing models that are maintainable, not just accurate."},
+        {"company": "Brightmere Signal Works", "title": "Machine Learning Engineer", "start_date": "July 2022", "end_date": "May 2024", "description": "Built and maintained recommendation models behind a high-traffic product, focusing on retraining cadence and drift detection. I partnered with data engineering to harden the feature store that several models shared. A recurring theme was reducing the gap between what worked in evaluation and what held up live."},
+        {"company": "Verdanmoor Data Systems", "title": "Machine Learning Engineer", "start_date": "October 2020", "end_date": "June 2022", "description": "Developed classification and anomaly-detection services and shipped them as monitored APIs. I introduced reproducible training pipelines so results could be regenerated and audited. I worked tightly with product to translate fuzzy goals into measurable model objectives."},
+        {"company": "Castlereach Intelligence Group", "title": "Applied Scientist", "start_date": "February 2019", "end_date": "October 2020", "description": "Prototyped predictive models for operational planning and moved the strongest candidates toward production. I owned the experiment tracking setup and the metrics dashboards stakeholders relied on. The role taught me to be ruthless about validating data before trusting any model output."},
+        {"company": "Pinewright Cognitive Inc", "title": "Data Scientist", "start_date": "May 2016", "end_date": "December 2018", "description": "Delivered demand and churn models, handling feature engineering and the offline evaluation that justified rollout. I collaborated with engineers to package models for serving rather than leaving them in notebooks. This is where I grew comfortable defending modeling choices to non-technical leadership."},
+        {"company": "Larkspring Tensor Studio", "title": "Junior Data Scientist", "start_date": "November 2014", "end_date": "May 2016", "description": "Supported senior scientists with data cleaning, baseline modeling, and the analysis that fed into model selection. I built early monitoring scripts that later grew into proper pipelines. The position grounded me in the unglamorous data work that decides whether a model ever ships."}
       ],
       "skills": ["Sql", "Jira", "MySQL", "Scala", "C++", "CI/CD (Gitlab, Jenkins)", "NoSql", "Java", "Python", "iOS Development (Swift, Objective-C)", "Photoshop", ".NET 7"],
       "projects": [
-        {"name": "Property Valuation Intelligence Engine", "technologies": []}
+        {"name": "Property Valuation Intelligence Engine", "technologies": [], "description": "Built the modeling core of a commercial real estate valuation tool that scored and ranked listings for an analyst-facing desktop application. As the machine learning engineer I designed the feature pipeline and the companion mobile capture flow that fed fresh data back into training. The model became the basis for how the team triaged which properties to review first."}
       ],
       "certifications": [],
       "languages": ["English", "Hebrew", "Uzbek", "French"]
@@ -517,14 +517,14 @@
         {"school": "University of Bath", "degree": "MArch", "field": "Architecture", "start_date": "2013", "end_date": "2017"}
       ],
       "experience": [
-        {"company": "Common Ground Architects", "title": "Architect & Urban Designer", "start_date": "2022", "end_date": "Present"},
-        {"company": "Rowan Design Studio", "title": "Architect & Urban Designer", "start_date": "2019", "end_date": "2022"},
-        {"company": "Westbridge Partners", "title": "Associate, Sustainable architecture", "start_date": "2017", "end_date": "2019"}
+        {"company": "Common Ground Architects", "title": "Architect & Urban Designer", "start_date": "2022", "end_date": "Present", "description": "Led design development for a 48-home low-carbon housing scheme from concept through planning approval.\nCoordinated structural, landscape and environmental consultants to resolve site constraints within budget.\nPresented design options to residents and local authorities through clear drawings and public workshops."},
+        {"company": "Rowan Design Studio", "title": "Architect & Urban Designer", "start_date": "2019", "end_date": "2022", "description": "Delivered adaptive reuse and workplace projects with construction values between GBP 1m and GBP 8m.\nDeveloped detailed drawing packages and material schedules to support efficient tender and site delivery.\nIntroduced a shared embodied-carbon review process used at every concept-stage project checkpoint."},
+        {"company": "Westbridge Partners", "title": "Associate, Sustainable architecture", "start_date": "2017", "end_date": "2019", "description": "Supported client projects from research and planning through delivery, building a strong foundation in sustainable architecture.\nMaintained accurate project documentation, coordinated stakeholder feedback and presented clear recommendations to senior colleagues."}
       ],
       "skills": ["Adaptive reuse", "Housing", "Public realm", "Revit", "Rhino", "AutoCAD", "Planning applications", "Client workshops", "Site coordination"],
       "projects": [
-        {"name": "Harbour Community Library", "technologies": []},
-        {"name": "Team Knowledge & Practice Library", "technologies": []}
+        {"name": "Harbour Community Library", "technologies": [], "description": "Reimagined a disused warehouse as a library and shared learning space. Passive ventilation and retained structure reduced projected lifecycle emissions."},
+        {"name": "Team Knowledge & Practice Library", "technologies": [], "description": "Developed practical templates, examples and onboarding resources for sustainable architecture. Shared lessons through monthly peer sessions and made proven approaches easier to reuse."}
       ],
       "certifications": [
         {"name": "Architects Registration Board Registration", "issuer": "Architects Registration Board", "date": "2024"}
@@ -549,11 +549,11 @@
         {"school": "Keystone Coding Academy", "degree": "Certificate", "field": "DevOps and Automation Fundamentals", "start_date": "2015", "end_date": "2019"}
       ],
       "experience": [
-        {"company": "Brightford Cloud Solutions", "title": "Junior DevOps Engineer", "start_date": "Apr 2025", "end_date": "Present"}
+        {"company": "Brightford Cloud Solutions", "title": "Junior DevOps Engineer", "start_date": "Apr 2025", "end_date": "Present", "description": "Support the deployment pipelines and monitoring for a small team of product developers. I handle routine releases, keep build agents healthy, and document the steps that used to live only in senior engineers' heads. Recently automated the environment setup so new hires can spin up a working stack on day one."}
       ],
       "skills": ["Docker Swarm", "Golang", "Azure", "Gitlab", "Confluence", "Communication", "CI/CD (Gitlab, Jenkins)", "Scala", "Blazor"],
       "projects": [
-        {"name": "Clinic Scheduling Modernization", "technologies": ["Jira", "WCF", "Microsoft SQL", ".NET 6", "Windows Forms"]}
+        {"name": "Clinic Scheduling Modernization", "technologies": ["Jira", "WCF", "Microsoft SQL", ".NET 6", "Windows Forms"], "description": "Helped a full-service IT provider rebuild the appointment system used by a network of clinics, moving it off a legacy desktop tool toward a maintainable service. My part was wiring up the build and deployment flow and connecting the issue-tracking process so fixes reached staging quickly. The result gave front-desk teams a steadier system with far fewer manual database touch-ups."}
       ],
       "certifications": [],
       "languages": ["English", "Hebrew", "Russian"]
@@ -574,14 +574,14 @@
         {"school": "Westhafen Institute of Technology", "degree": "Master of Science", "field": "Data Science", "start_date": "2021", "end_date": "2023"}
       ],
       "experience": [
-        {"company": "Sturmfeld Predictive Labs", "title": "Junior Data Scientist", "start_date": "Jul 2025", "end_date": "Present"},
-        {"company": "Brennwald Insight Group", "title": "Data Analyst", "start_date": "Nov 2024", "end_date": "Jul 2025"},
-        {"company": "Tannhauser Machine Studio", "title": "Data Science Intern", "start_date": "Jan 2024", "end_date": "Nov 2024"}
+        {"company": "Sturmfeld Predictive Labs", "title": "Junior Data Scientist", "start_date": "Jul 2025", "end_date": "Present", "description": "Support the modelling team by preparing datasets, running experiments, and evaluating candidate models for production use. I help interpret results for non-technical stakeholders and document findings so they can be reproduced. I also maintain notebooks and scripts that keep the team's experiments organized."},
+        {"company": "Brennwald Insight Group", "title": "Data Analyst", "start_date": "Nov 2024", "end_date": "Jul 2025", "description": "Built recurring analyses and visual reports that tracked product and customer metrics. I cleaned and validated incoming data so downstream charts reflected reality, and I automated several manual reporting steps. My work helped the team spot trends without waiting for monthly summaries."},
+        {"company": "Tannhauser Machine Studio", "title": "Data Science Intern", "start_date": "Jan 2024", "end_date": "Nov 2024", "description": "Assisted senior data scientists with feature preparation and exploratory analysis on a customer behaviour dataset. I wrote scripts to profile data quality and surfaced patterns worth deeper investigation. The internship gave me hands-on practice taking a question from raw data to a clear answer."}
       ],
       "skills": ["Agile Scrum", "Gitlab", "Postgresql", "Communication", "Sql", "Linux", "Scala", "C++", "Python", "MySQL", "WCF", "Perl"],
       "projects": [
-        {"name": "Campaign Threat Monitoring Console", "technologies": ["Vue.js", ".NET 6", "Cyber Security"]},
-        {"name": "Cross-Sector Demand Modelling Study", "technologies": ["Spring", ".NET", "Photoshop", "Postgresql"]}
+        {"name": "Campaign Threat Monitoring Console", "technologies": ["Vue.js", ".NET 6", "Cyber Security"], "description": "Contributed to a console that watched marketing campaign infrastructure for suspicious activity and surfaced potential security incidents. Working as a database administrator on the project, I designed and tuned the stores that held event and alert data. I made sure the underlying tables stayed fast and reliable as alert volume grew."},
+        {"name": "Cross-Sector Demand Modelling Study", "technologies": ["Spring", ".NET", "Photoshop", "Postgresql"], "description": "Built predictive models estimating demand across fashion retail and energy supply scenarios using historical operational data. As the data scientist on the project, I framed the problem, engineered features, and validated the models against held-out periods. The study gave planners a defensible forecast to challenge their assumptions."}
       ],
       "certifications": [
         {"name": "Applied Machine Learning Certificate", "issuer": null, "date": "Aug 2024"},
