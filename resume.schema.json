@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resume",
+  "description": "Structured data extracted from one resume. Missing values are null or an empty list. Dates are kept as written.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "email",
+    "phone",
+    "location",
+    "education",
+    "experience",
+    "skills",
+    "projects",
+    "certifications",
+    "languages"
+  ],
+  "properties": {
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "Full name of the candidate as written, without job title."
+    },
+    "email": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "Email address as written."
+    },
+    "phone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "Phone number as written, including country code."
+    },
+    "location": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "Candidate's location from the contact header, as written."
+    },
+    "education": {
+      "type": "array",
+      "description": "Entries of the education section, in document order.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "school",
+          "degree",
+          "field",
+          "start_date",
+          "end_date"
+        ],
+        "properties": {
+          "school": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "description": "Institution name without city or country."
+          },
+          "degree": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "description": "Degree as written, e.g. 'BA' or 'Bachelor of Science'."
+          },
+          "field": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "description": "Field of study."
+          },
+          "start_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "description": "As written, or null."
+          },
+          "end_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "description": "As written, or null. A single date goes here."
+          }
+        }
+      }
+    },
+    "experience": {
+      "type": "array",
+      "description": "Work experience, in document order. Volunteer or community work is excluded.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "company",
+          "title",
+          "start_date",
+          "end_date",
+          "description"
+        ],
+        "properties": {
+          "company": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "description": "Employer name without city or country."
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "description": "Job title as written."
+          },
+          "start_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "description": "As written, or null."
+          },
+          "end_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "description": "As written, e.g. '2022' or 'Present'."
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "description": "Description or bullet points of the job, or null."
+          }
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "description": "Individual skills, without group headings or levels.",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "projects": {
+      "type": "array",
+      "description": "Entries of the projects section.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "description",
+          "technologies"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Project name."
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "description": "Project description, or null."
+          },
+          "technologies": {
+            "type": "array",
+            "description": "Only technologies explicitly listed for the project, e.g. on a 'Tech:' line.",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "certifications": {
+      "type": "array",
+      "description": "Entries of the certifications section.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "issuer",
+          "date"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Certification name."
+          },
+          "issuer": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "description": "Issuing organisation, or null."
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "description": "Issue date as written, or null. For a validity range, the first date."
+          }
+        }
+      }
+    },
+    "languages": {
+      "type": "array",
+      "description": "Spoken languages, without proficiency levels.",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}
