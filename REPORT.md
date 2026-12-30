@@ -28,10 +28,10 @@ The 17 scanned PDFs were printed on paper and scanned with a phone app (CamScann
 
 | | Text PDF | Scanned PDF | Image | Total |
 |---|---|---|---|---|
-| Dev | 4 | 3 | 3 | 10 |
+| Dev | 14 | 13 | 13 | 40 |
 | Test | 3 | 4 | 3 | 10 |
 
-**How they were labelled.** An AI assistant (Claude) drafted the labels from the content of each page, following the written rules in `labels/LABELING.md`. The main rules are: copy values exactly as written, never guess a missing value, and leave out volunteer work. The author then checks every scored field against the resume and corrects it. Only reviewed entries are scored. The untouched draft is kept in `labels/ie_gold_ai_draft.json`, so the corrections can be counted.
+**How they were labelled.** An AI assistant (Claude) drafted the labels from the content of each page, following the written rules in `labels/LABELING.md`. The main rules are: copy values exactly as written, never guess a missing value, and leave out volunteer work. The author then checks every scored field against the resume and corrects it. Only reviewed entries are scored. The untouched draft is kept in `labels/ie_gold_ai_draft.json`, so the corrections can be counted. Job and project descriptions are for reference and are not scored; in 12 of the later 30 resumes, which exist only as images, their wording was copied from the source dataset and checked against the page.
 
 The author reviewed the first 20 drafts, including the whole test set, and changed none of the scored values. `TODO` The other 30 are still unreviewed drafts (`done: false`) and are not scored until the author has checked them. Because the reviewer saw the draft first, this is weaker evidence than independent double labelling.
 
