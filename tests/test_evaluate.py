@@ -97,6 +97,14 @@ class QuestionTest(unittest.TestCase):
         self.assertTrue(ev.supports(cite, evidence))
         self.assertFalse(ev.supports(cite, evidence | {"quote": "Jan 2003 - Apr 2007"}))
 
+    def test_a_citation_that_ends_with_the_line(self):
+        cite = {"resume_id": "r1", "page": 1, "quote": "Built models of demand across fashion retail and energy"}
+        evidence = {"resume_id": "r1", "page": 1, "quote": "demand across fashion retail and energy supply scenarios"}
+        self.assertTrue(ev.supports(cite, evidence))
+        self.assertFalse(ev.supports(cite | {"page": 2}, evidence))
+        self.assertFalse(ev.supports(cite, evidence | {"quote": evidence["quote"] + " in 2024"}))
+        self.assertFalse(ev.supports(cite | {"quote": "Built models across fashion and energy retail"}, evidence))
+
     def test_an_error_is_never_a_correct_refusal(self):
         failed = {"answer": "[ERROR]", "resume_ids": [], "citations": [], "answerable": False, "error": "timeout"}
         nobody = gold(answerable=False, type="unanswerable", answer=None, resume_ids=[], evidence=[])
