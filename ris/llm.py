@@ -13,6 +13,7 @@ from .config import CACHE, env
 
 MAX_TOKENS = 8000
 RETRY_WAITS = (2, 5, 15)  # seconds before each new attempt after a timeout, 429 or 5xx
+REPEAT_PENALTY = 0.5  # frequency_penalty of the second attempt after a reply that did not end
 MAX_UNREACHABLE = 5  # consecutive calls without a connection before giving up
 
 STATS = Counter()  # calls, cache_hits, cache_misses, prompt_tokens, completion_tokens, seconds
@@ -76,11 +77,17 @@ def _parse(text, schema):
     return (None, "; ".join(errors[:5])) if errors else (reply, None)
 
 
-def _chat(messages, schema):
-    """Return (text, model name reported by the server)."""
+def _chat(messages, schema, penalty=0):
+    """Return (text, model name reported by the server).
+
+    At temperature 0 a model can repeat the same words until the token limit. Such a reply is asked for once more
+    with a penalty on repeated words.
+    """
     if is_down():
         raise LLMError("the LLM server is unreachable")
     body = {"model": env("LLM_MODEL"), "messages": messages, "temperature": 0, "max_tokens": MAX_TOKENS}
+    if penalty:
+        body["frequency_penalty"] = penalty
     start = time.monotonic()
     data = _post(body, schema)
     STATS["seconds"] += time.monotonic() - start
@@ -97,6 +104,8 @@ def _chat(messages, schema):
     if 0 < usage.get("prompt_tokens", 0) < sum(len(m["content"]) for m in messages) / 8:
         print("warning: the LLM server seems to cut the prompt; raise its context length", file=sys.stderr)
     if choice.get("finish_reason") == "length":
+        if not penalty:
+            return _chat(messages, schema, REPEAT_PENALTY)
         raise LLMError("the reply was cut at the token limit")
     return text, data.get("model")
 
