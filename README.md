@@ -57,7 +57,7 @@ Tests: `python -m unittest discover -s tests`
 | Reading order | PP-DocLayoutV3 | CPU |
 | Search | bge-m3, int8 ONNX | CPU |
 
-With a local model, the API cost is **USD 0**. Measured without cache on 6 resumes and 5 questions, a resume takes about 2,900 tokens and 7 seconds, and a question about 7,400 tokens and 4 seconds. 30 resumes would need about 90,000 tokens and 4 minutes. On a slower LLM server it takes longer.
+With a local model, the API cost is **USD 0**. Measured without cache on 6 resumes and 10 questions, a resume takes about 2,900 tokens and 7 seconds, and a question about 7,000 tokens and 4 seconds. 30 resumes would need about 90,000 tokens and 4 minutes. On a slower LLM server it takes longer.
 
 ## Folders
 

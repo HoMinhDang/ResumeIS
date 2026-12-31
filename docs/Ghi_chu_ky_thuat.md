@@ -294,3 +294,47 @@ Luồng mới trong `ris/ask.py`: tìm bằng chứng → chọn trích dẫn �
 - [ ] Ứng viên thay thế: gộp trích dẫn (mục 12; dev 55/57 → 51/51) hoặc few-shot sửa lỗi OCR (mục 11; F1 không đổi).
 - [ ] Ba thay đổi sau khi xem test (khớp mờ, gộp trích dẫn, cách chấm) phải ghi kèm điểm cũ: test đúng 19/20 (LLM chấm) và 18/20 (code), trích dẫn đúng 45/57, bằng chứng được trích 48/60; dev trích dẫn đúng 55/57.
 - [ ] `REPORT.md` chưa có mục 13: số trong đó cũ hơn `metrics.json`. Phải cập nhật bảng QA, phần mô tả trích dẫn, chi phí mỗi câu, và ghi rằng đây cũng là thay đổi sau khi đã xem test.
+
+## 14. Baseline (31/12/2026)
+
+**Baseline chốt là nhánh `eval`** (`eb84d10`, chưa push): `2d41ccd`, gộp trích dẫn (mục 12) và phần eval mới nhất. Chưa có khớp mờ, trích dẫn trước và xác minh (mục 11, 13).
+
+**Đổi sau đó:** baseline của phần ask là RAG một lượt (nhánh `baseline`), xem `Task2_thu_nghiem.md`. Số ask trong bảng dưới là của agent; số extract và retrieval không đổi.
+
+- **Phần eval lấy từ `main`:** `ris/evaluate.py`, `labels/qa_gold.jsonl` (60 câu), `LABELING.md` và test của phần eval (`55ef81f`).
+- **Cách chạy:** xoá hết cache, chạy `eval` một lượt cho cả dev và test. 50 CV, 60 câu, khoảng 8,5 phút (extract 5 phút, index 0,5 phút, ask 3 phút), 241 lượt gọi LLM, 540 nghìn token, không lỗi kỹ thuật.
+
+| F1 | Dev (40 CV) | Test (10 CV) |
+|---|---|---|
+| name | 0,975 | 1,000 |
+| email | 0,975 | 0,900 |
+| phone | 1,000 | 1,000 |
+| education | 0,993 | 0,987 |
+| experience | 0,998 | 1,000 |
+| skills | 0,961 | 0,985 |
+| projects | 1,000 | 1,000 |
+| certifications | 0,963 | 0,722 |
+| **f1_avg** | **0,983** | **0,949** |
+
+| | Dev | Test |
+|---|---|---|
+| Recall@1 / @3 / @5 / @10 | 0,553 / 0,691 / 0,821 / 0,840 | 0,422 / 0,591 / 0,693 / 0,889 |
+| MRR | 0,888 | 0,815 |
+| Trả lời đúng, LLM chấm | 20/20 | 19/20 |
+| Trả lời đúng, code chấm | 18/20 | 18/20 |
+| Trích dẫn đúng | 51/51 (1,000) | 46/51 (0,902) |
+| Bằng chứng được trích dẫn | 65/69 (0,942) | 49/60 (0,817) |
+| Từ chối đúng | 10/10 | 9/10 |
+| Từ chối nhầm | 0/20 | 0/20 |
+
+LLM giám khảo khớp với điểm chấm tay 17/18 câu (khác ở q045).
+
+- **So với số cũ của `2d41ccd`:** extract và retrieval giống hệt dù không dùng cache. Trên test, bằng chứng 48 → 49 do cách chấm mới công nhận thêm q016; từ chối đúng 5/5 → 9/10 vì thêm 5 câu khó và sai q060. Trích dẫn đúng 55/57 → 51/51 (dev) và 45/57 → 46/51 (test) do gộp trích dẫn và q016.
+- **Các câu Ask còn lỗi:**
+  - Trả lời sai: q033 (đếm thiếu vì extract sai "Junlor").
+  - Trả lời câu không có đáp án: q060.
+  - Trả lời thừa, code chấm sai: q017, q018 (dev), q048 (test).
+  - Trích dẫn sai: q044, q047 (test).
+  - Thiếu bằng chứng: q039, q043, q046 (dev), q033, q042, q044, q047 (test).
+- **Lưu ý khi so sánh ở Task 2:** mục 11–13 ghi số "trước" theo từng bước nối tiếp, còn đề yêu cầu so từng thay đổi với cùng một baseline. Phải đo lại từng thay đổi trên nhánh `eval`.
+- **Còn lệch:** report ghi skills so khớp chính xác, code vẫn cho giống từ 0,9. Nếu đổi code: f1_skills dev 0,961 → 0,958, f1_avg và test không đổi.
