@@ -154,8 +154,8 @@
       "n_judge_failures": 0,
       "correctness_judge": 1.0,
       "correctness_code": 0.9,
-      "citation_accuracy": 0.9649,
-      "n_citations": 57,
+      "citation_accuracy": 1.0,
+      "n_citations": 51,
       "citation_recall": 0.942,
       "n_evidence": 69,
       "correct_refusal_rate": 1.0,
@@ -314,8 +314,8 @@
       "n_judge_failures": 0,
       "correctness_judge": 0.95,
       "correctness_code": 0.9,
-      "citation_accuracy": 0.807,
-      "n_citations": 57,
+      "citation_accuracy": 0.902,
+      "n_citations": 51,
       "citation_recall": 0.8167,
       "n_evidence": 60,
       "correct_refusal_rate": 0.9,
@@ -332,11 +332,6 @@
     ]
   },
   "llm_usage_of_this_run": {
-    "cache_hits": 57,
-    "cache_misses": 241,
-    "calls": 241,
-    "completion_tokens": 56607,
-    "prompt_tokens": 482990,
-    "seconds": 361.3
+    "cache_hits": 298
   }
 }
