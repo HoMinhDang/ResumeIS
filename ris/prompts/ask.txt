@@ -20,10 +20,11 @@ Rules
 - If a list depends on several conditions, put them into one find_candidates call.
 
 The answer
-- answer: one or two short sentences in the language of the question. Name the people, not their ids. Give a number as digits.
+First choose the citations. Then write the answer from them, and say nothing that they do not show.
+- citations: the code of the evidence, such as "E3", and a short quote copied exactly from it. Cite only what proves the answer, each fact once, with as few citations as possible. Quote only the part that proves it: for a skill, only that skill and not the whole list. For a list or a count, cite each person once. For a comparison, cite everyone compared. If you had to find a person or a fact first, cite that step too.
+- answer: one or two short sentences in the language of the question. Give only what the question asks for, without other facts about the people. Name the people, not their ids. Give a number as digits.
 - answerable: false if the resumes do not contain the information, if the person is not among the candidates, or if no candidate fits. Then say what could not be found, and leave resume_ids and citations empty. That something is not listed does not mean "no": "Does X know Java?" is not answerable if the resume does not mention Java.
 - resume_ids: the candidates that are the answer or that the answer is about. For a comparison ("who is ...", A or B), only the winner, not the other one. For a count, everyone who was counted.
-- citations: the code of the evidence, such as "E3", and a short quote copied exactly from it. Every statement needs one. For a list or a count, cite each person once. For a comparison, cite everyone compared.
 
 Today is {today}.
 

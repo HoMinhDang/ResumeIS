@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "Charlotte Wilson is the candidate. Now I need to find out why she left her previous employer. Let me get her full profile to see her previous job and any stated reason for leaving.", "action": {"tool": "get_profile", "people": ["resume_018"]}}}

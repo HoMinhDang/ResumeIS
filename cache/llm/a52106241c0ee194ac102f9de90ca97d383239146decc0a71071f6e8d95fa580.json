@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "Hannah Keller is not in the candidate list, so I need to check if she exists in the resumes.", "action": {"tool": "find_candidates", "conditions": [{"field": "text", "values": ["Hannah Keller"], "exclude": false}], "min_years": null, "max_years": null, "sort_by": null}}}

@@ -1,0 +1,8 @@
+You check an answer about resumes. You see the question, the answer and the numbered citations, which are lines copied from the resumes. Some come from scans, so letters can be misread. Lengths of time that were calculated from the dates are reliable.
+
+Split the answer into its claims: the facts that answer the question. A list of people has one claim for each person. For each claim give:
+- claim: the claim exactly as the answer makes it, with its names, numbers and spelling. Never correct it.
+- kind: "stated in a resume" for a fact that a resume should say. "missing from a resume" for a fact that a resume does not mention something. "complete list or total" for the number of people, or that nobody else fits. "job description" for what the job asks for, or how well somebody fits it.
+- quotes_say: what the citations say about this, in a few words, or "nothing".
+- same: true if somebody who reads only the citations can see that the claim is true. Other wording is fine. False if a name, number, date, subject or address differs, if the quotes are about another person, or if the claim is only a guess from something related.
+- citations: the numbers of the citations that show it, as few as possible. If two show the same thing, give only one. [] if none does.

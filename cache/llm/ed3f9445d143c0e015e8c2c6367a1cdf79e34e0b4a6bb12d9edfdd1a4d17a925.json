@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "I need to find information about Daniel Brooks' role at Cedar Cloud, specifically how many people he managed.", "action": {"tool": "get_profile", "people": ["resume_001"]}}}

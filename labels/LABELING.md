@@ -99,7 +99,7 @@ Lưu ý khi viết report: các PDF text đã được dùng để chọn cách 
 
 ## Câu hỏi QA
 
-`labels/qa_gold.jsonl` có 50 câu (25 dev, 25 test), mỗi dòng một câu. Cách ghi đáp án (`type`, `answer`, `alias`) theo kiểu bộ dữ liệu của Zalo AI Challenge để chấm được bằng code; câu hỏi là câu mới viết cho bộ CV này. Thêm `resume_ids` và `evidence` vì đề yêu cầu nguồn CV/trang.
+`labels/qa_gold.jsonl` có 60 câu (30 dev, 30 test), mỗi dòng một câu. Cách ghi đáp án (`type`, `answer`, `alias`) theo kiểu bộ dữ liệu của Zalo AI Challenge để chấm được bằng code; câu hỏi là câu mới viết cho bộ CV này. Thêm `resume_ids` và `evidence` vì đề yêu cầu nguồn CV/trang.
 
 ```json
 {"id": "q004", "split": "dev", "category": "single", "question": "By what percentage did Marcus Evans reduce stockouts at Horizon Goods?", "answerable": true, "type": "percent", "answer": 29, "alias": [], "resume_ids": ["resume_041"], "evidence": [{"resume_id": "resume_041", "page": 1, "quote": "Reduced stockouts by 29% through improved demand reviews"}], "checked_by": "ai_cross_check", "done": true}
@@ -126,9 +126,10 @@ Lưu ý khi viết report: các PDF text đã được dùng để chọn cách 
 - `resume_ids`: những người **thuộc đáp án**, phải đủ và không thừa. Câu so sánh và câu phủ định thì `evidence` có cả người không được chọn. Câu đếm thì ghi đủ mọi người được đếm.
 - `quote`: chép nguyên văn một đoạn ngắn đủ chứng minh; `page` đếm từ 1; ảnh luôn là trang 1.
 - `reason` của câu không trả lời được: `not_in_resume` (CV không ghi), `person_not_in_corpus` (không có người này), `similar_name` (tên gần giống người có thật), `false_premise` (câu hỏi giả định sai), `no_candidate` (không CV nào nhắc tới).
+- q051–q060 là các câu không trả lời được **khó hơn**: CV có thông tin rất gần nên dễ trả lời nhầm. Có năm kiểu, mỗi kiểu một câu dev và một câu test: tên công ty gần giống công ty thật (q051, q056); CV chỉ ghi kém chi tiết hơn câu hỏi (q052, q057); số liệu thuộc công việc khác của cùng người (q053, q058); kiến thức chung trả lời được nhưng CV không ghi (q054, q059); phải qua một bước trung gian hoặc so sánh rồi mới thấy thiếu (q055, q060). Soạn sau khi đã có điểm của q001–q050, nhưng chốt trước khi chạy hệ thống trên chúng; không sửa hay bỏ câu nào sau khi thấy kết quả.
 - "X có biết Java không?" mà CV không nhắc tới Java là **không trả lời được**: CV không ghi không có nghĩa là không biết.
 
-**Duyệt:** mở CV ở đúng trang, so `answer` và `quote`, xong đổi `checked_by` thành `"human"` và `done` thành `true`. `"ai_cross_check"` nghĩa là mới có model khác (Claude Haiku) tự trả lời lại và so, **chưa có người duyệt**: q001–q030 một agent, q031–q050 hai agent độc lập, không thấy đáp án nháp. `null` nghĩa là chưa ai kiểm (câu mới soạn, `done: false`). Câu hỏi nhiều người thì tìm từ khoá trên mọi CV để chắc là không sót ai. Chạy `python scripts/check_qa.py` để bắt lỗi format.
+**Duyệt:** mở CV ở đúng trang, so `answer` và `quote`, xong đổi `checked_by` thành `"human"` và `done` thành `true`. `"ai_cross_check"` nghĩa là mới có model khác (Claude Haiku) tự trả lời lại và so, **chưa có người duyệt**: q001–q030 một agent, q031–q050 hai agent độc lập, không thấy đáp án nháp. `"ai_page_check"` (q051–q060) nghĩa là AI soạn câu hỏi đã đọc lại nguyên trang các CV liên quan để chắc là không có đáp án; **chưa có model khác hay người duyệt**. `null` nghĩa là chưa ai kiểm (câu mới soạn, `done: false`). Câu hỏi nhiều người thì tìm từ khoá trên mọi CV để chắc là không sót ai. Chạy `python scripts/check_qa.py` để bắt lỗi format.
 
 ## Chấm tay để kiểm LLM giám khảo
 

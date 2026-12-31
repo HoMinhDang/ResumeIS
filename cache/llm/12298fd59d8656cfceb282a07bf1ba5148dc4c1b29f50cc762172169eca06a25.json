@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "I need to find candidates whose current (ongoing) job started in 2025. I'll use find_candidates with current_job field and value 2025.", "action": {"tool": "find_candidates", "conditions": [{"field": "current_job", "values": ["2025"], "exclude": false}], "min_years": null, "max_years": null, "sort_by": null}}}

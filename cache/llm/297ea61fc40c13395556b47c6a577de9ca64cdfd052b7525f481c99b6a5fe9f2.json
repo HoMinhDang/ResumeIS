@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "I need to find Visvaldis Ozolins's master's degree field of study, so I'll get his profile.", "action": {"tool": "get_profile", "people": ["resume_023"]}}}

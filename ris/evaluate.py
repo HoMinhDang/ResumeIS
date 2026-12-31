@@ -212,6 +212,8 @@ def judge(question, expected, answer):
 def supports(citation, evidence):
     """Same resume and page, and the citation contains the evidence or one of its lines is part of it.
 
+    It is also enough that both share at least 4 words in a row that are half of the evidence, because a
+    citation ends where the line on the page ends. All numbers of the evidence still have to be there.
     All words of the evidence in another order also count: a date that wraps has other cells in between.
     """
     if (citation["resume_id"], citation["page"]) != (evidence["resume_id"], evidence["page"]):
@@ -219,7 +221,12 @@ def supports(citation, evidence):
     if _words(evidence["quote"]) <= _words(citation["quote"]):
         return True
     lines = [line for line in citation["quote"].split("\n") if len(_flatten(line)[0]) >= 8]
-    return covers(citation["quote"], evidence["quote"]) or any(covers(evidence["quote"], line) for line in lines)
+    if covers(citation["quote"], evidence["quote"]) or any(covers(evidence["quote"], line) for line in lines):
+        return True
+    cited, wanted = ([_flatten(w)[0] for w in text.split()] for text in (citation["quote"], evidence["quote"]))
+    shared = SequenceMatcher(None, cited, wanted, autojunk=False).find_longest_match().size
+    numbers = [set(re.findall(r"\d+", text)) for text in (evidence["quote"], citation["quote"])]
+    return shared >= max(4, len(wanted) / 2) and numbers[0] <= numbers[1]
 
 
 def is_right_citation(citation, gold, names):

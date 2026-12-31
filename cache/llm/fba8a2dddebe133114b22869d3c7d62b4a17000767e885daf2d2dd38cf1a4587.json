@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "I need to find information about Grace Okafor's First 90 Days Learning Journey project and the confidence score change. Let me get her profile first.", "action": {"tool": "get_profile", "people": ["resume_048"]}}}

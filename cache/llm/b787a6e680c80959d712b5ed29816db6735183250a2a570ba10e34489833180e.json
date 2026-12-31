@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "I need to compare the team sizes led by Isabella Rossi and Marcus Evans. Let me get their profiles to find the relevant information.", "action": {"tool": "get_profile", "people": ["resume_015", "resume_041"]}}}

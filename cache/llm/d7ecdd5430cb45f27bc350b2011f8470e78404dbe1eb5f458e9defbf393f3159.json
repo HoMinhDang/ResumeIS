@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "I need to get Zigmunds Berzkalns's resume to see his skills, and compare them with the technologies mentioned in the job description.", "action": {"tool": "get_profile", "people": ["resume_050"]}}}

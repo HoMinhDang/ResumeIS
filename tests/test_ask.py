@@ -59,29 +59,51 @@ class NamesTest(unittest.TestCase):
         self.check("Which candidates know Power BI?", [])
 
 
+class ClosenessTest(unittest.TestCase):
+    def test_misread_letters(self):
+        self.assertEqual(ask.closeness("Senior Data Analyst, Acme", "Data Analyst"), 1)
+        for text, value in (("Junlor Data Analyst, Acme", "Junior Data Analyst"), ("Cl/CD (Gitlab, Jenkins)", "CI/CD"),
+                            ("Tirne tracking", "Time tracking"), ("2O19 - 2022", "2019")):
+            self.assertTrue(ask.CLOSE <= ask.closeness(text, value) < 1, text)
+
+    def test_ocr_errors_weigh_less_than_others(self):
+        self.assertGreater(ask.word_closeness("engineerlng", "engineering"), ask.word_closeness("engineerang", "engineering"))
+
+    def test_different_words(self):
+        for text, value in (("Senior Machine Learning Engineer", "Junior Machine Learning Engineer"), ("C++", "C"),
+                            ("JavaScript", "Java"), ("NoSql", "Sql"), ("MySQL", "Sql"), (".NET 7", ".NET 6"), ("2021", "2020"),
+                            ("Quillhaven Intelligence", "Quillhaven Interactive"), ("Scala", "Scale"), ("Sol", "Sql")):
+            self.assertEqual(ask.closeness(text, value), 0, text)
+
+    def test_misread_name(self):
+        names = {"r1": "leva Skuja", "r2": "Daniel Brooks"}
+        self.assertEqual(ask.names_in("What salary does Ieva Skuja expect?", names), ({"r1"}, []))
+        self.assertEqual(ask.names_in("Where did Daniel Brown study?", names)[0], set())
+
+
 class OriginalLinesTest(unittest.TestCase):
     def lines(self, quote, *lines, numbers=None):
         source = {"page": 2, "quote": "\n".join(lines), "lines": numbers or list(range(len(lines)))}
-        return [piece["quote"] for piece in ask.original_lines(quote, [source])]
+        return ask._quote({number: line for _, number, line in ask.original_lines(quote, [source])})
 
     def test_entry_in_another_order(self):
         page = ("Northbridge Clinical Trials Edinburgh, UK", "Clinical Research Coordinator 2019-2022", "Ran studies.")
         quote = "Clinical Research Coordinator, Northbridge Clinical Trials (2019 – 2022)"
-        self.assertEqual(self.lines(quote, *page), ["\n".join(page[:2])])
-        self.assertEqual(self.lines(quote.replace("2022", "2023"), *page), [])  # a wrong number
+        self.assertEqual(self.lines(quote, *page), "\n".join(page[:2]))
+        self.assertEqual(self.lines(quote.replace("2022", "2023"), *page), "")  # a wrong number
 
     def test_label_that_the_index_added(self):
-        self.assertEqual(self.lines("email: a@b.org", "Jane Roe", "Riga a@b.org"), ["Riga a@b.org"])
+        self.assertEqual(self.lines("email: a@b.org", "Jane Roe", "Riga a@b.org"), "Riga a@b.org")
 
     def test_list_with_other_lines_between(self):
-        self.assertEqual(self.lines("English, Dutch\nFluent", "English", "Fluent", "Dutch"), ["English\nFluent\nDutch"])
-        self.assertEqual(self.lines("SQL, Excel", "SQL", "Rust", "Excel"), ["SQL", "Excel"])
+        self.assertEqual(self.lines("English, Dutch\nFluent", "English", "Fluent", "Dutch"), "English\nFluent\nDutch")
+        self.assertEqual(self.lines("SQL, Excel", "SQL", "Rust", "Excel"), "SQL\n…\nExcel")
 
-    def test_lines_that_are_not_neighbours_are_separate(self):
-        self.assertEqual(self.lines("Acme 2020", "Acme", "2020", numbers=[3, 7]), ["Acme", "2020"])
+    def test_lines_that_are_not_neighbours_have_a_mark(self):
+        self.assertEqual(self.lines("Acme 2020", "Acme", "2020", numbers=[3, 7]), "Acme\n…\n2020")
 
     def test_invented_text(self):
-        self.assertEqual(self.lines("Managed a team of engineers", "Managed the weekly sales reports."), [])
+        self.assertEqual(self.lines("Managed a team of engineers", "Managed the weekly sales reports."), "")
 
 
 def step(tool, **options):
@@ -91,6 +113,14 @@ def step(tool, **options):
 def final(answer="Yes.", answerable=True, people=(), citations=()):
     return step("answer", answer=answer, answerable=answerable, resume_ids=list(people),
                 citations=[{"evidence": e, "quote": q} for e, q in citations])
+
+
+def verdict(*claims):
+    """What the check of the finished answer says: (claim, numbers of the citations that prove it, kind of claim)."""
+    return {"claims": [
+        {"claim": text, "kind": kind[0] if kind else ask.KINDS[0], "quotes_say": "", "same": bool(numbers), "citations": list(numbers)}
+        for text, numbers, *kind in claims
+    ]}
 
 
 def conditions(*rows, min_years=None, max_years=None, sort_by=None):
@@ -139,9 +169,18 @@ class AgentTest(unittest.TestCase):
         self.assertEqual(self.found(conditions(min_years=5)), ["r1"])
         self.assertEqual(self.found(conditions(max_years=5)), ["r2"])
 
+    def test_close_match_is_marked(self):
+        action = {k: v for k, v in conditions(("job", ["Data Ana1yst"], False), ("skill", ["Docker"], False))["action"].items() if k != "tool"}
+        text = ask.Agent("q", self.corpus)._find_candidates(**action)
+        self.assertIn("John Poe (r2), close match 0.9", text)
+        self.assertNotIn("(r1)", text)
+        self.assertNotIn("close match", ask.Agent("q", self.corpus)._find_candidates(
+            **{k: v for k, v in conditions(("job", ["Data Analyst"], False))["action"].items() if k != "tool"}))
+
     def test_answer_with_citation(self):
         result, _ = self.run_steps(
-            "Who knows Docker?", conditions(("skill", ["Docker"], False)), final(people=["r2"], citations=[("E1", "Docker")])
+            "Who knows Docker?", conditions(("skill", ["Docker"], False)), final(people=["r2"], citations=[("E1", "Docker")]),
+            verdict(("John Poe knows Docker", [1])),
         )
         self.assertEqual(result["citations"], [{"resume_id": "r2", "page": 1, "quote": "Docker"}])
         self.assertEqual((result["answerable"], result["resume_ids"]), (True, ["r2"]))
@@ -149,9 +188,68 @@ class AgentTest(unittest.TestCase):
     def test_calculated_length_can_be_quoted(self):
         for quote in ("(length: 6 years 11 months)", "Data Analyst, Acme (Jan 2020 – Present)\n(length: 6 years 11 months)"):
             result, texts = self.run_steps("How long has Jane Roe been at Acme?", step("get_profile", people=["r1"]),
-                                           final(people=["r1"], citations=[("E2", quote)]))
-            self.assertIn("6 years 11 months", texts[1])
+                                           final(people=["r1"], citations=[("E2", quote)]),
+                                           verdict(("6 years 11 months", [1])))
+            self.assertIn("6 years 11 months", texts[0])  # the check sees the calculated length too
             self.assertEqual([c["quote"] for c in result["citations"]], ["Data Analyst, Acme\nJan 2020 - Present"])
+
+    def test_evidence_is_chosen_before_the_answer_is_written(self):
+        order = list(ask.ANSWER["properties"])
+        self.assertLess(order.index("citations"), order.index("answer"))
+
+    def test_check_drops_citations_that_prove_nothing(self):
+        cited = final(people=["r2"], citations=[("E1", "Docker"), ("E2", "Data Analyst, Initech")])
+        look = conditions(("skill", ["Docker"], False), ("job", ["Initech"], False))
+        for claims, left in (([("knows Docker", [1])], 1), ([], 2)):  # without any claim, nothing is dropped
+            result, _ = self.run_steps("Who knows Docker?", look, cited, verdict(*claims))
+            self.assertEqual(len(result["citations"]), left)
+
+    def test_unproven_claim_goes_back_once(self):
+        look = conditions(("skill", ["Docker"], False))
+        guess = final("John Poe used Docker for 9 years.", people=["r2"], citations=[("E1", "Docker")])
+        unproven = verdict(("used Docker for 9 years", []))
+        result, _ = self.run_steps("How long has John Poe used Docker?", look, guess, unproven, final("Not stated.", False))
+        self.assertFalse(result["answerable"])
+        result, _ = self.run_steps("How long has John Poe used Docker?", look, guess, unproven, guess, unproven)
+        self.assertEqual((result["answerable"], result["answer"]), (False, ask.NOT_SUPPORTED))
+
+    def test_failed_check_keeps_the_answer(self):
+        steps = [conditions(("skill", ["Docker"], False)), final(people=["r2"], citations=[("E1", "Docker")]), llm.LLMError("x")]
+        with mock.patch.object(llm, "ask_json", side_effect=steps):
+            result = ask.answer_one("Who knows Docker?", self.corpus)
+        self.assertEqual((result["error"], len(result["citations"])), (None, 1))
+
+    def test_citation_inside_another_one(self):
+        whole = {"resume_id": "r1", "page": 1, "quote": "Acme\n2020 - 2022"}
+        self.assertTrue(ask._inside(whole | {"quote": "Acme"}, whole))
+        self.assertFalse(ask._inside(whole | {"quote": "Acme", "page": 2}, whole))
+
+    def test_a_claim_that_no_quote_can_show_is_no_objection(self):
+        look = conditions(("job", ["Data Analyst"], False), ("skill", ["SQL"], True))
+        result, _ = self.run_steps("Which analysts do not list SQL?", look, final(people=["r2"], citations=[("E1", "Initech")]),
+                                   verdict(("was an analyst", [1]), ("does not list SQL", [], "missing from a resume")))
+        self.assertEqual((result["answerable"], len(result["citations"])), (True, 1))
+
+    def test_one_part_of_a_resume_is_one_citation_per_page(self):
+        agent = ask.Agent("q", self.corpus)
+        self.corpus.part_of = {("r1", 3): 0, ("r1", 5): 0, ("r1", 9): 1}
+        source = {"page": 1, "quote": "Acme\nRiga\nAnalyst 2020 - 2022", "lines": [3, 4, 5]}
+        agent.evidence = {
+            "E1": {"key": ("chunk", 0), "resume_id": "r1", "text": "", "sources": [source]},
+            "E2": {"key": ("item", "r1", 0), "resume_id": "r1", "text": "", "sources": [source | {"quote": "Acme", "lines": [3]}]},
+            "E3": {"key": ("item", "r1", 1), "resume_id": "r1", "text": "", "sources": [{"page": 2, "quote": "SQL", "lines": [9]}]},
+        }
+
+        def quotes(*cited):
+            action = final(people=["r1"], citations=cited)["action"]
+            agent.steps = [{"action": action}]
+            with mock.patch.object(llm, "ask_json", return_value=verdict()):
+                return [(c["page"], c["quote"]) for c in agent._check(action, True)[0]["citations"]]
+
+        whole = (1, "Acme\n…\nAnalyst 2020 - 2022")
+        self.assertEqual(quotes(("E1", "Analyst, Acme (2020 – 2022)")), [whole])
+        self.assertEqual(quotes(("E1", "Analyst 2020 - 2022"), ("E2", "Acme"), ("E1", "Pilot at Initech")), [whole])
+        self.assertEqual(quotes(("E3", "SQL"), ("E2", "Acme")), [(2, "SQL"), (1, "Acme")])
 
     def test_invented_citation_becomes_a_refusal(self):
         wrong = final(people=["r1"], citations=[("E2", "Led 9 people."), ("E77", "Led 7 people.")])

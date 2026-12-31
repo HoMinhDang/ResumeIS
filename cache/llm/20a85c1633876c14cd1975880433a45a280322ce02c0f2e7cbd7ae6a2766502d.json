@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"claims": [{"claim": "Sofia Reyes speaks English", "kind": "stated in a resume", "quotes_say": "Lists English", "same": true, "citations": [1]}, {"claim": "Sofia Reyes speaks Dutch", "kind": "stated in a resume", "quotes_say": "Lists Dutch", "same": true, "citations": [1]}]}}

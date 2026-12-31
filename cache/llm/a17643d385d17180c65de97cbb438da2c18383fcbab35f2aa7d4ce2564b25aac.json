@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "I need to find Phoebe Larchmont's job title at Quillhaven Interactive. Let me get her profile.", "action": {"tool": "get_profile", "people": ["resume_046"]}}}

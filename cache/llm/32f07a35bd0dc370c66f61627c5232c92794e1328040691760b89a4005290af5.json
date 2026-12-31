@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "No candidate named Daniel Brown exists in the resumes. The question cannot be answered.", "action": {"tool": "answer", "citations": [], "answerable": false, "answer": "There is no candidate named Daniel Brown in the resumes, so the question cannot be answered.", "resume_ids": []}}}
