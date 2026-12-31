@@ -47,6 +47,43 @@ class OrderLinesTest(unittest.TestCase):
             order_lines(lines, regions), "Communication\nEXPERIENCE\nMachine Learning Engineer Nov 2023\nBuilt models"
         )
 
+    def test_a_table_of_skills_gives_one_row_for_each_column(self):
+        # resume_019: "Design for" and "manufacture" were once separated by "FEA" of the next column
+        lines = [
+            (142, 1475, 383, 1513, "Mechanical design"), (142, 1513, 461, 1550, "GD&T, Design for"),
+            (142, 1547, 290, 1582, "manufacture"), (614, 1475, 727, 1511, "Analysis"),
+            (614, 1511, 1043, 1547, "FEA, Thermal analysis"), (1072, 1471, 1186, 1514, "Delivery"),
+            (1073, 1511, 1446, 1550, "Prototyping, Reports"),
+            (142, 1620, 330, 1655, "Certifications"),  # below the table, outside every region
+        ]
+        table = (142, 1468, 1514, 1583, "table")
+        self.assertEqual(
+            order_lines(lines, [table]).split("\n"),
+            ["Mechanical design: GD&T, Design for manufacture", "Analysis: FEA, Thermal analysis", "Delivery: Prototyping, Reports",
+             "Certifications"],
+        )
+
+    def test_cells_of_a_table_without_commas_stay_apart(self):
+        # resume_049: "Agile Scrum" was once split, because "Docker Agile Scrum Golang" shows no limits
+        lines = [
+            (122, 666, 182, 707, "Jira"), (127, 706, 233, 744, "Docker"), (603, 670, 892, 701, "CI/CD (Gitlab, Jenkins)"),
+            (600, 709, 764, 745, "Agile Scrum"), (1069, 667, 1177, 704, "Ansible"), (1069, 704, 1176, 747, "Golang"),
+        ]
+        self.assertEqual(
+            order_lines(lines, [(120, 624, 1190, 786, "table")]).split("\n"),
+            ["Jira | Docker", "CI/CD (Gitlab, Jenkins) | Agile Scrum", "Ansible | Golang"],
+        )
+
+    def test_an_entry_with_its_date_on_the_right_is_read_across(self):
+        # resume_018: the layout model calls this a table too
+        lines = [
+            (141, 1349, 437, 1383, "University of Edinburgh"), (1464, 1353, 1530, 1389, "MSc"),
+            (143, 1388, 353, 1419, "Clinical Research"), (1368, 1390, 1527, 1425, "2013-2017"),
+        ]
+        self.assertEqual(
+            order_lines(lines, [(140, 1342, 1535, 1431, "table")]), "University of Edinburgh MSc\nClinical Research 2013-2017"
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
