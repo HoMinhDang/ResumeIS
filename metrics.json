@@ -47,12 +47,12 @@
           "fn": 1
         },
         "skills": {
-          "precision": 0.9544,
-          "recall": 0.9667,
-          "f1": 0.9605,
-          "tp": 377,
-          "fp": 18,
-          "fn": 13
+          "precision": 0.9519,
+          "recall": 0.9641,
+          "f1": 0.958,
+          "tp": 376,
+          "fp": 19,
+          "fn": 14
         },
         "projects": {
           "precision": 1.0,
@@ -72,23 +72,23 @@
         }
       },
       "micro": {
-        "precision": 0.9803,
-        "recall": 0.9877,
-        "f1": 0.984,
-        "tp": 1445,
-        "fp": 29,
-        "fn": 18
+        "precision": 0.9796,
+        "recall": 0.987,
+        "f1": 0.9833,
+        "tp": 1444,
+        "fp": 30,
+        "fn": 19
       },
-      "macro_f1": 0.983,
+      "macro_f1": 0.9827,
       "micro_by_input_type": {
         "image": {
           "n_resumes": 13,
-          "precision": 0.9705,
-          "recall": 0.9801,
-          "f1": 0.9753,
-          "tp": 395,
-          "fp": 12,
-          "fn": 8
+          "precision": 0.9681,
+          "recall": 0.9777,
+          "f1": 0.9728,
+          "tp": 394,
+          "fp": 13,
+          "fn": 9
         },
         "scanned_pdf": {
           "n_resumes": 13,
@@ -130,12 +130,12 @@
         },
         "single-column": {
           "n_resumes": 13,
-          "precision": 0.9708,
-          "recall": 0.9886,
-          "f1": 0.9796,
-          "tp": 432,
-          "fp": 13,
-          "fn": 5
+          "precision": 0.9685,
+          "recall": 0.9863,
+          "f1": 0.9773,
+          "tp": 431,
+          "fp": 14,
+          "fn": 6
         }
       }
     },
@@ -332,11 +332,6 @@
     ]
   },
   "llm_usage_of_this_run": {
-    "cache_hits": 288,
-    "cache_misses": 6,
-    "calls": 6,
-    "completion_tokens": 507,
-    "prompt_tokens": 18510,
-    "seconds": 9.3
+    "cache_hits": 294
   }
 }
