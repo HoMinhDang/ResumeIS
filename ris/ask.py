@@ -132,17 +132,17 @@ def _words(text):
 
 
 def _pieces(sources, chosen=None):
-    """[{page, quote}] for the lines of `sources` at the positions `chosen`, or for all of them.
+    """[{page, quote}], one for each page, for the lines of `sources` at the positions `chosen`, or for all of them.
 
-    Only lines that are neighbours on the page share a quote, so each quote is really there as one piece.
+    "…" stands where lines of the page are left out, such as the city between a company and a job title.
     """
     rows = [(s["page"], number, line) for s in sources for number, line in zip(s["lines"], s["quote"].split("\n"))]
     pieces, previous = [], None
     for position, (page, number, line) in enumerate(rows):
         if chosen is not None and position not in chosen:
             continue
-        if previous == (page, number - 1):
-            pieces[-1]["quote"] += "\n" + line
+        if previous and previous[0] == page:
+            pieces[-1]["quote"] += ("\n" if number == previous[1] + 1 else "\n…\n") + line
         else:
             pieces.append({"page": page, "quote": line})
         previous = page, number

@@ -75,10 +75,10 @@ class OriginalLinesTest(unittest.TestCase):
 
     def test_list_with_other_lines_between(self):
         self.assertEqual(self.lines("English, Dutch\nFluent", "English", "Fluent", "Dutch"), ["English\nFluent\nDutch"])
-        self.assertEqual(self.lines("SQL, Excel", "SQL", "Rust", "Excel"), ["SQL", "Excel"])
+        self.assertEqual(self.lines("SQL, Excel", "SQL", "Rust", "Excel"), ["SQL\n…\nExcel"])
 
-    def test_lines_that_are_not_neighbours_are_separate(self):
-        self.assertEqual(self.lines("Acme 2020", "Acme", "2020", numbers=[3, 7]), ["Acme", "2020"])
+    def test_lines_that_are_not_neighbours_have_a_mark(self):
+        self.assertEqual(self.lines("Acme 2020", "Acme", "2020", numbers=[3, 7]), ["Acme\n…\n2020"])
 
     def test_invented_text(self):
         self.assertEqual(self.lines("Managed a team of engineers", "Managed the weekly sales reports."), [])
