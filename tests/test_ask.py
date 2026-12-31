@@ -139,45 +139,19 @@ class AgentTest(unittest.TestCase):
         self.assertEqual(self.found(conditions(min_years=5)), ["r1"])
         self.assertEqual(self.found(conditions(max_years=5)), ["r2"])
 
-    def test_answer_with_citation(self):
-        result, _ = self.run_steps(
-            "Who knows Docker?", conditions(("skill", ["Docker"], False)), final(people=["r2"], citations=[("E1", "Docker")])
-        )
+    def test_one_search_and_one_call(self):
+        # run_steps also checks the number of calls
+        found = ask.Agent("q", self.corpus)._search("Who knows Docker?", None)
+        code = next(block.split("]")[0] for block in found.split("\n[") if "Docker" in block)
+        result, texts = self.run_steps("Who knows Docker?", final(people=["r2"], citations=[(code, "Docker")]))
+        self.assertIn(found, texts[0])
         self.assertEqual(result["citations"], [{"resume_id": "r2", "page": 1, "quote": "Docker"}])
         self.assertEqual((result["answerable"], result["resume_ids"]), (True, ["r2"]))
 
-    def test_calculated_length_can_be_quoted(self):
-        for quote in ("(length: 6 years 11 months)", "Data Analyst, Acme (Jan 2020 – Present)\n(length: 6 years 11 months)"):
-            result, texts = self.run_steps("How long has Jane Roe been at Acme?", step("get_profile", people=["r1"]),
-                                           final(people=["r1"], citations=[("E2", quote)]))
-            self.assertIn("6 years 11 months", texts[1])
-            self.assertEqual([c["quote"] for c in result["citations"]], ["Data Analyst, Acme\nJan 2020 - Present"])
-
     def test_invented_citation_becomes_a_refusal(self):
-        wrong = final(people=["r1"], citations=[("E2", "Led 9 people."), ("E77", "Led 7 people.")])
-        result, texts = self.run_steps("How many people did Jane Roe lead?", step("get_profile", people=["Jane Roe"]), wrong, wrong)
-        self.assertIn("No citation could be confirmed", texts[-1])
-        self.assertEqual((result["answerable"], result["citations"], result["answer"]), (False, [], ask.NOT_SUPPORTED))
-
-    def test_looks_again_before_it_gives_up(self):
-        no = final("Not found.", answerable=False)
-        result, _ = self.run_steps("Who knows Rust?", conditions(("skill", ["Rust"], False)), no,
-                                   step("search", query="Rust", people=None), no)
-        self.assertFalse(result["answerable"])
-        self.run_steps("Where did Jane Brown study?", no)  # the name alone settles it
-
-    def test_last_step_has_to_be_the_answer(self):
-        searches = [step("search", query=str(n), people=None) for n in range(ask.ROUNDS - 1)]
-        with mock.patch.object(llm, "ask_json", side_effect=[*searches, final("No.", False)]) as called:
-            ask.answer_one("q", self.corpus)
-        schemas = [call.args[1] for call in called.call_args_list]
-        self.assertEqual([s is ask.LAST_STEP for s in schemas], [False] * (ask.ROUNDS - 1) + [True])
-
-    def test_repeated_action_ends_the_search(self):
-        same = step("search", query="x", people=None)
-        with mock.patch.object(llm, "ask_json", side_effect=[same, same, final("No.", False)]) as called:
-            ask.answer_one("q", self.corpus)
-        self.assertIs(called.call_args.args[1], ask.LAST_STEP)
+        wrong = final(people=["r1"], citations=[("E1", "Led 9 people."), ("E77", "Led 7 people.")])
+        result, _ = self.run_steps("How many people did Jane Roe lead?", wrong)
+        self.assertEqual((result["answerable"], result["answer"], result["citations"]), (False, ask.NOT_SUPPORTED, []))
 
     def test_scan(self):
         with mock.patch.object(llm, "ask_json", return_value={"matches": [{"resume_id": "r2", "lines": [1, 7]}]}) as called:
