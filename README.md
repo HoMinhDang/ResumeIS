@@ -46,6 +46,12 @@ python run.py eval --labels labels/ --output metrics.json # every metric of the 
 - `eval` needs no LLM server, because it replays the replies in `cache/`. To run it again from scratch, move `cache/` away first. `--split dev` or `--split test` scores one part only. Every answer and every mistake is written to `.store/eval/details.json`.
 - A command that is stopped continues from the cache when you run it again.
 
+To see how a resume was read, use the viewer. It shows each page with its OCR lines and layout regions, next to the page text and the extracted JSON. Its labels are in Vietnamese:
+
+```bash
+python scripts/view_extract.py --input <dir>   # then open .store/view.html in a browser
+```
+
 Tests: `python -m unittest discover -s tests`
 
 ## Versions in the report
@@ -82,4 +88,4 @@ With a local model, the API cost is **USD 0**. Measured without cache, a resume 
 
 ## Folders
 
-`ris/` code and prompts, `data/` resumes, schema and job description, `labels/` labels and labelling rules, `cache/` page texts and LLM replies for the dataset, `docs/` design notes (Vietnamese).
+`ris/` code and prompts, `data/` resumes, schema and job description, `labels/` labels and labelling rules, `cache/` page texts and LLM replies for the dataset, `docs/` figures of the report, the design of the baseline and its review (Vietnamese).
