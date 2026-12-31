@@ -62,6 +62,11 @@ class ExtractTest(unittest.TestCase):
         self.post.side_effect = [answer('{"name": 5}'), answer(json.dumps(GOOD))]
         self.assertEqual(self.run_on(1), (0, [GOOD]))
 
+    def test_endless_reply_is_asked_again_with_a_penalty(self):
+        self.post.side_effect = [answer('{"skills": ["Docker", "Docker"', finish="length"), answer(json.dumps(GOOD))]
+        self.assertEqual(self.run_on(1), (0, [GOOD]))
+        self.assertGreater(self.post.call_args.kwargs["json"]["frequency_penalty"], 0)
+
     def test_two_invalid_replies_give_an_uncached_fallback(self):
         self.post.return_value = answer("sorry")
         code, (resume,) = self.run_on(1)
