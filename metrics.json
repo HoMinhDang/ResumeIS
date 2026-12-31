@@ -332,11 +332,6 @@
     ]
   },
   "llm_usage_of_this_run": {
-    "cache_hits": 145,
-    "cache_misses": 67,
-    "calls": 67,
-    "completion_tokens": 10726,
-    "prompt_tokens": 120796,
-    "seconds": 125.1
+    "cache_hits": 212
   }
 }
