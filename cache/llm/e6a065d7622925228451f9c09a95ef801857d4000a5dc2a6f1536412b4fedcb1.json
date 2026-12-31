@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "None of the 50 candidates have hands-on experience with OpenStack according to the scan and searches.", "action": {"tool": "answer", "answer": "None of the candidates have hands-on experience with OpenStack.", "answerable": true, "resume_ids": [], "citations": []}}}

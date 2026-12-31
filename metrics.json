@@ -149,7 +149,7 @@
     },
     "qa": {
       "n_answerable": 20,
-      "n_unanswerable": 5,
+      "n_unanswerable": 10,
       "n_errors": 0,
       "n_judge_failures": 0,
       "correctness_judge": 1.0,
@@ -309,16 +309,16 @@
     },
     "qa": {
       "n_answerable": 20,
-      "n_unanswerable": 5,
+      "n_unanswerable": 10,
       "n_errors": 0,
       "n_judge_failures": 0,
       "correctness_judge": 0.95,
       "correctness_code": 0.9,
-      "citation_accuracy": 0.7895,
+      "citation_accuracy": 0.807,
       "n_citations": 57,
-      "citation_recall": 0.8,
+      "citation_recall": 0.8167,
       "n_evidence": 60,
-      "correct_refusal_rate": 1.0,
+      "correct_refusal_rate": 0.9,
       "wrong_refusal_rate": 0.0
     }
   },
@@ -332,11 +332,11 @@
     ]
   },
   "llm_usage_of_this_run": {
-    "cache_hits": 272,
-    "cache_misses": 1,
-    "calls": 1,
-    "completion_tokens": 37,
-    "prompt_tokens": 301,
-    "seconds": 0.6
+    "cache_hits": 57,
+    "cache_misses": 241,
+    "calls": 241,
+    "completion_tokens": 56607,
+    "prompt_tokens": 482990,
+    "seconds": 361.3
   }
 }

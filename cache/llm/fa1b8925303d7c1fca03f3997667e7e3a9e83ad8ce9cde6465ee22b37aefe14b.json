@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "I need to find the organization that issued Della Marchetti's Certified Scrum Product Owner certificate. Let me get her profile to see the details.", "action": {"tool": "get_profile", "people": ["resume_049"]}}}
