@@ -38,7 +38,7 @@ The context length has to be at least 32,000 tokens. Some servers use much less 
 python run.py extract --input <dir> --output <dir>        # one JSON file per resume
 python run.py index --input <dir>                         # resumes, extracted JSON files, or both
 python run.py ask --questions <file.jsonl> --output <answers.jsonl>
-python run.py eval --labels labels/ --output metrics.json # every metric in REPORT.md
+python run.py eval --labels labels/ --output metrics.json # every metric of the current branch
 ```
 
 - `index` replaces the previous index. If the folder has only JSON files, run `extract` on the resumes first, on the same computer; the citations need the original pages.
@@ -47,6 +47,27 @@ python run.py eval --labels labels/ --output metrics.json # every metric in REPO
 - A command that is stopped continues from the cache when you run it again.
 
 Tests: `python -m unittest discover -s tests`
+
+## Versions in the report
+
+Each version has its own branch. One setup is enough for all of them.
+
+| Branch | Version | Section of [REPORT.md](REPORT.md) |
+|---|---|---|
+| `baseline` | Basic RAG: one search and one LLM call per question | 4 |
+| `change1-table` | Baseline + tables read by column | 6.1 |
+| `change2-agent` | Baseline + LLM agent for the questions | 6.2 |
+| `final` | Both changes | 6.3 |
+
+To compute the metrics of all four versions, without an LLM server:
+
+```bash
+for branch in baseline change1-table change2-agent final; do
+  git switch $branch && python run.py eval --labels labels/ --output .store/metrics_$branch.json
+done
+```
+
+This takes about 40 seconds per version on an 8-core CPU. To use one version on your own resumes, switch to its branch and run `extract`, `index` and `ask` as above. Run `extract` and `index` again after every switch, because the versions read tables differently.
 
 ## Models and cost
 
@@ -57,7 +78,7 @@ Tests: `python -m unittest discover -s tests`
 | Reading order | PP-DocLayoutV3 | CPU |
 | Search | bge-m3, int8 ONNX | CPU |
 
-With a local model, the API cost is **USD 0**. Measured without cache on 6 resumes and 10 questions, a resume takes about 2,900 tokens and 7 seconds, and a question about 7,000 tokens and 4 seconds. 30 resumes would need about 90,000 tokens and 4 minutes. On a slower LLM server it takes longer.
+With a local model, the API cost is **USD 0**. Measured without cache, a resume takes about 3,150 tokens and 8 seconds with OCR. A question takes about 2,290 tokens and 1.6 seconds with basic RAG, or 5,900 tokens and 2.7 seconds with the agent. 30 resumes would need about 94,500 tokens and 4 minutes. On a slower LLM server it takes longer.
 
 ## Folders
 

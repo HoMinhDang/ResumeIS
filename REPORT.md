@@ -79,7 +79,7 @@ A value is correct if it matches the label; case, spaces and punctuation are ign
 
 ## 4. Results of the baseline
 
-The results of the baseline are as follows.
+The results of the baseline are as follows. A second run without the cache gave the same scores, except for one dev question (q017).
 
 | Extraction | Dev precision | Dev recall | Dev F1 | Test precision | Test recall | Test F1 |
 |---|---|---|---|---|---|---|
