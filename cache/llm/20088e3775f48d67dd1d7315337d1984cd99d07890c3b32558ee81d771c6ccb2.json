@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "Greta Vollmar (resume_021) looks very strong - junior DevOps, IaC, containers, CI/CD pipelines, incident response. Let me also check Greer Castellano (resume_043) and get full profiles of the top candidates to compare.", "action": {"tool": "get_profile", "people": ["resume_021", "resume_043", "resume_042"]}}}

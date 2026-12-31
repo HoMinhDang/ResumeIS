@@ -33,8 +33,11 @@ class ExtractionTest(unittest.TestCase):
         self.assertFalse(ev.equal("x.end_date", "Present", "Dec 2026"))
 
     def test_skills_as_a_set(self):
-        self.assertEqual(ev.compare("skills", ["C#", "Kubernetis", "Go"], ["Kubernetes", "C", "Go"]), (2, 1, 1))
-        self.assertFalse(ev.equal("skills", "Certified Developer 1", "Certified Developer 2"))
+        self.assertEqual(ev.compare("skills", ["C#", "Kubernetis", "go"], ["Go", "Kubernetes", "C"]), (1, 2, 2))
+
+    def test_a_misread_letter_is_allowed_outside_skills(self):
+        self.assertTrue(ev.equal("certifications.name", "Kubernetis Administrator", "Kubernetes Administrator"))
+        self.assertFalse(ev.equal("certifications.name", "Certified Developer 1", "Certified Developer 2"))
 
     def test_entries_are_paired_first(self):
         expected = [job("Acme", "Junior Engineer", "2018", "2020"), job("Acme", "Engineer")]

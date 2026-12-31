@@ -1,1 +1,0 @@
-{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "I need to find when Marcus Wexley started working at Tindlewood Reporting Co. Let me get his profile to see his work history.", "action": {"tool": "get_profile", "people": ["Marcus Wexley"]}}}

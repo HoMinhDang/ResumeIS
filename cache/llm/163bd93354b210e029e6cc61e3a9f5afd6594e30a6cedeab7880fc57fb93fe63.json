@@ -1,1 +1,0 @@
-{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "I need to find information about Marcus Evans and any mention of Horizon Goods and stockout rates in his resume.", "action": {"tool": "get_profile", "people": ["Marcus Evans"]}}}

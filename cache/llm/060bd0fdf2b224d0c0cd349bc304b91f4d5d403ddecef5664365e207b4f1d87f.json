@@ -1,1 +1,0 @@
-{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "I need to find where Grace Okafor studied, so I'll get her profile to see her education details.", "action": {"tool": "get_profile", "people": ["resume_048"]}}}

@@ -1,1 +1,0 @@
-{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "Amelia Hart is the candidate behind the Neighbourhood Climate Dashboard. Now I need to find her university/education details.", "action": {"tool": "get_profile", "people": ["Amelia Hart"]}}}

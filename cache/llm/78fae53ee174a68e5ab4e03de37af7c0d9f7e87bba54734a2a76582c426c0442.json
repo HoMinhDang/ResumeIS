@@ -1,1 +1,0 @@
-{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "I need to compare Docker usage duration between Greta Vollmar and Zigmunds Berzkalns, so I'll fetch both profiles.", "action": {"tool": "get_profile", "people": ["Greta Vollmar", "Zigmunds Berzkalns"]}}}

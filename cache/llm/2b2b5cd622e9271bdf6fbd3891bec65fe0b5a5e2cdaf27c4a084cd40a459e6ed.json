@@ -1,1 +1,0 @@
-{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "I need to look at Tatiana Brennecke's resume to count the different employers listed under work experience.", "action": {"tool": "get_profile", "people": ["resume_034"]}}}

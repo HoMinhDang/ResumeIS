@@ -58,7 +58,7 @@ def equal(field, a, b):
         a_date, b_date = (parse(text, (9999, 1)) for text in (a, b))  # "Present" equals only "Present"
         if a_date and b_date:
             return a_date == b_date
-    if field == "name" or field.endswith("date"):
+    if field in ("name", "skills") or field.endswith("date"):
         return _flatten(a)[0] == _flatten(b)[0]
     return re.findall(r"\d", a) == re.findall(r"\d", b) and similarity(a, b) >= SIMILAR
 

@@ -1,1 +1,0 @@
-{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"claims": [{"claim": "Greta Vollmar lists Ansible", "kind": "stated in a resume", "quotes_say": "Greta Vollmar's resume lists Ansible", "same": true, "citations": [1]}, {"claim": "Ansible is an automation tool named in the job description", "kind": "job description", "quotes_say": "nothing", "same": false, "citations": []}]}}

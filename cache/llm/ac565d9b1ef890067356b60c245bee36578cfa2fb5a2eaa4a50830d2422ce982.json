@@ -1,1 +1,0 @@
-{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "Let me try a broader search with just 'CompTIA' and 'LPIC' separately to see if any candidate mentions these.", "action": {"tool": "search", "query": "CompTIA Linux+ LPIC certification", "people": null}}}

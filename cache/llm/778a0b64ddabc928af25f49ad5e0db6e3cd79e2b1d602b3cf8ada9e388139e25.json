@@ -1,1 +1,0 @@
-{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "I need to compare the earliest job dates of Botir Yusupov and Aldis Vanadzins.", "action": {"tool": "get_profile", "people": ["resume_026", "resume_028"]}}}

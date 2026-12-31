@@ -1,1 +1,0 @@
-{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "I need to find how long Marcus Wexley worked at Harrowgate Data Stewardship. Let me get his profile to see his work history.", "action": {"tool": "get_profile", "people": ["Marcus Wexley"]}}}

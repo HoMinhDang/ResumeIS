@@ -58,7 +58,7 @@ def describe(lines, regions):
             if region is not None:
                 order[region] = number
             shown.append({"box": line[:4], "text": line[4], "group": number, "loose": region is None})
-    return {"lines": shown, "regions": [{"box": box, "group": order.get(i)} for i, box in enumerate(regions)]}
+    return {"lines": shown, "regions": [{"box": box[:4], "group": order.get(i)} for i, box in enumerate(regions)]}
 
 
 def data_url(image):

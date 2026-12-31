@@ -1,1 +1,0 @@
-{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "I need to check the education of both named candidates to see who has a master's degree.", "action": {"tool": "get_profile", "people": ["resume_012", "resume_033"]}}}

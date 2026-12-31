@@ -1,1 +1,0 @@
-{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "I need to find information about Gabriel Santos and his work at Delta Motion Systems, specifically about reducing assembly time.", "action": {"tool": "get_profile", "people": ["resume_019"]}}}

@@ -13,7 +13,7 @@ Dùng để viết mục 6 của `REPORT.md`. Cập nhật: 31/12/2026.
 
 **Số chính thức nằm ở bảng mục 6 của `REPORT.md`.** Bốn nhánh trên đều chấm skills bằng khớp chính xác, nên f1_skills là 0,958 → 0,976. Bảng của thử nghiệm 1 bên dưới là lần đo trước: skills cho giống từ 0,9 và phần ask dùng agent.
 
-Các nhánh chỉ có ở máy, chưa push. Extract, retrieval và số của agent: mục 14 của `Ghi_chu_ky_thuat.md` (nhánh `eval` là cùng agent, chỉ khác là `search` trả 20 chunk; mọi chỉ số giống hệt).
+`main` có cùng code với `final`. Extract, retrieval và số của agent: mục 14 của `Ghi_chu_ky_thuat.md` (nhánh `eval` là cùng agent, chỉ khác là `search` trả 20 chunk; mọi chỉ số giống hệt).
 
 ## Thử nghiệm 1: đọc bảng kỹ năng theo cột
 
@@ -94,7 +94,7 @@ Luật cũ sửa được cả tên công ty ở 024; luật mới thì không.
 
 ### Chạy lại
 ```
-git switch task2-table
+git switch change1-table
 python run.py eval --labels labels/ --split dev --output metrics.json
 ```
 

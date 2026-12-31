@@ -1,1 +1,0 @@
-{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "Hannah Keller is not among the candidates, so her phone number cannot be found.", "action": {"tool": "answer", "citations": [], "answerable": false, "answer": "Hannah Keller is not among the candidates, so her phone number cannot be found.", "resume_ids": []}}}

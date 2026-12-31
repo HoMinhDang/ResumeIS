@@ -1,1 +1,0 @@
-{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "I need to find Thaddeus Calloway-Renn's resume to see how long he worked at Cedarfield Commerce Systems.", "action": {"tool": "get_profile", "people": ["resume_016"]}}}
