@@ -81,28 +81,28 @@ def read_pages(path, use_cache=True):
     pages = cached_pages(sha) if use_cache else None
     if pages is not None:
         return sha, pages
-    if file_kind(path) == "pdf":
-        pages = _read_pdf(path)
-    else:
-        with Image.open(path) as image:
-            pages = [_ocr(ImageOps.exif_transpose(image).convert("RGB"))]
+    pages = [text if image is None else order_lines(*ocr_lines(image)[1:]) for text, image in load_pages(path)]
     cached = CACHE / "pages" / f"{sha}.json"
     cached.parent.mkdir(parents=True, exist_ok=True)
     cached.write_text(json.dumps({"version": VERSION, "pages": pages}, ensure_ascii=False), encoding="utf-8")
     return sha, pages
 
 
-def _read_pdf(path):
-    pages = []
+def load_pages(path):
+    """Yield (stored text, None) for each page with a text layer, and (None, image) for a page that needs OCR."""
+    if file_kind(path) != "pdf":
+        with Image.open(path) as image:
+            yield None, ImageOps.exif_transpose(image).convert("RGB")
+        return
     with pdfium.PdfDocument(path) as pdf:
         for page in pdf:
             text = page.get_textpage().get_text_bounded().replace("\r\n", "\n")
             # pdfium marks a hyphen at the end of a line with one of these characters
             text = text.replace("\ufffe", "-").replace("\x02", "-").strip()
             if len(text) < MIN_TEXT or _is_scan_with_hidden_text(page):
-                text = _ocr(page.render(scale=DPI / 72).to_pil().convert("RGB"))
-            pages.append(text)
-    return pages
+                yield None, page.render(scale=DPI / 72).to_pil().convert("RGB")
+            else:
+                yield text, None
 
 
 def _is_scan_with_hidden_text(page):
@@ -129,25 +129,34 @@ def _engines():
     return RapidOCR(params={"Global.log_level": "error"}), RapidLayout(model_type="pp_doc_layoutv3")
 
 
-def _ocr(image):
+def ocr_lines(image):
+    """(angle, lines, regions). A line is (left, top, right, bottom, text); a region is a box of the layout model.
+
+    Positions refer to `straighten(image, angle)`; the angle is 0 for a page that is straight enough.
+    """
     ocr, layout = _engines()
     pixels = np.array(image)[:, :, ::-1]
     result = ocr(pixels)
     if result.txts is None:
-        return ""
+        return 0, [], []
     angle = _skew(result.boxes)
     if abs(angle) > 0.5:
-        image = image.rotate(angle, expand=True, fillcolor="white", resample=Image.Resampling.BICUBIC)
-        pixels = np.array(image)[:, :, ::-1]
+        pixels = np.array(straighten(image, angle))[:, :, ::-1]
         result = ocr(pixels)
         if result.txts is None:
-            return ""
+            return angle, [], []
+    else:
+        angle = 0
     lines = []
     for box, text in zip(result.boxes, result.txts):
         if text.strip() and text.strip().lower() not in WATERMARKS:
             (left, top), (right, bottom) = box.min(axis=0), box.max(axis=0)
             lines.append((float(left), float(top), float(right), float(bottom), text.strip()))
-    return order_lines(lines, layout(pixels).boxes or [])
+    return angle, lines, [tuple(map(float, box)) for box in layout(pixels).boxes or []]
+
+
+def straighten(image, angle):
+    return image.rotate(angle, expand=True, fillcolor="white", resample=Image.Resampling.BICUBIC) if angle else image
 
 
 def _skew(boxes):
@@ -162,16 +171,24 @@ def _skew(boxes):
 
 def order_lines(lines, regions):
     """Join OCR lines (left, top, right, bottom, text) following `regions` in reading order."""
+    return "\n".join(row for group in group_lines(lines, regions) for row in _rows(group))
+
+
+def region_of(line, regions):
+    """The number of the smallest region that has the middle of the line, or None."""
+    x, y = (line[0] + line[2]) / 2, (line[1] + line[3]) / 2
+    inside = [i for i, (l, t, r, b) in enumerate(regions) if l <= x <= r and t <= y <= b]
+    size = lambda i: (regions[i][2] - regions[i][0]) * (regions[i][3] - regions[i][1])
+    return min(inside, key=size, default=None)
+
+
+def group_lines(lines, regions):
+    """The lines of each region, in reading order. Lines outside every region join the group they belong to."""
     groups = [[] for _ in regions]
     loose = []
     for line in lines:
-        x, y = (line[0] + line[2]) / 2, (line[1] + line[3]) / 2
-        inside = [i for i, (l, t, r, b) in enumerate(regions) if l <= x <= r and t <= y <= b]
-        if inside:
-            smallest = min(inside, key=lambda i: (regions[i][2] - regions[i][0]) * (regions[i][3] - regions[i][1]))
-            groups[smallest].append(line)
-        else:
-            loose.append(line)
+        region = region_of(line, regions)
+        (loose if region is None else groups[region]).append(line)
     # ordinary lines of a column go first, so that the dates on their right find them in place
     for line in sorted(loose, key=lambda line: (not _starts_column(line, regions), line[1])):
         home = _home_group(line, groups, look_left=not _starts_column(line, regions))
@@ -179,7 +196,7 @@ def order_lines(lines, regions):
             groups.insert(0, [line])
         else:
             groups[home].append(line)
-    return "\n".join(row for group in groups for row in _rows(group))
+    return groups
 
 
 def _starts_column(line, regions):

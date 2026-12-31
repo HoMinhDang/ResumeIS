@@ -18,7 +18,20 @@ nav button[hidden] { display: none; }
 nav button:not([hidden]) { display: flex; justify-content: space-between; width: 100%; padding: 4px 8px; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; cursor: pointer; }
 nav button[aria-current=true] { background: var(--on); font-weight: 600; }
 h2 { font-size: 13px; margin: 0 0 8px; color: var(--dim); font-weight: 600; }
-img { width: 100%; display: block; margin-bottom: 10px; border: 1px solid var(--line); }
+.page { position: relative; margin-bottom: 10px; border: 1px solid var(--line); } .page img { width: 100%; display: block; }
+.page svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* on the page image, which is white in dark mode too */
+.page rect { fill: transparent; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.line { stroke: #1f9d46; cursor: pointer; } .line.loose { stroke: #e07000; }
+.line:hover, .line:focus-visible { fill: #1f9d4633; outline: none; } .line.loose:hover { fill: #e0700033; } .line.sel { fill: #ffd54a77; }
+.region { stroke: #1f5fd6; } .region.empty { stroke-dasharray: 5 4; }
+.page text { fill: #1f5fd6; font: 700 24px system-ui, sans-serif; paint-order: stroke; stroke: #fff; stroke-width: 6px; }
+.link { stroke: #e07000; stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 4 3; }
+.region, .link, .page text { pointer-events: none; }
+#images.no-lines .line:not(.loose), #images.no-regions .region, #images.no-regions .page text,
+#images.no-loose .loose, #images.no-loose .link { display: none; }
+.layers { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-bottom: 8px; } .key { border: 2px solid; border-radius: 2px; padding: 0 4px; }
+body.wide { grid-template-columns: 190px 2.6fr 1fr 1fr; }
 pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 12.5px/1.6 ui-monospace, monospace; }
 mark { background: var(--hit); color: inherit; border-radius: 2px; }
 .field { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 6px 10px; margin-bottom: 8px; }
@@ -43,7 +56,14 @@ nav label { display: block; padding: 4px 8px 8px; } .count { color: var(--bad); 
 <header><b id="title"></b><span id="kind"></span>
   <span><span class="wrong">✗ đỏ</span>: hệ thống trả sai. <span class="right">✓ xanh</span>: đáp án đúng. <span style="text-decoration: underline dotted">Gạch chấm</span>: không thấy nguyên văn trong text, chưa chắc sai. Bấm vào một lỗi hoặc giá trị để tìm trong text. Phím ← → để đổi CV.</span></header>
 <nav aria-label="Danh sách CV"><label><input type="checkbox" id="only"> Chỉ CV có lỗi</label><div id="list"></div></nav>
-<section><h2>CV gốc</h2><div id="images"></div></section>
+<section><h2>CV gốc và bước đọc chữ</h2>
+  <div class="layers">
+    <label><input type="checkbox" data-layer="lines" checked> <span class="key" style="border-color:#1f9d46">dòng OCR</span></label>
+    <label><input type="checkbox" data-layer="regions" checked> <span class="key" style="border-color:#1f5fd6">vùng layout, số là thứ tự đọc</span></label>
+    <label><input type="checkbox" data-layer="loose" checked> <span class="key" style="border-color:#e07000">dòng ngoài vùng, nối tới chỗ được gắn</span></label>
+    <label><input type="checkbox" id="wide"> phóng to ảnh</label>
+  </div>
+  <div id="images"></div></section>
 <section><h2>Tầng A: text đã đọc</h2><pre id="text"></pre></section>
 <section><h2>Tầng B: JSON</h2><div id="errors" class="field"></div><div id="json"></div></section>
 <script>
@@ -110,6 +130,41 @@ function value(v, cls) {
   b.onclick = () => select(b, spans(v, cls ?? ""));
   return b;
 }
+
+// ---- the page images, with what OCR and layout found
+function svg(tag, attributes) {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attributes)) e.setAttribute(k, v);
+  return e;
+}
+const rect = ([l, t, r, b], cls) => svg("rect", { x: l, y: t, width: r - l, height: b - t, class: cls });
+const middle = ([l, t, r, b]) => [(l + r) / 2, (t + b) / 2];
+function pageImage({ src, ocr }, label) {
+  const box = make("div", "page"), im = make("img"); im.src = src; im.alt = label; box.append(im);
+  if (!ocr) return [make("div", "none", "Trang có sẵn chữ: lấy thẳng, không qua OCR và layout."), box];
+  const s = svg("svg", { viewBox: `0 0 ${ocr.size[0]} ${ocr.size[1]}` }), numbered = new Set();
+  const number = (n, [l, t]) => { const e = svg("text", { x: Math.max(4, l - 34), y: t + 22 }); e.textContent = n; s.append(e); numbered.add(n); };
+  for (const r of ocr.regions) s.append(rect(r.box, "region" + (r.group ? "" : " empty")));
+  for (const line of ocr.lines) {
+    const e = rect(line.box, "line" + (line.loose ? " loose" : "")), title = svg("title", {});
+    title.textContent = `OCR đọc: ${line.text}\nThứ tự đọc: ${line.group}`; e.append(title);
+    e.setAttribute("tabindex", 0); e.setAttribute("role", "button"); e.setAttribute("aria-label", line.text);
+    e.onclick = () => select(e, spans(line.text, ""));
+    e.onkeydown = k => { if (k.key === "Enter") e.onclick(); };
+    s.append(e);
+    if (!line.loose) continue;
+    const [x, y] = middle(line.box), far = o => Math.hypot(middle(o.box)[0] - x, (middle(o.box)[1] - y) * 4);
+    const home = ocr.lines.filter(o => o.group === line.group && !o.loose).sort((a, b) => far(a) - far(b))[0];
+    if (home) { const [x2, y2] = middle(home.box); s.append(svg("line", { x1: x, y1: y, x2, y2, class: "link" })); }
+  }
+  for (const r of ocr.regions) if (r.group && !numbered.has(r.group)) number(r.group, r.box);
+  for (const line of ocr.lines) if (!numbered.has(line.group)) number(line.group, line.box);
+  box.append(s);
+  const loose = ocr.lines.filter(l => l.loose).length;
+  return [make("div", "none", `${ocr.lines.length} dòng OCR, ${ocr.regions.length} vùng layout, ${loose} dòng ngoài vùng` + (ocr.angle ? `, đã xoay thẳng ${ocr.angle}°` : "")), box];
+}
+document.querySelectorAll("[data-layer]").forEach(c => c.onchange = () => $("images").classList.toggle("no-" + c.dataset.layer, !c.checked));
+$("wide").onchange = () => document.body.classList.toggle("wide", $("wide").checked);
 
 // ---- comparison with the labels; `description` is not compared
 const KEYS = { education: ["school", "degree", "field"], experience: ["company", "title", "start_date"], projects: ["name"], certifications: ["name"] };
@@ -195,7 +250,7 @@ function open(i) {
   current = i;
   const d = DATA[current];
   $("title").textContent = d.id; $("kind").textContent = d.kind + (d.gold ? "" : ", chưa gán nhãn");
-  $("images").replaceChildren(...d.images.map((src, n) => { const im = make("img"); im.src = src; im.alt = `${d.id}, trang ${n + 1}`; return im; }));
+  $("images").replaceChildren(...d.images.flatMap((page, n) => pageImage(page, `${d.id}, trang ${n + 1}`)));
   loadText(d.pages); render(d.resume, d.gold); listErrors();
   document.querySelectorAll("section").forEach(s => s.scrollTop = 0);
   showText(errors.flatMap(e => [...spans(e.pred, "wrong"), ...spans(e.gold, "right")]), false);
