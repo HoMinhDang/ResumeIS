@@ -49,7 +49,9 @@ Dev and test are scored separately. "Present" means December 2026. A technical f
 
 **Question answering.** *Correctness* is the share of answerable questions answered correctly, measured by (1) an **LLM judge**, which is the same model that answers, comparing the answer with the expected one, and (2) code, which compares numbers, dates, texts, and the set of people returned. *Citation accuracy* is the share of citations whose resume and page match labelled evidence and whose quote overlaps it or states the answer. *Citation recall* is the share of labelled evidence that is cited. *Correct refusal* is the share of unanswerable questions declined; *wrong refusal* is the share of answerable ones declined.
 
-**Validation of the judge.** `labels/judge_human.jsonl` holds 18 answers to dev questions for grading by hand: 8 from the system and 10 rewritten by Claude, some still correct and some wrong, because the system made no mistake on dev. **`TODO` Hand grades: 0 of 18 done, so the judge is not validated yet.**
+**Validation of the judge.** `labels/judge_human.jsonl` holds 18 answers to dev questions for grading by hand: 8 from the system and 10 rewritten by Claude, some still correct and some wrong, because the system made no mistake on dev. The author graded all 18; the judge agrees on **17 of 18 (0.944)**. It was never too lenient and once stricter than the author: in q045 the answer adds "Docker", which the resume lists but the job description does not name; the author accepts it, the judge does not.
+
+On the first pass the author graded 17 answers and the judge agreed on 15 (0.882). After seeing the two disagreements, the author corrected one grade (q001, a missed typo in an email address) and kept the other. The eighteenth (q003) was graded after its expected answer had been checked against the resume. The first figure is therefore the more independent one.
 
 ### 3.2 Results
 
@@ -138,7 +140,7 @@ Errors 1 to 5 and 8 start in OCR or reading order, before any LLM call.
 - **No camera photos.** Skew, blur and shadows are not measured.
 - **Synthetic, English-only resumes.** Many share templates and phrasing; real ones vary more.
 - **Labels drafted by AI,** and the questions not yet reviewed by a person. The assistant that helped write the prompts also drafted the test labels.
-- **The judge is the model it grades,** and is not validated by hand yet.
+- **The judge is the model it grades,** and was checked by one person on only 18 dev answers, 10 of them written for this check.
 - **Exact filters depend on clean OCR.** One misread letter can remove a person from a list or a count, or make a name unknown, and nothing warns the user.
 - **The test set is not fully independent.** Its text PDFs were used to choose how PDFs are read.
 - **It needs a computer that can run a 27B model,** or a hosted model, whose results may differ from those above.

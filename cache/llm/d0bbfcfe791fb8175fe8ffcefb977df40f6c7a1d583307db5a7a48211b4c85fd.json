@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"reason": "The system's answer includes Docker, which is not in the expected answer list, violating the rule that no other item may be given as part of the answer.", "correct": false}}

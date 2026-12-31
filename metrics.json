@@ -323,18 +323,20 @@
     }
   },
   "judge_validation": {
-    "n_graded_by_hand": 0,
-    "agreement": null,
+    "n_graded_by_hand": 18,
+    "agreement": 0.9444,
     "judge_too_lenient": 0,
-    "judge_too_strict": 0,
-    "disagreements": []
+    "judge_too_strict": 1,
+    "disagreements": [
+      "q045"
+    ]
   },
   "llm_usage_of_this_run": {
-    "cache_hits": 235,
-    "cache_misses": 20,
-    "calls": 20,
-    "completion_tokens": 640,
-    "prompt_tokens": 6452,
-    "seconds": 10.5
+    "cache_hits": 272,
+    "cache_misses": 1,
+    "calls": 1,
+    "completion_tokens": 37,
+    "prompt_tokens": 301,
+    "seconds": 0.6
   }
 }
