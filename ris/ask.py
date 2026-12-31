@@ -1,7 +1,8 @@
-"""Questions -> answers with citations. Basic RAG: one hybrid search with the question itself, then one
-call of the LLM, which answers from the passages that were found.
+"""Questions -> answers with citations. The LLM works as an agent: it picks a tool, reads what the
+tool returns, and repeats this a few times before it answers.
 
-Each passage gets a code (E1, E2, ...). The LLM cites these codes, and the code fills in resume and page and takes the
+The tools and the checks are plain code; only `scan` asks the LLM again. Whatever a tool shows gets
+a code (E1, E2, ...). The LLM cites these codes, and the code fills in resume and page and takes the
 quote from the page itself, so a citation cannot be invented.
 """
 import json
@@ -25,7 +26,7 @@ ROUNDS = 4  # LLM steps for one question; the last one has to be the answer
 MAX_SCANS = 2
 MAX_PEOPLE = 5  # for get_profile
 TOP_K = 5  # passages per named person
-TOP_K_ALL = 10  # passages that the LLM reads for one question
+TOP_K_ALL = 20  # passages when searching everyone
 MAX_CHARS = 24000  # about 6000 tokens; the most that one tool shows
 FIELDS = "skill language job current_job latest_job project education certification location text".split()
 SORT = ["most_years", "fewest_years", "earliest_start"]
@@ -266,7 +267,7 @@ class Corpus:
 # --- The agent ---
 
 class Agent:
-    """Answers one question with one search and one call of the LLM. The other tools are not used here."""
+    """Answers one question. `steps` keeps what happened."""
 
     def __init__(self, question, corpus, use_cache=True):
         self.question, self.corpus, self.use_cache = question, corpus, use_cache
@@ -275,12 +276,33 @@ class Agent:
 
     def run(self):
         """{answer, citations, answerable, resume_ids}. Raises LLMError."""
-        text = self._opening() + "\n\n" + self._search(self.question, None)
-        messages = [{"role": "system", "content": self._instructions()}, {"role": "user", "content": text}]
-        reply = llm.ask_json(messages, LAST_STEP, self.use_cache)
-        self.steps.append({"thought": reply["thought"], "action": reply["action"], "result": text})
-        self.reminded.add("citations")  # an answer without a confirmed citation is a refusal, not a new try
-        return self._check(reply["action"], last=True)[0]
+        messages = [{"role": "system", "content": self._instructions()}, {"role": "user", "content": self._opening()}]
+        done, last = set(), False
+        while True:
+            last = last or len(self.steps) >= ROUNDS - 1
+            reply = llm.ask_json(messages, LAST_STEP if last else STEP, self.use_cache)
+            action = reply["action"]
+            step = {"thought": reply["thought"], "action": action}
+            self.steps.append(step)
+            if action["tool"] == "answer":
+                result, objection = self._check(action, last)
+                if not objection:
+                    return result
+                text = objection
+            else:
+                key = json.dumps(action, sort_keys=True)
+                if key in done:
+                    last, text = True, "You already did exactly this. Answer now with the evidence you have."
+                else:
+                    done.add(key)
+                    text = getattr(self, "_" + action["tool"])(**{k: v for k, v in action.items() if k != "tool"})
+            step["result"] = text
+            if len(self.steps) >= ROUNDS - 1:
+                text += "\n\nThis was the last action. Your next step has to be the answer."
+            messages += [
+                {"role": "assistant", "content": json.dumps(reply, ensure_ascii=False)},
+                {"role": "user", "content": text},
+            ]
 
     def _instructions(self):
         values = {
