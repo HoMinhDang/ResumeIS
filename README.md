@@ -50,7 +50,7 @@ Tests: `python -m unittest discover -s tests`
 
 ## Versions in the report
 
-Each version has its own branch. One setup is enough for all of them.
+Each version has its own branch. One setup is enough for all of them. `main` has the same code as `final`.
 
 | Branch | Version | Section of [REPORT.md](REPORT.md) |
 |---|---|---|
