@@ -88,4 +88,4 @@ With a local model, the API cost is **USD 0**. Measured without cache, a resume 
 
 ## Folders
 
-`ris/` code and prompts, `data/` resumes, schema and job description, `labels/` labels and labelling rules, `cache/` page texts and LLM replies for the dataset, `docs/` figures of the report, the design of the baseline and its review (Vietnamese).
+`ris/` code and prompts, `data/` resumes, schema and job description, `labels/` labels and labelling rules, `cache/` page texts and LLM replies for the dataset, `docs/` figures of the report, the design of the baseline (Vietnamese).
