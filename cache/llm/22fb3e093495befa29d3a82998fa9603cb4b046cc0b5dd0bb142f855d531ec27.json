@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "The resume for Sofia Reyes lists her languages as English and Dutch.", "action": {"tool": "answer", "answer": "Sofia Reyes speaks English and Dutch.", "answerable": true, "resume_ids": ["resume_029"], "citations": [{"evidence": "E1", "quote": "English, Dutch"}]}}}

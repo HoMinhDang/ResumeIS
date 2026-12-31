@@ -47,12 +47,12 @@
           "fn": 1
         },
         "skills": {
-          "precision": 0.9544,
-          "recall": 0.9667,
-          "f1": 0.9605,
-          "tp": 377,
-          "fp": 18,
-          "fn": 13
+          "precision": 0.9793,
+          "recall": 0.9718,
+          "f1": 0.9755,
+          "tp": 379,
+          "fp": 8,
+          "fn": 11
         },
         "projects": {
           "precision": 1.0,
@@ -72,32 +72,32 @@
         }
       },
       "micro": {
-        "precision": 0.9803,
-        "recall": 0.9877,
-        "f1": 0.984,
-        "tp": 1445,
-        "fp": 29,
-        "fn": 18
+        "precision": 0.987,
+        "recall": 0.9891,
+        "f1": 0.9881,
+        "tp": 1447,
+        "fp": 19,
+        "fn": 16
       },
-      "macro_f1": 0.983,
+      "macro_f1": 0.9849,
       "micro_by_input_type": {
         "image": {
           "n_resumes": 13,
-          "precision": 0.9705,
-          "recall": 0.9801,
-          "f1": 0.9753,
-          "tp": 395,
-          "fp": 12,
-          "fn": 8
+          "precision": 0.9801,
+          "recall": 0.9777,
+          "f1": 0.9789,
+          "tp": 394,
+          "fp": 8,
+          "fn": 9
         },
         "scanned_pdf": {
           "n_resumes": 13,
-          "precision": 0.968,
-          "recall": 0.981,
-          "f1": 0.9745,
-          "tp": 515,
-          "fp": 17,
-          "fn": 10
+          "precision": 0.9792,
+          "recall": 0.9867,
+          "f1": 0.9829,
+          "tp": 518,
+          "fp": 11,
+          "fn": 7
         },
         "text_pdf": {
           "n_resumes": 14,
@@ -112,12 +112,12 @@
       "micro_by_layout": {
         "designed": {
           "n_resumes": 13,
-          "precision": 0.9868,
-          "recall": 0.989,
-          "f1": 0.9879,
-          "tp": 450,
-          "fp": 6,
-          "fn": 5
+          "precision": 0.9934,
+          "recall": 0.9912,
+          "f1": 0.9923,
+          "tp": 451,
+          "fp": 3,
+          "fn": 4
         },
         "multi-column": {
           "n_resumes": 14,
@@ -130,36 +130,36 @@
         },
         "single-column": {
           "n_resumes": 13,
-          "precision": 0.9708,
-          "recall": 0.9886,
-          "f1": 0.9796,
-          "tp": 432,
-          "fp": 13,
-          "fn": 5
+          "precision": 0.9863,
+          "recall": 0.9908,
+          "f1": 0.9886,
+          "tp": 433,
+          "fp": 6,
+          "fn": 4
         }
       }
     },
     "retrieval": {
       "n_questions": 20,
-      "recall@1": 0.5535,
-      "recall@3": 0.6911,
-      "recall@5": 0.8212,
-      "recall@10": 0.8401,
-      "mrr": 0.8876
+      "recall@1": 0.5368,
+      "recall@3": 0.6859,
+      "recall@5": 0.8046,
+      "recall@10": 0.8348,
+      "mrr": 0.8601
     },
     "qa": {
       "n_answerable": 20,
       "n_unanswerable": 10,
       "n_errors": 0,
       "n_judge_failures": 0,
-      "correctness_judge": 0.7,
+      "correctness_judge": 0.75,
       "correctness_code": 0.65,
-      "citation_accuracy": 1.0,
-      "n_citations": 38,
-      "citation_recall": 0.6667,
+      "citation_accuracy": 0.9714,
+      "n_citations": 35,
+      "citation_recall": 0.5652,
       "n_evidence": 69,
       "correct_refusal_rate": 1.0,
-      "wrong_refusal_rate": 0.15
+      "wrong_refusal_rate": 0.2
     }
   },
   "test": {
@@ -302,10 +302,10 @@
     "retrieval": {
       "n_questions": 20,
       "recall@1": 0.4222,
-      "recall@3": 0.5905,
-      "recall@5": 0.6933,
+      "recall@3": 0.6083,
+      "recall@5": 0.6766,
       "recall@10": 0.8893,
-      "mrr": 0.8151
+      "mrr": 0.8071
     },
     "qa": {
       "n_answerable": 20,
@@ -314,12 +314,12 @@
       "n_judge_failures": 0,
       "correctness_judge": 0.75,
       "correctness_code": 0.7,
-      "citation_accuracy": 1.0,
-      "n_citations": 41,
-      "citation_recall": 0.7833,
+      "citation_accuracy": 0.9762,
+      "n_citations": 42,
+      "citation_recall": 0.7667,
       "n_evidence": 60,
       "correct_refusal_rate": 1.0,
-      "wrong_refusal_rate": 0.15
+      "wrong_refusal_rate": 0.1
     }
   },
   "judge_validation": {
@@ -332,11 +332,11 @@
     ]
   },
   "llm_usage_of_this_run": {
-    "cache_hits": 126,
-    "cache_misses": 86,
-    "calls": 86,
-    "completion_tokens": 12072,
-    "prompt_tokens": 134512,
-    "seconds": 122.0
+    "cache_hits": 145,
+    "cache_misses": 67,
+    "calls": 67,
+    "completion_tokens": 10726,
+    "prompt_tokens": 120796,
+    "seconds": 125.1
   }
 }

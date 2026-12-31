@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "The provided passages for Adrian Cole's resume do not contain any information regarding his expected salary.", "action": {"tool": "answer", "answer": "The resume does not state what salary Adrian Cole expects.", "answerable": false, "resume_ids": [], "citations": []}}}

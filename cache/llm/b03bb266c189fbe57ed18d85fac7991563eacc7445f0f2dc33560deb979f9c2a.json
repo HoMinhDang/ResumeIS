@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "The evidence lists the certification name and date but does not specify the issuing organization.", "action": {"tool": "answer", "answer": "The resume does not state which organisation issued Heloise Bramwell's Professional Scrum Developer certificate.", "answerable": false, "resume_ids": [], "citations": []}}}
