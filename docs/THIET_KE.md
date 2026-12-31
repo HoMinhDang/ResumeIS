@@ -2,7 +2,7 @@
 
 Tài liệu này mô tả bản **baseline**, đúng với code ở nhánh `baseline`. Hai cải tiến sau đó (đọc bảng theo cột, agent) nằm ở mục 6 của `REPORT.md`.
 
-Bản nháp ban đầu đã qua 2 vòng phản biện, xem `Bien_ban_phan_bien.md`. Mỗi quyết định có mã `D..` như trong biên bản; mã nào không còn ở đây là phần đã bỏ hoặc đã đổi khi làm.
+Mỗi quyết định có mã `D..` để tham chiếu; mã nào không còn ở đây là phần đã bỏ hoặc đã đổi khi làm.
 
 ## 1. Tổng quan
 
