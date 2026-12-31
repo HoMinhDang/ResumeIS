@@ -7,6 +7,7 @@ import hashlib
 import json
 import logging
 import math
+import re
 import statistics
 import sys
 from collections import Counter
@@ -20,7 +21,7 @@ from PIL import Image, ImageOps
 
 from .config import CACHE
 
-VERSION = 2  # raise it when the output of this module changes, so cached pages are redone
+VERSION = 3  # raise it when the output of this module changes, so cached pages are redone
 MIN_TEXT = 50  # a PDF page with fewer characters than this is treated as a scan
 DPI = 200
 NEAR_ROW = 1.2  # how far, in line heights, a line outside every region may be from the row it belongs to
@@ -130,7 +131,7 @@ def _engines():
 
 
 def ocr_lines(image):
-    """(angle, lines, regions). A line is (left, top, right, bottom, text); a region is a box of the layout model.
+    """(angle, lines, regions). A line is (left, top, right, bottom, text); a region is (left, top, right, bottom, label).
 
     Positions refer to `straighten(image, angle)`; the angle is 0 for a page that is straight enough.
     """
@@ -152,7 +153,8 @@ def ocr_lines(image):
         if text.strip() and text.strip().lower() not in WATERMARKS:
             (left, top), (right, bottom) = box.min(axis=0), box.max(axis=0)
             lines.append((float(left), float(top), float(right), float(bottom), text.strip()))
-    return angle, lines, [tuple(map(float, box)) for box in layout(pixels).boxes or []]
+    found = layout(pixels)
+    return angle, lines, [(*map(float, box), label) for box, label in zip(found.boxes or [], found.class_names or [])]
 
 
 def straighten(image, angle):
@@ -171,13 +173,23 @@ def _skew(boxes):
 
 def order_lines(lines, regions):
     """Join OCR lines (left, top, right, bottom, text) following `regions` in reading order."""
-    return "\n".join(row for group in group_lines(lines, regions) for row in _rows(group))
+    text = []
+    for group in group_lines(lines, regions):
+        table = [line for line in group if (i := region_of(line, regions)) is not None and regions[i][4:] == ("table",)]
+        columns = _table_rows(table)
+        if columns:  # the other lines of the group are not in the table, but above or below it
+            top = min(line[1] for line in table)
+            above, below = ([o for o in group if o not in table and (o[1] < top) == side] for side in (True, False))
+            text += _rows(above) + columns + _rows(below)
+        else:
+            text += _rows(group)
+    return "\n".join(text)
 
 
 def region_of(line, regions):
     """The number of the smallest region that has the middle of the line, or None."""
     x, y = (line[0] + line[2]) / 2, (line[1] + line[3]) / 2
-    inside = [i for i, (l, t, r, b) in enumerate(regions) if l <= x <= r and t <= y <= b]
+    inside = [i for i, (l, t, r, b, *_) in enumerate(regions) if l <= x <= r and t <= y <= b]
     size = lambda i: (regions[i][2] - regions[i][0]) * (regions[i][3] - regions[i][1])
     return min(inside, key=size, default=None)
 
@@ -234,3 +246,36 @@ def _rows(lines):
         else:
             rows.append([line])
     return [" ".join(line[4] for line in sorted(row)) for row in rows]
+
+
+def _table_rows(lines):
+    """One row of text for each column of a table, such as "Analysis: FEA, Thermal analysis" or "Jira | Docker", or [].
+
+    Only for tables with 3 or more columns of at least 2 lines. The layout model also calls an entry with its
+    date on the right a table; that one has 2 columns and is read across, like ordinary text.
+    """
+    columns = []
+    for line in sorted(lines):
+        if columns and line[0] < max(other[2] for other in columns[-1]):
+            columns[-1].append(line)
+        else:
+            columns.append([line])
+    if len(columns) < 3 or min(map(len, columns)) < 2:
+        return []
+    return [_join_column(sorted(column, key=lambda line: line[1])) for column in columns]
+
+
+def _join_column(lines):
+    """A list with commas goes on in the next line; without commas, each line is a cell of its own."""
+    cells = []
+    for *_, text in lines:
+        if cells and _is_list(cells[-1]):
+            cells[-1] += " " + text
+        else:
+            cells.append(text)
+    has_heading = len(cells) == 2 and _is_list(cells[1])
+    return (": " if has_heading else " | ").join(cells)
+
+
+def _is_list(text):
+    return "," in re.sub(r"\(.*?\)", "", text)  # not the comma in "CI/CD (Gitlab, Jenkins)"
