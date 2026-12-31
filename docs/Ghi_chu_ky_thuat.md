@@ -102,7 +102,7 @@ Xem từng lỗi: `python scripts/view_extract.py`, rồi mở `.store/view.html
 
 Dùng cho mục "Improvement experiments (Task 2)" và "Error analysis" của `REPORT.md`.
 
-**Trạng thái:** đã xong và đang dùng (`VERSION = 3`); đã đọc lại 50 CV, chạy `eval` trên dev và test, và đưa vào `REPORT.md` mục 4.
+**Trạng thái: đã thử và đã gỡ (31/12/2026).** Bản nộp dùng cách xếp dòng cũ (`VERSION = 2`). Code của luật (hàm `_cut`), cache và số liệu của lần thử nằm ở commit `8581797`.
 
 ### Vấn đề
 - `resume_019` (scan): phần Skills có 3 cột, nhưng PP-DocLayoutV3 trả về một vùng duy nhất. Code cũ nối các dòng cùng hàng, nên "Design for / manufacture" thành "Design for FEA". Kỹ năng đúng 7/9, thừa 5.
@@ -122,7 +122,7 @@ XY-cut đệ quy trên các dòng OCR **trong từng nhóm** (vùng layout và c
 ### Kết quả trên 40 CV dev
 F1, trong ngoặc là đúng/thừa/thiếu. Cùng OCR, cùng prompt, cùng LLM; chỉ đổi cách xếp dòng.
 
-| Trường | Bản cũ | A. Từ 3 cột, mỗi cột từ 2 dòng | B. So khoảng cách (đang dùng) |
+| Trường | Bản cũ | A. Từ 3 cột, mỗi cột từ 2 dòng | B. So khoảng cách |
 |---|---|---|---|
 | Skills | 0,960 (377/18/13) | **0,977** (380/8/10) | 0,973 (380/11/10) |
 | Experience | 0,998 (519/1/1) | 0,998 (519/1/1) | **1,000** (520/0/0) |
@@ -138,7 +138,7 @@ Name, email, phone, projects không đổi. Thời gian xếp dòng: 0,28 → 0,
 - **Xấu đi:** lỗi nằm ở bước LLM hiểu text mới.
   - `resume_048`: tên nhóm ("Learning design", "Production", "Research") bị tính là kỹ năng.
   - `resume_024`, `resume_044`: dòng phụ dưới chứng chỉ bị tính là chứng chỉ riêng; ở `resume_044` nó còn lấy mất ngày.
-- **Vì sao chọn B dù A cao hơn 0,001:** chênh lệch quá nhỏ để kết luận. B xử lý được cả bảng 2 cột và ngày bị ngắt dòng ("Jun 2021 - Aug" / "2022"), và không cần quy định số cột.
+- **Vì sao thử tiếp B chứ không phải A, dù A cao hơn 0,001:** chênh lệch quá nhỏ để kết luận. B xử lý được cả bảng 2 cột và ngày bị ngắt dòng ("Jun 2021 - Aug" / "2022"), và không cần quy định số cột.
 
 ### Giới hạn phải nêu trong report
 - Đây là heuristic. Ngưỡng 0,4 và các điều kiện được chọn sau khi xem chính nhóm dev, nên mức tăng trên CV mới có thể thấp hơn.
@@ -154,10 +154,10 @@ Name, email, phone, projects không đổi. Thời gian xếp dòng: 0,28 → 0,
 | Độ chính xác trích dẫn | 0,965 | 0,923 | 0,789 | 0,696 |
 | Trả lời đúng (LLM judge) | 20/20 | 20/20 | 19/20 | 19/20 |
 
-- **Kết luận: sửa đúng một lỗi đọc, nhưng không chứng minh được là tốt hơn về tổng thể.** Vẫn giữ, vì chữ bị trộn cột là sai cho mọi bước sau.
+- **Kết luận: sửa đúng một lỗi đọc, nhưng không chứng minh được là tốt hơn về tổng thể.** Đã gỡ: trên dev chỉ đúng thêm 3 và bớt thừa 6 giá trị, trong khi tìm kiếm và trích dẫn giảm; test cũng không tốt hơn. `resume_019` vì vậy vẫn còn lỗi trộn cột.
 - Trích dẫn giảm chủ yếu vì ngày nay nằm ở dòng riêng: một trích dẫn bị tách thành hai, một nửa đứng riêng thì không chứng minh được gì.
 - F1 test giảm do một CV (`resume_031`: năm dính vào tên dự án). Các dòng của dự án không đổi; LLM trả lời khác vì phần khác của trang đổi.
-- Test đã được chấm hai lần. Không chỉnh gì theo kết quả test.
+- Test đã được chấm hai lần: bản nộp và bản có luật này. Quyết định gỡ được đưa ra sau khi thấy cả số dev lẫn test.
 
 ## 8. Thử nghiệm: tắt bước xác định chiều chữ (31/12/2026, không dùng)
 

@@ -39,20 +39,20 @@
           "fn": 2
         },
         "experience": {
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 520,
-          "fp": 0,
-          "fn": 0
+          "precision": 0.9981,
+          "recall": 0.9981,
+          "f1": 0.9981,
+          "tp": 519,
+          "fp": 1,
+          "fn": 1
         },
         "skills": {
-          "precision": 0.9719,
-          "recall": 0.9744,
-          "f1": 0.9731,
-          "tp": 380,
-          "fp": 11,
-          "fn": 10
+          "precision": 0.9544,
+          "recall": 0.9667,
+          "f1": 0.9605,
+          "tp": 377,
+          "fp": 18,
+          "fn": 13
         },
         "projects": {
           "precision": 1.0,
@@ -63,41 +63,41 @@
           "fn": 0
         },
         "certifications": {
-          "precision": 0.9048,
-          "recall": 0.987,
-          "f1": 0.9441,
-          "tp": 76,
-          "fp": 8,
-          "fn": 1
+          "precision": 0.9277,
+          "recall": 1.0,
+          "f1": 0.9625,
+          "tp": 77,
+          "fp": 6,
+          "fn": 0
         }
       },
       "micro": {
-        "precision": 0.9844,
-        "recall": 0.9897,
-        "f1": 0.987,
-        "tp": 1448,
-        "fp": 23,
-        "fn": 15
+        "precision": 0.9803,
+        "recall": 0.9877,
+        "f1": 0.984,
+        "tp": 1445,
+        "fp": 29,
+        "fn": 18
       },
-      "macro_f1": 0.9826,
+      "macro_f1": 0.983,
       "micro_by_input_type": {
         "image": {
           "n_resumes": 13,
-          "precision": 0.9704,
-          "recall": 0.9777,
-          "f1": 0.974,
-          "tp": 394,
+          "precision": 0.9705,
+          "recall": 0.9801,
+          "f1": 0.9753,
+          "tp": 395,
           "fp": 12,
-          "fn": 9
+          "fn": 8
         },
         "scanned_pdf": {
           "n_resumes": 13,
-          "precision": 0.9792,
-          "recall": 0.9886,
-          "f1": 0.9839,
-          "tp": 519,
-          "fp": 11,
-          "fn": 6
+          "precision": 0.968,
+          "recall": 0.981,
+          "f1": 0.9745,
+          "tp": 515,
+          "fp": 17,
+          "fn": 10
         },
         "text_pdf": {
           "n_resumes": 14,
@@ -112,40 +112,40 @@
       "micro_by_layout": {
         "designed": {
           "n_resumes": 13,
-          "precision": 0.989,
-          "recall": 0.9912,
-          "f1": 0.9901,
-          "tp": 451,
-          "fp": 5,
-          "fn": 4
+          "precision": 0.9868,
+          "recall": 0.989,
+          "f1": 0.9879,
+          "tp": 450,
+          "fp": 6,
+          "fn": 5
         },
         "multi-column": {
           "n_resumes": 14,
-          "precision": 0.9808,
+          "precision": 0.9825,
           "recall": 0.986,
-          "f1": 0.9834,
+          "f1": 0.9843,
           "tp": 563,
-          "fp": 11,
+          "fp": 10,
           "fn": 8
         },
         "single-column": {
           "n_resumes": 13,
-          "precision": 0.9841,
-          "recall": 0.9931,
-          "f1": 0.9886,
-          "tp": 434,
-          "fp": 7,
-          "fn": 3
+          "precision": 0.9708,
+          "recall": 0.9886,
+          "f1": 0.9796,
+          "tp": 432,
+          "fp": 13,
+          "fn": 5
         }
       }
     },
     "retrieval": {
       "n_questions": 20,
       "recall@1": 0.5535,
-      "recall@3": 0.6806,
-      "recall@5": 0.7618,
-      "recall@10": 0.8234,
-      "mrr": 0.8673
+      "recall@3": 0.6911,
+      "recall@5": 0.8212,
+      "recall@10": 0.8401,
+      "mrr": 0.8876
     },
     "qa": {
       "n_answerable": 20,
@@ -154,9 +154,9 @@
       "n_judge_failures": 0,
       "correctness_judge": 1.0,
       "correctness_code": 0.9,
-      "citation_accuracy": 0.9231,
-      "n_citations": 65,
-      "citation_recall": 0.9275,
+      "citation_accuracy": 0.9649,
+      "n_citations": 57,
+      "citation_recall": 0.942,
       "n_evidence": 69,
       "correct_refusal_rate": 1.0,
       "wrong_refusal_rate": 0.0
@@ -215,12 +215,12 @@
           "fn": 2
         },
         "projects": {
-          "precision": 0.9412,
-          "recall": 0.9412,
-          "f1": 0.9412,
-          "tp": 32,
-          "fp": 2,
-          "fn": 2
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 34,
+          "fp": 0,
+          "fn": 0
         },
         "certifications": {
           "precision": 0.6842,
@@ -232,14 +232,14 @@
         }
       },
       "micro": {
-        "precision": 0.9745,
-        "recall": 0.972,
-        "f1": 0.9732,
-        "tp": 382,
-        "fp": 10,
-        "fn": 11
+        "precision": 0.9796,
+        "recall": 0.9771,
+        "f1": 0.9783,
+        "tp": 384,
+        "fp": 8,
+        "fn": 9
       },
-      "macro_f1": 0.9419,
+      "macro_f1": 0.9492,
       "micro_by_input_type": {
         "image": {
           "n_resumes": 3,
@@ -252,12 +252,12 @@
         },
         "scanned_pdf": {
           "n_resumes": 4,
-          "precision": 0.9818,
-          "recall": 0.9818,
-          "f1": 0.9818,
-          "tp": 162,
-          "fp": 3,
-          "fn": 3
+          "precision": 0.9939,
+          "recall": 0.9939,
+          "f1": 0.9939,
+          "tp": 164,
+          "fp": 1,
+          "fn": 1
         },
         "text_pdf": {
           "n_resumes": 3,
@@ -272,12 +272,12 @@
       "micro_by_layout": {
         "designed": {
           "n_resumes": 3,
-          "precision": 0.9496,
-          "recall": 0.9496,
-          "f1": 0.9496,
-          "tp": 113,
-          "fp": 6,
-          "fn": 6
+          "precision": 0.9664,
+          "recall": 0.9664,
+          "f1": 0.9664,
+          "tp": 115,
+          "fp": 4,
+          "fn": 4
         },
         "multi-column": {
           "n_resumes": 3,
@@ -301,11 +301,11 @@
     },
     "retrieval": {
       "n_questions": 20,
-      "recall@1": 0.3306,
-      "recall@3": 0.5333,
-      "recall@5": 0.7016,
-      "recall@10": 0.8393,
-      "mrr": 0.7375
+      "recall@1": 0.4222,
+      "recall@3": 0.5905,
+      "recall@5": 0.6933,
+      "recall@10": 0.8893,
+      "mrr": 0.8151
     },
     "qa": {
       "n_answerable": 20,
@@ -314,8 +314,8 @@
       "n_judge_failures": 0,
       "correctness_judge": 0.95,
       "correctness_code": 0.9,
-      "citation_accuracy": 0.6957,
-      "n_citations": 69,
+      "citation_accuracy": 0.7895,
+      "n_citations": 57,
       "citation_recall": 0.8,
       "n_evidence": 60,
       "correct_refusal_rate": 1.0,
@@ -330,11 +330,11 @@
     "disagreements": []
   },
   "llm_usage_of_this_run": {
-    "cache_hits": 218,
-    "cache_misses": 36,
-    "calls": 36,
-    "completion_tokens": 5314,
-    "prompt_tokens": 111343,
-    "seconds": 58.8
+    "cache_hits": 235,
+    "cache_misses": 20,
+    "calls": 20,
+    "completion_tokens": 640,
+    "prompt_tokens": 6452,
+    "seconds": 10.5
   }
 }

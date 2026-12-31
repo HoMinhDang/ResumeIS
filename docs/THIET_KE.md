@@ -69,7 +69,7 @@ ResumeIS/
   - Giới hạn: PDF lạ có thể có thứ tự lưu xấu; thử thêm vài PDF từ Word/Canva nếu có, và ghi vào phân tích lỗi.
 - **D7.** Scan/ảnh: sửa hướng EXIF → chỉnh thẳng → RapidOCR → xếp thứ tự bằng PP-DocLayoutV3 (gán từng dòng vào vùng layout). Ảnh là trang 1.
 - **D7a.** Lỗi đã biết của D7: ngày/bằng cấp căn lề phải bị tách khỏi mục, cả ở CV một cột. Khi làm, đo thêm "tỷ lệ ngày còn cạnh nhãn" trên bản OCR của 17 PDF text (có cả một cột), và thử ghép ngày về dòng cùng hàng bên trái. Chỉ làm chiều 31/12 nếu nhóm dev cho thấy lỗi này trên scan thật, tối đa 2 giờ; không cải thiện được thì giữ D7 và đưa vào phân tích lỗi.
-- **D7b.** (31/12) Trong mỗi nhóm dòng, khe giữa hai cột rộng hơn khe giữa hai hàng thì đọc từng cột (XY-cut, hàm `_cut`). Lý do, số trước/sau và giới hạn: `Ghi_chu_ky_thuat.md` mục 7. Chỉ áp dụng cho trang OCR; PDF có text vẫn theo D6.
+- **D7b.** (31/12) Đã thử đọc từng cột khi khe giữa hai cột rộng hơn khe giữa hai hàng (XY-cut), rồi gỡ vì không tốt hơn về tổng thể. Số trước/sau: `Ghi_chu_ky_thuat.md` mục 7.
 - **D8.** Text theo trang lưu ở `cache/pages/<sha256>.json`. `extract` cập nhật `.store/manifest.json`: `resume_id → {sha256, đường dẫn gốc, số trang}`, trùng `resume_id` thì lần mới nhất thắng. Nhờ đó nhánh JSON của D15 tìm được trang.
 - **D9.** `resume_id` = tên file bỏ đuôi. Nếu trùng tên trong cùng lần chạy thì thêm đuôi file (`cv_pdf`, `cv_png`), nếu vẫn trùng thì thêm thư mục cha.
 
