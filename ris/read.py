@@ -20,10 +20,11 @@ from PIL import Image, ImageOps
 
 from .config import CACHE
 
-VERSION = 2  # raise it when the output of this module changes, so cached pages are redone
+VERSION = 3  # raise it when the output of this module changes, so cached pages are redone
 MIN_TEXT = 50  # a PDF page with fewer characters than this is treated as a scan
 DPI = 200
 NEAR_ROW = 1.2  # how far, in line heights, a line outside every region may be from the row it belongs to
+BLANK = 0.4  # an empty band this high, in line heights, separates two blocks of text
 MIN_COLUMN = 8  # a region at least this many line heights wide is a text column, not a lone date
 WATERMARKS = {"camscanner", "scanned with camscanner", "scanned by camscanner"}
 
@@ -171,7 +172,7 @@ def _skew(boxes):
 
 def order_lines(lines, regions):
     """Join OCR lines (left, top, right, bottom, text) following `regions` in reading order."""
-    return "\n".join(row for group in group_lines(lines, regions) for row in _rows(group))
+    return "\n".join(row for group in group_lines(lines, regions) if group for row in _cut(group))
 
 
 def region_of(line, regions):
@@ -222,6 +223,38 @@ def _home_group(line, groups, look_left):
                 above.append((top - other[1], abs(left - other[0]), i))
     nearest = look_left and beside or above
     return min(nearest)[2] if nearest else None
+
+
+def _cut(lines):
+    """The rows of a group, column by column where it has columns (recursive XY-cut).
+
+    The lines are split at the widest empty band and each part is split again. A band between two
+    columns counts when it is wider than any band between rows and the lines of each column follow
+    each other closely. Dates on the right of several entries do not, so they stay in their rows.
+    """
+    rows = _rows(lines)
+    if len(rows) < 2:
+        return rows
+    blank = BLANK * statistics.median(line[3] - line[1] for line in lines)
+    row_gap, y = _widest_gap(lines, 1, 3)
+    column_gap, x = _widest_gap(lines, 0, 2)
+    if column_gap > row_gap and row_gap < blank:
+        columns = [line for line in lines if line[0] < x], [line for line in lines if line[0] >= x]
+        if all(_widest_gap(column, 1, 3)[0] < blank for column in columns):
+            return _cut(columns[0]) + _cut(columns[1])
+    if row_gap > 0:
+        return _cut([line for line in lines if line[1] < y]) + _cut([line for line in lines if line[1] >= y])
+    return rows
+
+
+def _widest_gap(lines, start, end):
+    """(size, where it ends) of the widest band that no line touches; the size is 0 if there is none."""
+    lines = sorted(lines, key=lambda line: line[start])
+    reach, widest = lines[0][end], (0, None)
+    for line in lines[1:]:
+        widest = max(widest, (line[start] - reach, line[start]), key=lambda gap: gap[0])
+        reach = max(reach, line[end])
+    return widest
 
 
 def _rows(lines):

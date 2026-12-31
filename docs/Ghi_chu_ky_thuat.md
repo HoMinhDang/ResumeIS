@@ -97,3 +97,78 @@ Số này từ script chấm tạm, quy tắc được chỉnh trên chính 40 C
 - [ ] **Tên dài hai dòng bị ngày chen giữa**, 1 chỗ (`024`), do quy tắc mới gây ra: "Brightwater Ledger Mar 2024 - / Systems Present".
 
 Xem từng lỗi: `python scripts/view_extract.py`, rồi mở `.store/view.html`.
+
+## 7. Thử nghiệm: đọc theo cột bằng cách so khoảng cách (31/12/2026)
+
+Dùng cho mục "Improvement experiments (Task 2)" và "Error analysis" của `REPORT.md`.
+
+**Trạng thái:** đã xong và đang dùng (`VERSION = 3`); đã đọc lại 50 CV, chạy `eval` trên dev và test, và đưa vào `REPORT.md` mục 4.
+
+### Vấn đề
+- `resume_019` (scan): phần Skills có 3 cột, nhưng PP-DocLayoutV3 trả về một vùng duy nhất. Code cũ nối các dòng cùng hàng, nên "Design for / manufacture" thành "Design for FEA". Kỹ năng đúng 7/9, thừa 5.
+- Model nhận vùng này là `table` (điểm 0,74). Code chỉ dùng toạ độ của vùng, không dùng nhãn.
+- Chỉnh tham số không sửa được:
+  - `conf_thresh` 0,5 → 0,2: vẫn một vùng. Khung của từng ô chỉ có điểm khoảng 0,03–0,10. Từ 0,1 trở xuống: mất luôn vùng này.
+  - `iou_thresh`: `rapid_layout` nhận tham số nhưng không dùng với model này (NMS cố định 0,6 / 0,98).
+
+### Cách sửa
+XY-cut đệ quy trên các dòng OCR **trong từng nhóm** (vùng layout và các dòng lẻ gắn vào nó):
+1. Khe giữa hai hàng ≥ 0,4 chiều cao dòng: tách thành hai khối.
+2. Nếu không, khe giữa hai cột rộng hơn khe giữa hai hàng, và dòng trong mỗi cột nằm sát nhau: đọc từng cột.
+3. Còn lại: tách theo hàng, để ngày ở cạnh mục của nó.
+
+Điều kiện "dòng trong cột nằm sát nhau" được thêm vì bản đầu dồn ngày của nhiều bằng cấp xuống cuối (`resume_023`, `resume_026`, trang 2).
+
+### Kết quả trên 40 CV dev
+F1, trong ngoặc là đúng/thừa/thiếu. Cùng OCR, cùng prompt, cùng LLM; chỉ đổi cách xếp dòng.
+
+| Trường | Bản cũ | A. Từ 3 cột, mỗi cột từ 2 dòng | B. So khoảng cách (đang dùng) |
+|---|---|---|---|
+| Skills | 0,960 (377/18/13) | **0,977** (380/8/10) | 0,973 (380/11/10) |
+| Experience | 0,998 (519/1/1) | 0,998 (519/1/1) | **1,000** (520/0/0) |
+| Certifications | **0,963** (77/6/0) | **0,963** (77/6/0) | 0,944 (76/8/1) |
+| Education | 0,993 (293/2/2) | 0,993 (293/2/2) | 0,993 (293/2/2) |
+| **Micro** | 0,984 (1445/29/18) | **0,988** (1448/19/15) | 0,987 (1448/23/15) |
+| Số CV đổi text | – | 6 | 22 |
+
+Name, email, phone, projects không đổi. Thời gian xếp dòng: 0,28 → 0,43 ms/trang (B), không đáng kể so với OCR khoảng 2,5 giây/trang. Không thêm lần gọi LLM hay model nào.
+
+### Vì sao tốt lên, vì sao chưa
+- **Tốt lên:** `resume_019` đúng 9/9 kỹ năng, còn thừa 1. `resume_033`, `resume_049`, `resume_035` bớt kỹ năng thừa. `resume_024` lấy đủ tên công ty "Brightwater Ledger Systems", vì ngày không còn chen vào giữa tên bị xuống dòng.
+- **Xấu đi:** lỗi nằm ở bước LLM hiểu text mới.
+  - `resume_048`: tên nhóm ("Learning design", "Production", "Research") bị tính là kỹ năng.
+  - `resume_024`, `resume_044`: dòng phụ dưới chứng chỉ bị tính là chứng chỉ riêng; ở `resume_044` nó còn lấy mất ngày.
+- **Vì sao chọn B dù A cao hơn 0,001:** chênh lệch quá nhỏ để kết luận. B xử lý được cả bảng 2 cột và ngày bị ngắt dòng ("Jun 2021 - Aug" / "2022"), và không cần quy định số cột.
+
+### Giới hạn phải nêu trong report
+- Đây là heuristic. Ngưỡng 0,4 và các điều kiện được chọn sau khi xem chính nhóm dev, nên mức tăng trên CV mới có thể thấp hơn.
+- Bảng "công ty | chức danh | ngày" có các hàng sát nhau có thể bị đọc theo cột, làm mất liên hệ giữa các ô. Dev không có CV nào như vậy.
+- Text đổi thì chunk cũng đổi: phải đo lại cả Recall/MRR và QA, không chỉ extraction.
+
+### Kết quả cuối, gồm cả test
+| | Dev trước | Dev sau | Test trước | Test sau |
+|---|---|---|---|---|
+| Micro F1 | 0,984 | 0,987 | 0,978 | 0,973 |
+| MRR | 0,888 | 0,867 | 0,815 | 0,738 |
+| Recall@5 | 0,821 | 0,762 | 0,693 | 0,702 |
+| Độ chính xác trích dẫn | 0,965 | 0,923 | 0,789 | 0,696 |
+| Trả lời đúng (LLM judge) | 20/20 | 20/20 | 19/20 | 19/20 |
+
+- **Kết luận: sửa đúng một lỗi đọc, nhưng không chứng minh được là tốt hơn về tổng thể.** Vẫn giữ, vì chữ bị trộn cột là sai cho mọi bước sau.
+- Trích dẫn giảm chủ yếu vì ngày nay nằm ở dòng riêng: một trích dẫn bị tách thành hai, một nửa đứng riêng thì không chứng minh được gì.
+- F1 test giảm do một CV (`resume_031`: năm dính vào tên dự án). Các dòng của dự án không đổi; LLM trả lời khác vì phần khác của trang đổi.
+- Test đã được chấm hai lần. Không chỉnh gì theo kết quả test.
+
+## 8. Thử nghiệm: tắt bước xác định chiều chữ (31/12/2026, không dùng)
+
+RapidOCR kiểm tra từng dòng xem có bị ngược không, và lật nhầm các từ ngắn ("Sql" → "IbS"). Tắt bước này (`use_cls=False`), 40 CV dev, so với cùng bản gốc như mục 7:
+
+| | Có bước này | Tắt |
+|---|---|---|
+| Micro F1 | 0,984 (1445/29/18) | 0,988 (1453/24/10) |
+| Skills | 0,961 | 0,973 |
+| Education | 0,993 | 1,000 |
+| Certifications | 0,963 | 0,957 |
+| OCR, giây/trang (3 ảnh) | 2,51 | 2,43 |
+
+Không dùng vì trang scan ngược 180° sẽ bị đọc ngược thứ tự. Muốn dùng phải kiểm tra chiều của cả trang trước; chưa làm. Chưa đo tìm kiếm, QA và nhóm test.
