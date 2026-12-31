@@ -152,14 +152,14 @@
       "n_unanswerable": 10,
       "n_errors": 0,
       "n_judge_failures": 0,
-      "correctness_judge": 1.0,
-      "correctness_code": 0.9,
+      "correctness_judge": 0.7,
+      "correctness_code": 0.65,
       "citation_accuracy": 1.0,
-      "n_citations": 51,
-      "citation_recall": 0.942,
+      "n_citations": 38,
+      "citation_recall": 0.6667,
       "n_evidence": 69,
       "correct_refusal_rate": 1.0,
-      "wrong_refusal_rate": 0.0
+      "wrong_refusal_rate": 0.15
     }
   },
   "test": {
@@ -312,14 +312,14 @@
       "n_unanswerable": 10,
       "n_errors": 0,
       "n_judge_failures": 0,
-      "correctness_judge": 0.95,
-      "correctness_code": 0.9,
-      "citation_accuracy": 0.902,
-      "n_citations": 51,
-      "citation_recall": 0.8167,
+      "correctness_judge": 0.75,
+      "correctness_code": 0.7,
+      "citation_accuracy": 1.0,
+      "n_citations": 41,
+      "citation_recall": 0.7833,
       "n_evidence": 60,
-      "correct_refusal_rate": 0.9,
-      "wrong_refusal_rate": 0.0
+      "correct_refusal_rate": 1.0,
+      "wrong_refusal_rate": 0.15
     }
   },
   "judge_validation": {
@@ -332,6 +332,11 @@
     ]
   },
   "llm_usage_of_this_run": {
-    "cache_hits": 298
+    "cache_hits": 126,
+    "cache_misses": 86,
+    "calls": 86,
+    "completion_tokens": 12072,
+    "prompt_tokens": 134512,
+    "seconds": 122.0
   }
 }

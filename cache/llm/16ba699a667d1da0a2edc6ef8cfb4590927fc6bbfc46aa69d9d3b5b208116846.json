@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "The provided evidence passages do not mention OpenStack for any of the candidates listed.", "action": {"tool": "answer", "answer": "The resumes do not contain information about which candidates have hands-on experience with OpenStack.", "answerable": false, "resume_ids": [], "citations": []}}}
