@@ -1,0 +1,1 @@
+{"model": "Qwen3.8-27B-UD-Q4_K_M.gguf", "reply": {"thought": "Neither the exact word search nor the semantic search found any candidate with OpenStack experience. No resume mentions OpenStack.", "action": {"tool": "answer", "answer": "None of the candidates list hands-on experience with OpenStack.", "answerable": false, "resume_ids": [], "citations": []}}}
